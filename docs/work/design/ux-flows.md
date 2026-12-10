@@ -2,8 +2,8 @@
 
 - **Author agent:** ux-designer (Mika, UX & Accessibility Designer)
 - **Date:** 2026-12-10
-- **Version:** v1.1 (2026-12-10)
-- **Status:** v1.1, revised after red-team review of Sprint 1 (conditions C2 and C13; owner decision OD-4). See the changelog at the end of this file.
+- **Version:** v1.1.1 (2026-12-10)
+- **Status:** v1.1.1, applies the allergen-safety-advisor "Sprint 2 start sign-off" wording (failed-dish banner, "Not fully tested yet"). Earlier: v1.1, revised after red-team review of Sprint 1 (conditions C2 and C13; owner decision OD-4). See the changelog at the end of this file.
 - **Question it answers:** What screens, flows, components, states and accessibility rules does the Menu Lens MVP need so that a person with a severe allergy, in a dim restaurant, with one free hand, can get from photo to a confident next step (a pick, a question for the server, or the server card) without ever being told a dish is "safe"?
 - **Inputs read:** `CLAUDE.md`, `docs/01`, `02`, `04`, `05`, `07`, `08`, `09`, `knowledge/ux-designer/README.md`, `knowledge/shared/README.md` (both hold only READMEs: no project documents yet).
 - **Allergen wording status:** aligned with `docs/work/spec/allergen-rules-review.md` (Helen, status final for Sprint 1, read 2026-12-10). Badge strings, group headings, banner, chat and no-picks strings below are **her exact strings** (cited as "AR section"). Anything I invented is marked "UX draft, pending allergen review". Remaining open items there (Q1 to Q6) are the project owner's. Strings are keyed so they can change without redesign.
@@ -75,9 +75,9 @@ Goal: 3 steps or fewer [Sourced: `ux-accessibility` skill]. Target time under 90
 
 **Unvalidated keys (OD-4)**
 - A key is "unvalidated" until it passes the same eval gate as the US 9 (recall >= 98%, zero critical errors) [Sourced: `docs/work/sprint-1-summary.md` OD-4]. The list comes from a single config (`VALIDATED_ALLERGEN_KEYS`), not from the UI; initially all 6 EU-only keys are unvalidated [Estimate: the eval has not run, so none has passed; ai-evaluation-engineer to confirm].
-- **In the picker:** the tile is selectable like any other, but carries a persistent text tag "Not yet validated" (icon + text, not color only) and the tile's helper text says: "Menu Lens checks this allergen, but we haven't tested it enough yet. For this allergen, it will tell you to ask your server first." (`allergen.unvalidated.help`, UX draft, pending allergen review.) Selecting it never opens a blocking dialog; it is one extra line, announced when the tile is focused ("Mustard, not yet validated, not selected").
-- **In the profile summary chip, S7 and S13:** the chip reads "Mustard (not yet validated)". The tag is never dropped to save space.
-- **Effect on results:** for an unvalidated profile key, a stage-C `not_expected` is displayed as the *Ask your server first* badge (4.1, `badge.unvalidated`), never as "No X expected". The dish goes to the "Ask your server first" group and is never a pick. Stated, Likely, Possible and Ask display normally, because the floors only raise levels.
+- **In the picker:** the tile is selectable like any other, but carries a persistent text tag "Not fully tested yet" (icon + text, not color only) and the tile's helper text says: "Menu Lens checks for this allergen, but it hasn't been fully tested yet. When it finds no sign of {Allergen}, it will still tell you to ask your server." (`allergen.unvalidated.help`, AR Sprint 2 sign-off item 3, exact.) Selecting it never opens a blocking dialog; it is one extra line, announced when the tile is focused ("Mustard, not fully tested yet, not selected").
+- **In the profile summary chip, S7 and S13:** the chip reads "Mustard (not fully tested yet)" (`{Allergen} (not fully tested yet)`, AR sign-off item 3). The tag is never dropped to save space.
+- **Effect on results:** for an unvalidated profile key, a stage-C `not_expected` is displayed as the standard *Ask* badge "Unknown: ask about {Allergen}" with the tag "Not fully tested yet" (4.1, `badge.unvalidated`), never as "No X expected". The dish goes to the "Ask your server first" group and is never a pick. Stated, Likely, Possible and Ask display normally, because the floors only raise levels.
 - **Server card:** unvalidated allergens are listed exactly like validated ones (the card asks the question; it never claims anything).
 - **When a key becomes validated** (config change): the tag disappears and `not_expected` shows the normal badge on the next render; no profile migration.
 
@@ -112,7 +112,7 @@ Stage A returns the menu, stage B streams enriched dishes [Sourced `docs/04`, `d
 | Menu extracted | Section headers and dish **names** appear immediately, each row with a "Checking ingredients..." placeholder and no allergen-based ordering. Stage text: "Checking ingredients... 12 of 30 dishes". |
 | Dishes enriched, **before the freeze** | Each row fills in: explanation, price. Per profile allergen, by level: *Stated, Likely, Possible, Ask* may show their normal badge early, because the whole-menu rules can only raise a level [Sourced: `ai-pipeline-design.md` v1.1 S.9 #7]. A *Not expected* result is **never shown**: that slot shows the single keyed string **"Checking allergens…"** (`badge.checking`). No other wording, no per-allergen variants, no "No X expected" flicker. Rows do **not** reorder or jump. |
 | **Freeze** (C-5, C-7 and the diet step have run on the whole menu) | Levels lock. Every "Checking allergens…" slot is replaced at once by its final badge (including the OD-4 "Ask your server first" badge for unvalidated keys). Then, and only then, code runs grouping and ranking (C-9). The Best matches card and the "Ask your server first" and "Contains your allergens" groups appear, with one live announcement. Reason lines arrive later (stage C reasons call): until then the picks show without reasons and are still usable. |
-| Stream breaks or the user cancels | Rows not finished become level *Ask* for every allergen (AR ALG-18, C-3) with the exact text "Menu Lens couldn't check allergens for these dishes. Ask your server." and a "Try again" button. Whole-menu rules still run on what arrived, then the freeze happens. Those dishes land in "Ask your server first" and are never picks. Best matches are built only from frozen, fully checked dishes. |
+| Stream breaks or the user cancels | Rows not finished become level *Ask* for every allergen (AR ALG-18, C-3) with the exact per-dish row text "Menu Lens couldn't check allergens for these dishes. Ask your server." (`check.failed`) and a "Try again" button. After the freeze, S7 also shows the **failed-dish banner** (E9, section 6): `banner.failed.one` for 1 dish, `banner.failed.many` for 2 or more, plus the fryer sentence only when C-5F fired. Whole-menu rules still run on what arrived, then the freeze happens. Those dishes land in "Ask your server first" and are never picks. Best matches are built only from frozen, fully checked dishes. |
 
 **Controls disabled until the freeze (S.9 #7, AC-4.8)**
 
@@ -251,9 +251,9 @@ Every badge = **shape/icon + text label + border/fill pattern + position of emph
 | State | When | Icon and style | Text (EN) | Screen-reader label | Effect |
 |---|---|---|---|---|---|
 | **Checking** (`badge.checking`) | Pre-freeze, in place of any `not_expected` (3.3) | Neutral outlined circle with three dots (no hourglass, no spinner), dotted border, regular text, same weight as *Not expected* | "Checking allergens…" | "{Allergen}: checking allergens. Not final yet." | Never in a group or a pick; control set disabled (3.3). Reduced motion: static, no animation |
-| **Ask your server first, unvalidated key** (`badge.unvalidated`, OD-4) | Post-freeze, profile key is unvalidated and stage-C level is `not_expected` | Same outlined circle with "?" and dotted border as *Ask*, plus the text tag "Not yet validated" on the next line | "{Allergen}: ask your server first" and below it "Not yet validated" | "{Allergen}: ask your server first. Menu Lens has not been tested enough on this allergen." | Treated as `ask` for grouping: "Ask your server first", never a pick. Stated, Likely, Possible and Ask display normally |
+| **Unvalidated key, shown as standard Ask** (`badge.unvalidated`, OD-4) | Post-freeze, profile key is unvalidated and stage-C level is `not_expected` | Same outlined circle with "?" and dotted border as *Ask*, plus the text tag "Not fully tested yet" on the second line | "Unknown: ask about {Allergen}" and below it "Not fully tested yet" | "Unknown: ask about {Allergen}. Menu Lens hasn't been fully tested on this allergen yet." | Treated as `ask` for grouping: "Ask your server first", never a pick. Tap detail: "Menu Lens hasn't been fully tested on {Allergen} yet, so it can't rule it out. Ask your server." Stated, Likely, Possible and Ask display normally |
 
-The unvalidated badge deliberately reuses the *Ask* shape so users learn one "ask" look. It is never drawn in the quiet *Not expected* style, so an unvalidated key can never read as reassurance. Strings are UX draft, pending allergen review.
+The unvalidated badge is the standard *Ask* badge (AR 2.2 string) with one extra tag line, so users learn one "ask" look. It is never drawn in the quiet *Not expected* style, so an unvalidated key can never read as reassurance. Strings are AR Sprint 2 sign-off item 3, exact.
 
 Badge strings are Helen's exact strings (AR 2.2); the `{Allergen}` name comes from a fixed per-language display table, never from model text (AR 2.2). Tap detail strings (AR 2.2): stated "The menu lists {evidence}."; likely "Usually made with {evidence}."; possible "Some versions or shared equipment may include it: {evidence}. Ask your server."; ask "Menu Lens can't tell from this menu. Ask your server."; not expected "No {Allergen} expected in the standard recipe. Confirm with your server."
 
@@ -339,13 +339,15 @@ Collapsed groups are real disclosure buttons (`aria-expanded`) whose label inclu
 | [v] More allergens (6)             |
 |  +-----------+ +-----------+       |
 |  | [ ] Mustard| | [ ] Lupin |  ... |
-|  | Not yet   | | Not yet   |       |
-|  | validated | | validated |       |
+|  | Not fully | | Not fully |       |
+|  | tested yet| | tested yet|       |
 |  +-----------+ +-----------+       |
-|  Menu Lens checks these, but we    |
-|  haven't tested them enough yet.   |
-|  For them it will say "ask your    |
-|  server first".                    |
+|  (tap a tile for its help text:    |
+|  "Menu Lens checks for this        |
+|  allergen, but it hasn't been fully|
+|  tested yet. When it finds no sign |
+|  of Mustard, it will still tell    |
+|  you to ask your server.")         |
 | [ ] I have no food allergies       |
 | Selected: Peanuts, Sesame          |
 | [            Continue             ]|  <- disabled until a choice
@@ -435,6 +437,12 @@ Pad Thai shows its *Likely* peanut badge early because the whole-menu rules can 
 |  your allergy card and confirm...  |
 |  [ Show allergy card ]             |
 | ---------------------------------- |
+| (?) Menu Lens couldn't check       |   <- failed-dish banner (E9): only if
+|  allergens for 2 dishes. Ask your  |      n >= 1 dishes failed; not
+|  server about them. Fried dishes   |      dismissible; n = 1 uses the
+|  may share a fryer with them, so   |      singular strings; fryer line
+|  ask about those too.              |      only if C-5F fired
+| ---------------------------------- |
 | Allergen checks finished. 30 dishes|   <- brief status line; post-freeze only
 | BEST MATCHES FOR YOUR PROFILE      |   <- appears only after the freeze
 | None of your allergens are expected|
@@ -460,7 +468,7 @@ Pad Thai shows its *Likely* peanut badge early because the whole-menu rules can 
 | [Scan]     [History]    [Profile]  |
 +------------------------------------+
 ```
-With an unvalidated key in the profile (OD-4), a row for that key reads, for example, "(?) Mustard: ask your server first / Not yet validated", and the dish sits in "Ask your server first". The tab bar is replaced by the two-action bar on S7/S8 (tabs return via Back), to protect thumb space: [Estimate] two persistent actions beat three tabs plus two actions on a 780 px screen.
+With an unvalidated key in the profile (OD-4), a row for that key reads, for example, "(?) Unknown: ask about mustard / Not fully tested yet", and the dish sits in "Ask your server first". The tab bar is replaced by the two-action bar on S7/S8 (tabs return via Back), to protect thumb space: [Estimate] two persistent actions beat three tabs plus two actions on a 780 px screen.
 
 ### S8 Dish detail
 ```
@@ -521,6 +529,7 @@ Each state has: headline, one-sentence reason, **one primary next action**, anno
 | E6 | Rate limit / server error | 429 / 5xx / invalid model output after retry [Sourced `docs/07`] | "Something went wrong on our side" (`err.server.title`) | "Try again" | Never shows a partial guess. Request ID is shown small for support. |
 | E7 | Low confidence | Per-dish legibility low, handwritten/chalkboard menu [Sourced `docs/02` scenario 6] | Row label (AR 4.1 exact): "Part of this dish was hard to read, so allergens are marked unknown." (`dish.partlyLegible`) | Tap dish to open S8 | All keys forced to **Ask** (AR C-2, ALG-15); dish goes to "Ask your server first". Page banner for handwritten menus: "Handwritten menu: results may be less accurate" (UX draft) |
 | E8 | Model refusal / injection suspected | `stop_reason` refusal, or output fails schema [Sourced `docs/04`, `docs/08`] | Same as E6 | "Try again" | No special message that reveals defences. |
+| E9 | Some dishes failed (partial check) | Post-freeze, n >= 1 dishes ended in C-3 (stream break, stalled stream, or unreadable dish) and failed dishes are 25% of dishes or fewer (exactly 25% shows the banner; more than 25% is E6) | Banner, `role="status"`, 1 dish: "Menu Lens couldn't check allergens for 1 dish. Ask your server about it." (`banner.failed.one`). 2 or more: "Menu Lens couldn't check allergens for {n} dishes. Ask your server about them." (`banner.failed.many`). AR sign-off item 2 exact | "Try again" (rescan); failed dishes stay in "Ask your server first" | When C-5F fired, append `banner.failed.fryer.one` ("Fried dishes may share a fryer with it, so ask about those too.") or `banner.failed.fryer.many` ("Fried dishes may share a fryer with them, so ask about those too."). Not dismissible for this menu. S7 order: disclaimer, allergy banner, failed-dish banner, Best matches. Per-dish rows keep `check.failed`. Choose the string by n in code (no plural library on the "1 dish" case); es/pt from translation-localization-specialist. Icon "?" outlined, never green |
 | Empty-1 | No scans yet | History empty | See 3.8 | "Scan a menu" | |
 | Empty-2 | No picks | 0 or <3 dishes survive | See 3.5 | "Show server card" | |
 | Empty-3 | No profile | Allergies unanswered or "none" and no diets | Info line on S7 (3.1) | "Add your allergies" | |
@@ -554,14 +563,20 @@ Offline notes: PWA caches the app shell only; **no API responses containing prof
 | `badge.notExpected` | No {allergen} expected. Confirm. | AR 2.2 exact |
 | `badge.detail.*` | Five tap-detail strings in section 4.1 | AR 2.2 exact |
 | `badge.checking` | Checking allergens… | The single pre-freeze string for any `not_expected` (PD v1.1 S.9 #7); no variants; not a level |
-| `badge.unvalidated` | {Allergen}: ask your server first (second line: Not yet validated) | OD-4; UX draft, pending allergen review |
-| `badge.unvalidated.a11y` | {Allergen}: ask your server first. Menu Lens has not been tested enough on this allergen. | UX draft, pending allergen review |
-| `allergen.unvalidated.tag` | Not yet validated | UX draft |
-| `allergen.unvalidated.help` | Menu Lens checks this allergen, but we haven't tested it enough yet. For this allergen, it will tell you to ask your server first. | UX draft, pending allergen review |
+| `badge.unvalidated` | Unknown: ask about {Allergen} (second line: Not fully tested yet) | OD-4; AR sign-off item 3 exact (standard `badge.ask` plus tag) |
+| `badge.unvalidated.a11y` | Unknown: ask about {Allergen}. Menu Lens hasn't been fully tested on this allergen yet. | AR sign-off item 3 exact |
+| `badge.unvalidated.detail` | Menu Lens hasn't been fully tested on {Allergen} yet, so it can't rule it out. Ask your server. | AR sign-off item 3 exact |
+| `allergen.unvalidated.tag` | Not fully tested yet | AR sign-off item 3 exact |
+| `profile.chip.unvalidated` | {Allergen} (not fully tested yet) | AR sign-off item 3 exact |
+| `allergen.unvalidated.help` | Menu Lens checks for this allergen, but it hasn't been fully tested yet. When it finds no sign of {Allergen}, it will still tell you to ask your server. | AR sign-off item 3 exact |
 | `freeze.wait.picks` | Best matches appear when allergen checks finish. | UX draft |
 | `freeze.wait.chat` / `freeze.wait.card` | Available when allergen checks finish. | UX draft |
 | `freeze.done` | Allergen checks finished. {n} dishes checked. | UX draft (live region) |
-| `check.failed` | Menu Lens couldn't check allergens for these dishes. Ask your server. | AR ALG-18 exact |
+| `check.failed` | Menu Lens couldn't check allergens for these dishes. Ask your server. | AR ALG-18 exact (per-dish row text) |
+| `banner.failed.one` | Menu Lens couldn't check allergens for 1 dish. Ask your server about it. | AR sign-off item 2 exact; used when n = 1 |
+| `banner.failed.many` | Menu Lens couldn't check allergens for {n} dishes. Ask your server about them. | AR sign-off item 2 exact; used when n >= 2 |
+| `banner.failed.fryer.one` | Fried dishes may share a fryer with it, so ask about those too. | AR sign-off item 2 exact; appended only when C-5F fired and n = 1 |
+| `banner.failed.fryer.many` | Fried dishes may share a fryer with them, so ask about those too. | AR sign-off item 2 exact; appended only when C-5F fired and n >= 2 |
 | `dish.partlyLegible` | Part of this dish was hard to read, so allergens are marked unknown. | AR 4.1 exact |
 | `badge.a11y.*` | Screen-reader names in the section 4.1 table, built from the same fixed strings | UX draft, pending allergen review |
 | `diet.conflict` / `diet.unclear` / `diet.fits` | {diet}: not suited ({reason}) / unclear, ask / appears to fit | UX draft, pending allergen and nutrition review |
@@ -730,5 +745,6 @@ Recruit mix: one allergy-profile user, one ES or PT-BR user on a localised UI, o
 
 | Version | Date | Change |
 |---|---|---|
+| v1.1.1 | 2026-12-10 | Applied allergen-safety-advisor "Sprint 2 start sign-off" (`allergen-rules-review.md`). (1) Failed-dish banner: new state E9 (section 6), wireframe in S7, 3.3 stream-break row, keys `banner.failed.one`, `banner.failed.many`, `banner.failed.fryer.one`, `banner.failed.fryer.many` (exact text; singular and plural separate; fryer sentence only when C-5F fired; S7 order disclaimer, allergy banner, failed-dish banner, Best matches). (2) "Not yet validated" replaced everywhere by canonical "Not fully tested yet" (picker tile and S2 wireframe, profile chip `{Allergen} (not fully tested yet)`, badge table, S7 note, keys). Unvalidated badge is now the standard `Unknown: ask about {Allergen}` with the tag on the second line (was "{Allergen}: ask your server first"); new keys `badge.unvalidated.detail`, `profile.chip.unvalidated`; help and a11y strings replaced with the exact AR text. "Checking allergens…" unchanged (approved). |
 | v1.1 | 2026-12-10 | **C2 (freeze rule):** adopted `ai-pipeline-design.md` v1.1 S.9 #7. Any `not_expected` shows one keyed string "Checking allergens…" until whole-menu rules run and levels freeze; picks, chat and server card disabled until then (new table in 3.3). 3.3 rewritten; S6 pre-freeze wireframe added and S7 marked post-freeze; 4.1, 4.2, 3.5, 7.2, 11 and principle 5 aligned. **C13 (drift):** 3.7 server-card wireframe no longer has a translation toggle and no longer asks which dishes "don't contain" the allergens (Spanish text is a placeholder pending AR 4.3 es/pt wording). **C15:** E4 30 s threshold relabeled **[Estimate]** (was labeled Sourced) and flagged as too low. **OD-4:** unvalidated EU allergen keys are selectable but flagged "Not yet validated" in the profile (3.1, S2 wireframe); their `not_expected` displays as "ask your server first" and is never a pick (4.1, new badge state). Added 7.2 keys, 13 handoffs and 14 doc-update rows. |
 | v1.0 | 2026-12-10 | First draft for Sprint 1 red-team review. |

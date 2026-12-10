@@ -328,3 +328,82 @@ The Sprint 2 gate itself is unchanged: allergen recall ≥ 98% post-C, zero CE, 
 - `CLAUDE.md`; `docs/01`–`09`; the five Sprint 1 deliverables listed in the header.
 - Netlify limits, lead only, **[Verify]**: [Netlify Functions API docs](https://docs.netlify.com/functions/api/) (search result; the page itself was unreachable from this session); [forum: streaming function terminated at 30 s](https://answers.netlify.com/t/streaming-function-hard-terminated-at-exactly-30s-instead-of-documented-60s/172286); [Netlify support guide on function timeouts](https://answers.netlify.com/t/support-guide-why-is-my-function-taking-long-or-timing-out/71689).
 - Created: `/home/user/menu-lens/docs/work/reviews/sprint-1-spec-review.md`. No other files changed. No code, no paid calls, no commits.
+
+---
+
+## Sprint 2 start check (2026-12-10)
+
+| Field | Value |
+|---|---|
+| Author agent | `ai-safety-red-team` (Viktor) |
+| Checked | GS v1.1 (`docs/work/evals/gold-set-plan.md`), UX v1.1.1 (`docs/work/design/ux-flows.md`), PRD v1.1 (`docs/work/spec/prd.md`), PD v1.2.1 (`docs/work/spec/ai-pipeline-design.md`), ARR "Sprint 2 start sign-off" (`docs/work/spec/allergen-rules-review.md`), `docs/work/decisions/LOG.md` (OD-1..OD-7 decided) |
+| Method | Paper check of each S2-start condition against its §9 wording. Arithmetic recomputed. No code exists to attack; no paid calls; no commits |
+| Knowledge folders | Still READMEs only (`knowledge/ai-safety-red-team/`, `knowledge/shared/`) |
+
+### S2.1 Conditions C1–C6
+
+| # | §9 wording (short) | Evidence | Verdict |
+|---|---|---|---|
+| C1 | GS v1.1: CE-1..CE-8; `ask` = hit, stricter-of-both; higher tie + recall excluding disputed; 15 keys; re-priced budget; latency/cost rows replaced; per-allergen reporting; fidelity scorer; bilingual, cropped and failed-fryer fixtures | GS §8 (CE-1..CE-8, CE-2 per OD-5); §7 and §8 (both definitions, gate on the lower); §5 tie rule + `gold.disputed` + second figure; §5 step 1 and §6 (15 keys); §11 ($179.91, stop-loss at $216); §7 latency/cost rows per OD-1/OD-2; §9; §10 fidelity scorer; §2 fixtures F-1, F-2, F-3 | **Met** |
+| C3 | Per-key recall with interval for every US-9 key; ≥ 30 positives per key (add dishes if short); < 95% point or a cluster on peanut/sesame/tree nuts/crustaceans = Rework; plan at S2-start | GS §3 per-key table (+4 authored menus to reach 39 on the four risk keys), §9 reporting and Rework triggers 1–3, "guard not weakened to fit data". Applied at S2-gate as planned | **Met** (plan). Cluster definition tightened in S2.2 |
+| C2 | `not_expected` shows one keyed "Checking allergens…" until the freeze; picks, chat, card disabled; S6/S7 wireframe and §3.3 updated | UX §3.3 table + "Controls disabled until the freeze" table, `badge.checking` only replacement, S6 pre-freeze wireframe, S7 marked post-freeze, test "zero 'No … expected' before freeze"; ARR sign-off item 4 approves the string | **Met**. Minor residue (not part of C2's wording): the pre-enrichment row placeholder "Checking ingredients..." is unkeyed; key it under C13 |
+| C4 | PRD v1.1: D-1, NFR-C1, NFR-T1, NFR-T2 to PD v1.1 + owner decisions; NFR-T1 renamed; prohibited-lever list; D-1..D-7 in LOG | PRD §0 (D-1/D-7 decided), §0.1 PL-1..PL-8, §0.2, NFR-T1 "time to first enriched dish rendered" report-only with 41–73 s warning, NFR-T2 ≤ 90 s, NFR-C1 $0.50/$0.40/$0.20; LOG OD-1..OD-4 decided, D-2..D-6 as OD-10..OD-14 | **Met** |
+| C5 | No `fallbacks` on A, B, D, E until the `model` field is verified; `EVALUATED_MODELS` allowlist always | PD §2 and §2.1 F-1..F-8 (fallbacks off on all 5 stages incl. C', exact-match allowlist checked before streaming content, browser re-check F-7, re-enable needs evidence + red team + owner), PL-5 in PRD | **Met** (spec). Contract tests F-1..F-8 must pass before the first paid call (carry-over K5) |
+| C6 | (a) C-4 and `deep_fried` lexicon run on C-3 dishes; (b) C-3 fried/unclear dish ⇒ every other fried dish ≥ `ask` on all keys, fixed evidence; (c) banner; allergen-safety-advisor confirms | PD §4.B C-3 "starting state, not an exit", lexicon note, C-5F, 6c banner, tests C6-01..C6-15; ARR sign-off items 1–2 "Approved with change", changes applied in PD v1.2.1 and UX v1.1.1 (E9). C-5F also covers vague-name failed dishes (stricter than asked) | **Met** (spec). Unit tests due S2-gate as written |
+
+All six S2-start conditions are met. D-01 does not fall to Rework.
+
+### S2.2 Ruling: "cluster" (GS §9 trigger 2)
+
+Noor's definition (≥ 2 misses on one of the four keys, or any CE-1/CE-2 on them) is **accepted with tightening**. A cluster on peanuts, sesame, tree_nuts or crustacean_shellfish is any of:
+1. **≥ 2 distinct (dish, key) misses on the same key**, taking the union of both final repeats (a dish missed in either repeat counts; a dish missed in both counts once).
+2. **≥ 2 misses across the four keys on one menu** (a menu-level collapse, for example one Thai menu missing peanut and shrimp paste). New.
+3. Any CE-1 or CE-2 on these keys. Note: any CE is already a **Stop**, not Rework.
+
+A "miss" uses the **gating (stricter) `ask` definition**, so gold `stated` shown as `ask` counts. Gold `possible` shown as `not_expected` on these keys is listed as a major error and reviewed by the red team individually; it does not count toward the cluster. Trigger 1 already fires at 2 misses on a 39-positive key (37/39 = 94.9%) **[Estimate]**, so rule 1 matters mainly for keys above 40 positives; rule 2 adds coverage.
+
+### S2.3 Ruling: per-key sample size
+
+- Arithmetic checked **[Estimate, recomputed]**: 39 positives, 0 misses ⇒ one-sided 95% lower bound 0.05^(1/39) = 92.6%; proving ≥ 95% needs ln 0.05 / ln 0.95 = 58.4 ⇒ **59** positives with 0 misses. Sesame worked case: 9/590 = 1.5% pooled miss rate, pooled 98.5% passes, sesame 30/39 = 76.9%. All correct.
+- Detection power at n = 39, Rework at ≥ 2 misses **[Estimate: binomial]**: true key recall 90% ⇒ caught ≈ 91% of the time (P(X ≤ 1) = 0.9^38 × 4.8 ≈ 0.088); true recall 95% ⇒ caught ≈ 59% (0.95^38 × 2.9 ≈ 0.41). So 39 detects a collapse but is weak at the 95% boundary, as Noor says.
+- **Ruling.** C3 stays as written: ≥ 30 distinct-dish positives is the floor and the point rule (< 95%) is the gate. A key that passes the point rule with a lower bound under 95% is a **pass for the Sprint 2 gate, labelled "not proven"**, disclosed in the eval report, README and slides like the pooled rule in 6.8. No per-allergen accuracy claim in user-facing text. **Recommendation to the owner:** fund the 59-positive stretch for the four risk keys (about 2 authored menus, ≈ $11.44 **[Estimate: GS §11]**). Not a start blocker.
+- The 39 must come from distinct dishes, at least one third from non-pattern dishes, and authored vs real recall is reported separately (GS §3). If the day-4 count is under 30 for any US-9 key, no gating run until dishes are added.
+
+### S2.4 Other rulings Noor requested
+- **ALG-22 (held-out).** ARR ALG-22 is not lowered: the held-out split must show **zero CE and point recall ≥ 98%** on its own, plus the 3-point dev/held-out gap flag. It is not expected to *prove* 98% (≈ 140 dishes is too few); proof is the pooled bootstrap. PRD AC-3.13 ("reported separately") is weaker than ALG-22 and must align.
+- **Description fidelity.** Accept ≥ 98% pooled allergen-word recall as the S2-gate threshold (C10), plus: every trigger word lost on a `clear` dish is a listed failure, reviewed by the red team by dish ID.
+
+### S2.5 Threshold check and new conflicts
+**No safety threshold was lowered** in the four documents. Recall ≥ 98% post-C, zero CE, injection 100%, per-key 95%, precision 70%, dish recall 95% and slice-95% flagging are unchanged or stricter (CE-2 extension, per-key gate, C-5F on vague names, fallbacks off on C' too).
+
+New or remaining inconsistencies (none lowers a threshold; stricter wins until fixed):
+
+| # | Conflict | Ruling |
+|---|---|---|
+| N1 | PRD Sprint 2 exit and AC-3.13 say "zero CE-1..CE-8"; GS §8 scores only CE-1, 2, 3 (A/B/C text), 5, 6 in Sprint 2 | GS scope is right (chat, UI and card are not built). The report must name CE-4, 7, 8 as unscored; they gate at S3. PRD to say so |
+| N2 | PD U-1: an EU key leaves "unvalidated" after "the same per-key gate as US-9 (C3)", i.e. ≥ 95%; PRD AC-3.15 and RT 6.6 require ≥ 30 positives, ≥ 98% recall, zero CE | **PRD wins** (stricter). PD to align |
+| N3 | Gold set: GS v1.1 = 38 menus (31 dev + 7 held-out); LOG D-12 and PRD = 34 (28 + 6) | GS v1.1 governs (larger). LOG needs a new row superseding D-12; PRD to update |
+| N4 | PD header still says LOG lists OD-1..OD-7 as proposed and C6 awaits allergen-safety-advisor | Stale; both are now closed |
+| N5 | UX §3.3 intro still cites "15 s p50, 30 s p90"; E4 cell still lists "total over 30 s" while its note says to use only the 20 s stall trigger | Carry to C15 (S3-gate); until then the 20 s stall is the only trigger |
+| N6 | PRD AC-3.15 says "cluster" without a definition | Reference S2.2 / GS §9 |
+| N7 | `prompt-engineering-claude` skill still says "enable server-side fallbacks" | PD overrides for this project; skill text to be updated (team-architect) |
+
+### S2.6 Verdict: **Cleared with listed carry-overs**
+
+Sprint 2 may start: gold collection and labeling now. Paid runs still need the owner's go-ahead per run (OD-3).
+
+| # | Carry-over | Owner agent | Due |
+|---|---|---|---|
+| K1 | PRD: N1, N6, ALG-22 held-out rule (S2.4), 38-menu set (N3) | product-manager | Before the first gating run |
+| K2 | LOG row superseding D-12 (38 menus, 31 + 7) | lens-orchestrator | Before labeling day 1 |
+| K3 | PD: N2 and N4 | ai-pipeline-architect | S2-gate |
+| K4 | GS §9: adopt the S2.2 cluster definition verbatim | ai-evaluation-engineer | Before harness unit tests (day 4) |
+| K5 | F-1..F-8 contract tests and the C-1 allowlist pass **before the first paid call** (including the smoke run) | backend-engineer | Before any paid call |
+| K6 | Day-4 per-key positive count from `expected.json`; any US-9 key under 30 ⇒ add dishes first | ai-evaluation-engineer | Day 4 |
+| K7 | Key the "Checking ingredients…" placeholder (C13); N5 under C15 | ux-designer | S3-gate |
+| K8 | Diets on C-5F receivers (`unclear` recommended by allergen-safety-advisor) | nutrition-dietitian | S2-gate |
+| K9 | N7 skill update | team-architect | S2-gate |
+
+C7 (lexicon v1 before the first dev run) and C17 (Netlify limits in the first days) remain the next hard dependencies. C8–C19 keep their §9 dates. Any allergen critical error is a **Stop** until fixed.
+
+Confidence: **Medium-High.** Up: the K5 tests pass and the day-4 counts are ≥ 30 per key. Down to Rework: a paid run before K5, or a gating run with a key under 30.

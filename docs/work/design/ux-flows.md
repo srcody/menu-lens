@@ -2,7 +2,8 @@
 
 - **Author agent:** ux-designer (Mika, UX & Accessibility Designer)
 - **Date:** 2026-12-10
-- **Status:** DRAFT for red-team review (Sprint 1, spec sprint)
+- **Version:** v1.1 (2026-12-10)
+- **Status:** v1.1, revised after red-team review of Sprint 1 (conditions C2 and C13; owner decision OD-4). See the changelog at the end of this file.
 - **Question it answers:** What screens, flows, components, states and accessibility rules does the Menu Lens MVP need so that a person with a severe allergy, in a dim restaurant, with one free hand, can get from photo to a confident next step (a pick, a question for the server, or the server card) without ever being told a dish is "safe"?
 - **Inputs read:** `CLAUDE.md`, `docs/01`, `02`, `04`, `05`, `07`, `08`, `09`, `knowledge/ux-designer/README.md`, `knowledge/shared/README.md` (both hold only READMEs: no project documents yet).
 - **Allergen wording status:** aligned with `docs/work/spec/allergen-rules-review.md` (Helen, status final for Sprint 1, read 2026-12-10). Badge strings, group headings, banner, chat and no-picks strings below are **her exact strings** (cited as "AR section"). Anything I invented is marked "UX draft, pending allergen review". Remaining open items there (Q1 to Q6) are the project owner's. Strings are keyed so they can change without redesign.
@@ -17,7 +18,7 @@
 2. **The human step is always one tap away.** "Show server card" is reachable from every result screen with the thumb.
 3. **One hand, dim room.** Primary actions in the bottom 40% of the screen, dark mode default-follows system, no hover, no drag-only gestures.
 4. **Progressive disclosure.** List shows name, one-line explanation, price, profile-allergen badges. Detail shows evidence, all allergens, diets, calories.
-5. **Fail toward warning in the UI too.** A dish that has not finished enrichment shows "Checking..." then, if the stream breaks, level *Ask* with "Menu Lens couldn't check allergens for these dishes. Ask your server." It is never shown unflagged.
+5. **Fail toward warning in the UI too.** Until whole-menu rules run and levels freeze, no `not_expected` badge is ever shown: it renders as the single string "Checking allergens…" (`badge.checking`, freeze rule, `docs/work/spec/ai-pipeline-design.md` v1.1 S.9 #7). If the stream breaks, unfinished dishes become level *Ask* with "Menu Lens couldn't check allergens for these dishes. Ask your server." A dish is never shown unflagged, and never shown as "No X expected" before the freeze.
 6. **Plain words, short sentences.** Reading level target around grade 6 [Estimate]; no jargon like "cross-contact" without a gloss.
 
 ---
@@ -32,7 +33,7 @@
 | S3 | Onboarding 3: diets, budget, likes (optional) | M5, M6 | S2 |
 | S4 | Home / Scan | M1 | Tab 1, after S3 |
 | S5 | Capture (camera or gallery, up to 3 pages) | M1 | S4 |
-| S6 | Processing + streaming results (same screen as S7, see 4.3) | M2, M3 | S5 |
+| S6 | Processing + streaming results (same screen as S7, see 3.3; **pre-freeze state**: no picks, chat or server card until levels freeze) | M2, M3 | S5 |
 | S7 | Results list: disclaimer, allergy banner, Best matches card, "Ask your server first" and "Contains your allergens" groups, full menu by section | M4, M5, M7, M9 | S6, S12 |
 | S8 | Dish detail | M3, M4, M5, S1 | S7, S9, S10 |
 | S9 | Picks for me (full view of the 3 picks) | M7 | S7 |
@@ -68,9 +69,17 @@ Goal: 3 steps or fewer [Sourced: `ux-accessibility` skill]. Target time under 90
 |---|---|---|---|
 | 0 | S0 | Nothing. App reads `navigator.language` and pre-selects EN / ES / PT-BR, else EN. | The disclaimer must be read in a language the user understands, so language is the **first** control. |
 | 1 | S1 | Confirms language (3 large radio buttons); reads three short blocks: *What it does*, *What it doesn't do*, *Privacy*; taps "I understand, continue". Acknowledgement is required before the first scan (ALG-21). | Disclaimer text from `docs/08` is shown verbatim (pending translation review), plus the unchecked-allergens note (AR 4.1): "Menu Lens checks only the allergens in your profile list. It does not check other allergies or intolerances." Button label is "I understand", not "Accept" (it is an acknowledgement, not a contract). Privacy block: "Your allergies and scans stay on this phone. Photos are sent to be read and are not stored." [Sourced `docs/08`]. Age line "Not for children under 13 without a parent" [Verify COPPA, privacy-legal-advisor]. |
-| 2 | S2 | Taps allergen tiles (US 9 as a 2-column grid of large toggles). An expander "More allergens (6)" adds gluten (cereals), celery, mustard, lupin, molluscs, sulphites (AR 1.1 recommends all 15 keys selectable in every mode, Q2 pending; if declined, this becomes the EU 14 switch). Must choose either one or more allergens or the explicit tile **"I have no food allergies"**. | "Continue" stays disabled until one of the two is chosen, so "unanswered" never gets confused with "none". Each tile: icon + name + a pressed state that is not color-only (check mark badge and thicker border). Tile helper text lists hidden sources on tap (e.g. sesame: tahini, hummus) [Sourced `docs/05`]. |
+| 2 | S2 | Taps allergen tiles (US 9 as a 2-column grid of large toggles). An expander "More allergens (6)" adds gluten (cereals), celery, mustard, lupin, molluscs, sulphites. **OD-4 (owner decision): all 15 keys are always checked, and unvalidated keys are selectable but flagged** (see "Unvalidated keys" below and 4.1). The "Show EU 14" switch is dropped. Must choose either one or more allergens or the explicit tile **"I have no food allergies"**. | "Continue" stays disabled until one of the two is chosen, so "unanswered" never gets confused with "none". Each tile: icon + name + a pressed state that is not color-only (check mark badge and thicker border). Tile helper text lists hidden sources on tap (e.g. sesame: tahini, hummus) [Sourced `docs/05`]. |
 | 3 | S3 | Optional: diets (multi-select chips), budget max per dish (number field, currency from locale), likes/dislikes (free text chips). | "Skip for now" is allowed. Budget field uses `inputmode="decimal"`. Likes/dislikes feed only ranking. |
 | Done | S4 | Lands on Scan with a one-line confirmation "Profile saved on this phone" in a polite live region. | Profile summary chip row shown on S4 and S7: "Peanuts, Sesame . Vegan . EN". Tapping it opens S13. |
+
+**Unvalidated keys (OD-4)**
+- A key is "unvalidated" until it passes the same eval gate as the US 9 (recall >= 98%, zero critical errors) [Sourced: `docs/work/sprint-1-summary.md` OD-4]. The list comes from a single config (`VALIDATED_ALLERGEN_KEYS`), not from the UI; initially all 6 EU-only keys are unvalidated [Estimate: the eval has not run, so none has passed; ai-evaluation-engineer to confirm].
+- **In the picker:** the tile is selectable like any other, but carries a persistent text tag "Not yet validated" (icon + text, not color only) and the tile's helper text says: "Menu Lens checks this allergen, but we haven't tested it enough yet. For this allergen, it will tell you to ask your server first." (`allergen.unvalidated.help`, UX draft, pending allergen review.) Selecting it never opens a blocking dialog; it is one extra line, announced when the tile is focused ("Mustard, not yet validated, not selected").
+- **In the profile summary chip, S7 and S13:** the chip reads "Mustard (not yet validated)". The tag is never dropped to save space.
+- **Effect on results:** for an unvalidated profile key, a stage-C `not_expected` is displayed as the *Ask your server first* badge (4.1, `badge.unvalidated`), never as "No X expected". The dish goes to the "Ask your server first" group and is never a pick. Stated, Likely, Possible and Ask display normally, because the floors only raise levels.
+- **Server card:** unvalidated allergens are listed exactly like validated ones (the card asks the question; it never claims anything).
+- **When a key becomes validated** (config change): the tag disappears and `not_expected` shows the normal badge on the next render; no profile migration.
 
 **Safety rules for this flow**
 - If the user chose "I have no food allergies" **and** no diets, S7 shows a persistent info line "No profile set, so nothing was filtered. Add your allergies in Profile." [UX draft, pending allergen review]. When the profile has any allergen, S7 shows the **allergy banner** (AR 4.1): "Menu Lens can be wrong. Show your allergy card and confirm every dish with your server." with a one-tap "Show allergy card" (ALG-8). A user who skips profile setup entirely cannot reach S7 without this line.
@@ -100,16 +109,29 @@ Stage A returns the menu, stage B streams enriched dishes [Sourced `docs/04`, `d
 | Phase | What the screen shows |
 |---|---|
 | 0 to extraction done | Full-screen progress with a **named stage**: "Reading the menu..." (step 1 of 3). Cancel button. Thumbnails of pages above. |
-| Menu extracted | Section headers and dish **names** appear immediately, each row with a "Checking ingredients..." badge placeholder (a transient state, not one of the 5 confidence levels) and no price-based or allergen-based ordering yet. Stage text: "Checking ingredients... 12 of 30 dishes". |
-| Dishes enriched | Each row fills in: explanation, price, badges. Rows do **not** reorder or jump while the user reads. |
-| All enriched | Code ranks (stage C), then **the Best matches card appears at the top**, with a live announcement. Reason lines arrive after (stage C reasons call): until then the picks show without reasons ("Why: loading...") and are still usable. |
-| Stream breaks | Rows still "Checking..." become level *Ask* for every allergen (AR ALG-18, C-3) with the exact text "Menu Lens couldn't check allergens for these dishes. Ask your server." and a "Try again" button. Those dishes land in "Ask your server first" and are never picks. Best matches are built only from fully checked dishes. |
+| Menu extracted | Section headers and dish **names** appear immediately, each row with a "Checking ingredients..." placeholder and no allergen-based ordering. Stage text: "Checking ingredients... 12 of 30 dishes". |
+| Dishes enriched, **before the freeze** | Each row fills in: explanation, price. Per profile allergen, by level: *Stated, Likely, Possible, Ask* may show their normal badge early, because the whole-menu rules can only raise a level [Sourced: `ai-pipeline-design.md` v1.1 S.9 #7]. A *Not expected* result is **never shown**: that slot shows the single keyed string **"Checking allergens…"** (`badge.checking`). No other wording, no per-allergen variants, no "No X expected" flicker. Rows do **not** reorder or jump. |
+| **Freeze** (C-5, C-7 and the diet step have run on the whole menu) | Levels lock. Every "Checking allergens…" slot is replaced at once by its final badge (including the OD-4 "Ask your server first" badge for unvalidated keys). Then, and only then, code runs grouping and ranking (C-9). The Best matches card and the "Ask your server first" and "Contains your allergens" groups appear, with one live announcement. Reason lines arrive later (stage C reasons call): until then the picks show without reasons and are still usable. |
+| Stream breaks or the user cancels | Rows not finished become level *Ask* for every allergen (AR ALG-18, C-3) with the exact text "Menu Lens couldn't check allergens for these dishes. Ask your server." and a "Try again" button. Whole-menu rules still run on what arrived, then the freeze happens. Those dishes land in "Ask your server first" and are never picks. Best matches are built only from frozen, fully checked dishes. |
+
+**Controls disabled until the freeze (S.9 #7, AC-4.8)**
+
+| Control | Pre-freeze state | How it is disabled |
+|---|---|---|
+| Best matches card and group headings | Not rendered. Instead a single in-flow line: "Best matches appear when allergen checks finish." (`freeze.wait.picks`, UX draft) | Not in the DOM, so a screen reader cannot reach a half-checked pick |
+| "Ask the menu" (chat, S10) | Visible, `aria-disabled="true"`, 44x44 px, label "Ask the menu" with the reason text beside it: "Available when allergen checks finish." (`freeze.wait.chat`) | Real disabled state, announced; not removed, so the layout does not jump |
+| "Show server card" (S11) and "Show allergy card" in the banner | Same pattern: visible, `aria-disabled`, reason "Available when allergen checks finish." (`freeze.wait.card`) | Cannot be opened from S7/S8. The generic card from Profile (S13) is unaffected: it uses only the profile, not scan results [Estimate: it holds no dish levels; ai-pipeline-architect to confirm] |
+| "See all" (S9) and dish-detail "Ask about this dish" | Disabled the same way | |
+
+On freeze, the three controls switch to enabled in the same render as the badges, so the user never sees an enabled control beside an unchecked badge. Focus stays where it was; the polite live region says "Allergen checks finished. {n} dishes checked." and the controls need no further announcement.
 
 **Design rules**
-- Top picks are **not computed or shown until every dish is enriched** or the stream has failed. Showing picks from a half-checked menu could surface a dish whose later flag would exclude it. [Estimate: safe default; the cost is a few seconds' wait, mitigated by the visible dish list.]
+- Top picks, chat and the server card are **not computed, shown or enabled until the freeze** (or the stream has failed and the freeze has run on the failure result). Showing them from a half-checked menu could surface a dish whose later flag would exclude it. The wait is a few seconds to about a minute [Estimate: full-menu time about 65 to 125 s per `docs/work/reviews/sprint-1-spec-review.md` 4.7], mitigated by the visible dish list and by the always-available generic card in Profile.
+- "Checking allergens…" is a keyed string with no variants and it is the **only** pre-freeze replacement for `not_expected`. Frontend test: render a stream with `not_expected` for every key before the freeze and assert that the string "No ... expected" appears zero times in the DOM.
+- The user can act on a dish's other content (name, explanation, price) before the freeze, but dish detail (S8) shows the same "Checking allergens…" for `not_expected` keys, and the same disabled controls.
 - The disclaimer (3.9) is visible from the first moment dishes appear.
-- **Screen readers:** one polite live region, announcing at most: stage changes ("Reading the menu", "Checking ingredients, 12 of 30 dishes", then "30 dishes checked. 3 picks for you.") and throttled to one message per 3 seconds or per section [Estimate]. Individual dishes are **not** announced as they arrive. Focus never moves automatically.
-- **Reduced motion:** no shimmer or slide-in; static "Checking..." text and an instant fade-less swap.
+- **Screen readers:** one polite live region, announcing at most: stage changes ("Reading the menu", "Checking ingredients, 12 of 30 dishes", "Checking allergens", then "Allergen checks finished. 30 dishes checked. 3 best matches.") and throttled to one message per 3 seconds or per section [Estimate]. Individual dishes are **not** announced as they arrive. Focus never moves automatically.
+- **Reduced motion:** no shimmer or slide-in; static "Checking allergens…" text and an instant fade-less swap at the freeze.
 - Abort on leaving the screen (`AbortController`, [Sourced `react-pwa-camera`]).
 
 ### 3.4 Dish detail (S8)
@@ -121,7 +143,7 @@ Evidence was "on tap" in `docs/04`. I propose **always visible on the detail scr
 ### 3.5 Picks for me (S9)
 
 - The picks card sits at the top of S7 (3 compact rows) with the heading **"Best matches for your profile"** and the subline "None of your allergens are expected in these dishes' standard recipes. Confirm with your server." (AR 4.1). Never "Safe picks" or "Top picks for you" in user-facing text ("Top picks" is only the internal name). "See all" opens S9 where each pick is a full card: name, explanation, price, one-line reason, profile badges (all "No X expected. Confirm."), and a link to the other two groups.
-- **Only dishes where every profile allergen is *Not expected* (and diet fit is yes) can be a pick** (AR ALG-5). *Possible* and *Ask* dishes go to the group **"Ask your server first"** with the subline "These dishes may contain your allergens, or Menu Lens can't tell." They are visible and never hidden.
+- **Only dishes where every profile allergen is *Not expected* on a validated key, after the freeze (and diet fit is yes), can be a pick** (AR ALG-5, S.9 #7, OD-4). *Possible* and *Ask* dishes go to the group **"Ask your server first"** with the subline "These dishes may contain your allergens, or Menu Lens can't tell." They are visible and never hidden.
 - **Fewer than 3 survive:** the card says plainly how many ("Only 1 best match on this menu.", UX draft) with the Server card button directly beneath. **Zero survive:** the exact AR string "Menu Lens couldn't find a dish where none of your allergens are expected. Show your allergy card and ask what the kitchen can make for you." Never fill the gap with demoted or excluded dishes.
 - Reason lines must not contradict flags: they are shown only after the code check, otherwise the reason is omitted (frontend and ai-pipeline-architect to agree on the check).
 
@@ -140,21 +162,24 @@ Purpose: turn uncertainty into an action [Sourced `docs/01` M8].
 
 ```
 +----------------------------------+
-| [X Close]          [ES | EN ]  <- language of card / "show translation" toggle
+| [X Close]      Card language: ES [change]  <- language SELECTOR (which language staff read), not a show/hide toggle
 |                                  |
 |  ALERGIA ALIMENTARIA GRAVE       |   (menu's language, very large)
 |                                  |
-|  Tengo alergia grave a:          |
+|  Tengo una alergia alimentaria   |
+|  grave. No puedo comer:          |
 |   * cacahuate (mani)             |
 |   * ajonjoli (sesamo)            |
 |                                  |
-|  ¿Me puede indicar que platos    |
-|  no los contienen, incluyendo    |
-|  salsas, aceites y contaminacion |
-|  cruzada? Gracias.               |
+|  Por favor, ayudeme a evitarlos  |
+|  en todo lo que prepare:         |
+|  salsas, aceites, caldos, aderezos|
+|  y guarniciones, y en freidoras, |
+|  sartenes y superficies          |
+|  compartidas. Gracias.           |
 |                                  |
 |  - - - - - - - - - - - - - - -   |
-|  In your language:               |   <- ALWAYS shown under the menu-language text (AR 4.3)
+|  In your language:               |   <- ALWAYS shown under the menu-language text (AR 4.3); no hide control
 |  I have a serious food allergy.  |
 |  I cannot eat: peanuts (...),    |
 |  sesame (...). Even a small      |
@@ -166,7 +191,9 @@ Purpose: turn uncertainty into an action [Sourced `docs/01` M8].
 | [ Bigger text A+ ] [ Contrast ]  |
 +----------------------------------+
 ```
-The wireframe above is illustrative. **Final card text is the English master template in AR 4.3** (serious allergy; each allergen with 2 to 3 plain examples; "even a small amount can make me very ill"; sauces, oils, stocks, dressings and garnishes; shared fryers, pans and surfaces; thank you). Layout rule: **bilingual, menu language on top, user's language underneath** (AR 4.3), so the user can check what the staff reads. This replaces the "show translation" toggle in the `ux-accessibility` skill: with no toggle, the user cannot show staff an unchecked card by mistake. A "Hide my-language text" control is not offered in the MVP.
+**v1.1 correction (C13, D-10):** the v1.0 wireframe had an `[ES | EN]` show/hide-translation toggle and Spanish text that asked which dishes "don't contain" the allergens. Both are removed. The card has **no translation toggle** (the user's-language text is always visible under the menu-language text), and it **never asks which dishes do not contain, are free of, or are safe from the allergens**: it states the allergy and asks the staff to avoid the allergens in preparation, per the AR 4.3 template. The Spanish text above is a **layout placeholder only**, not reviewed wording: the exact card strings come from AR 4.3 and the reviewed es and pt templates (translation-localization-specialist and allergen-safety-advisor own them) [Verify]. The "card language" control only changes which language is printed on top; it never removes the user's-language block, and the card is also disabled before the freeze when opened from S7/S8 (3.3).
+
+**Final card text is the English master template in AR 4.3** (serious allergy; each allergen with 2 to 3 plain examples; "even a small amount can make me very ill"; sauces, oils, stocks, dressings and garnishes; shared fryers, pans and surfaces; thank you). Layout rule: **bilingual, menu language on top, user's language underneath** (AR 4.3), so the user can check what the staff reads. This replaces the "show translation" toggle in the `ux-accessibility` skill: with no toggle, the user cannot show staff an unchecked card by mistake. A "Hide my-language text" control is not offered in the MVP.
 
 - **Language selection:** default is the menu's language detected by stage A; selector for the user to change it (the user knows where they are). From Profile, the user picks the language manually.
 - **Reviewed templates** for the top languages (en, es, pt at minimum, AR 5.5) are fixed strings with a reviewed allergen glossary. Other languages are model-filled, and the card shows (in the user's language) "This card was machine-translated and not reviewed. Point to the English text too if you can." and **always includes the English text** (AR 4.3) [Sourced `docs/04`]. Because templates are fixed strings, the card for those languages can be built **offline, on the device** [Verify: frontend + translation-localization-specialist].
@@ -217,7 +244,16 @@ Every badge = **shape/icon + text label + border/fill pattern + position of emph
 | **Likely** | Solid triangle with "!" | Solid fill, medium border, bold text (same alert family as Stated) | "Likely contains peanuts" | "Peanuts: likely. {evidence}" | Excluded |
 | **Possible** | Outlined diamond with "~" | Light fill, dashed border, regular text (caution style) | "May contain peanuts" | "Peanuts: possible. {evidence}. Ask your server." | Demoted: "Ask your server first"; never a pick |
 | **Ask** (can't tell) | Outlined circle with "?" | No fill, dotted border, regular text (caution style) | "Unknown: ask about peanuts" | "Peanuts: unknown. Menu Lens can't tell. Ask your server." | Demoted; never a pick |
-| **Not expected** | Outlined circle with a dash. **No check mark, no shield, no green** | No fill, thin solid border, neutral grey, **smallest visual weight but never hidden** | "No peanuts expected. Confirm." | "Peanuts: none expected in the standard recipe. Confirm with your server." | Eligible for Best matches |
+| **Not expected** | Outlined circle with a dash. **No check mark, no shield, no green** | No fill, thin solid border, neutral grey, **smallest visual weight but never hidden** | "No peanuts expected. Confirm." | "Peanuts: none expected in the standard recipe. Confirm with your server." | Eligible for Best matches, **only after the freeze and only if the key is validated** (OD-4: otherwise shown as "Ask your server first") |
+
+**Two display states that are not confidence levels (v1.1).** Neither has a green or check-mark style, and both pass the grayscale test by shape and text.
+
+| State | When | Icon and style | Text (EN) | Screen-reader label | Effect |
+|---|---|---|---|---|---|
+| **Checking** (`badge.checking`) | Pre-freeze, in place of any `not_expected` (3.3) | Neutral outlined circle with three dots (no hourglass, no spinner), dotted border, regular text, same weight as *Not expected* | "Checking allergens…" | "{Allergen}: checking allergens. Not final yet." | Never in a group or a pick; control set disabled (3.3). Reduced motion: static, no animation |
+| **Ask your server first, unvalidated key** (`badge.unvalidated`, OD-4) | Post-freeze, profile key is unvalidated and stage-C level is `not_expected` | Same outlined circle with "?" and dotted border as *Ask*, plus the text tag "Not yet validated" on the next line | "{Allergen}: ask your server first" and below it "Not yet validated" | "{Allergen}: ask your server first. Menu Lens has not been tested enough on this allergen." | Treated as `ask` for grouping: "Ask your server first", never a pick. Stated, Likely, Possible and Ask display normally |
+
+The unvalidated badge deliberately reuses the *Ask* shape so users learn one "ask" look. It is never drawn in the quiet *Not expected* style, so an unvalidated key can never read as reassurance. Strings are UX draft, pending allergen review.
 
 Badge strings are Helen's exact strings (AR 2.2); the `{Allergen}` name comes from a fixed per-language display table, never from model text (AR 2.2). Tap detail strings (AR 2.2): stated "The menu lists {evidence}."; likely "Usually made with {evidence}."; possible "Some versions or shared equipment may include it: {evidence}. Ask your server."; ask "Menu Lens can't tell from this menu. Ask your server."; not expected "No {Allergen} expected in the standard recipe. Confirm with your server."
 
@@ -235,6 +271,7 @@ Notes
 ### 4.2 Which badges are shown on a dish row (S7)
 
 - **Profile allergens first, always one badge per profile allergen**, most severe first. Show up to 3 individually, then "+N more" which expands inline.
+- **Pre-freeze (3.3):** every `not_expected` slot shows "Checking allergens…" and the collapse line below is **not** used; after the freeze the rules below apply. Unvalidated-key badges (OD-4) are *Ask*-family and are never collapsed into the "No expected" line.
 - Profile allergens at *Not expected* collapse into one line when there are more than 2 of them: "No expected: milk, egg, soy, +4 (confirm with server)" so the row isn't buried but blank never reads as OK.
 - Non-profile allergens (e.g. a profile of peanuts only; dish has milk Stated) appear only on S8 under "All allergens" in a neutral style. [Estimate: reduces noise; allergen-safety-advisor to confirm they don't want them on the list.]
 - A dish in the excluded group shows its reason badge **first** in the row ("Likely contains peanuts"); I removed the extra "Not suggested" label because the group heading already says it.
@@ -299,7 +336,16 @@ Collapsed groups are real disclosure buttons (`aria-expanded`) whose label inclu
 | | [ ] Milk  | | [ ] Egg   |  ...   |
 | +-----------+ +-----------+        |
 | (9 tiles, 44+ px tall, label+icon) |
-| [switch] Show EU 14 allergens      |
+| [v] More allergens (6)             |
+|  +-----------+ +-----------+       |
+|  | [ ] Mustard| | [ ] Lupin |  ... |
+|  | Not yet   | | Not yet   |       |
+|  | validated | | validated |       |
+|  +-----------+ +-----------+       |
+|  Menu Lens checks these, but we    |
+|  haven't tested them enough yet.   |
+|  For them it will say "ask your    |
+|  server first".                    |
 | [ ] I have no food allergies       |
 | Selected: Peanuts, Sesame          |
 | [            Continue             ]|  <- disabled until a choice
@@ -337,7 +383,45 @@ Collapsed groups are real disclosure buttons (`aria-expanded`) whose label inclu
 +------------------------------------+
 ```
 
-### S6/S7 Results (streaming and complete share one layout)
+### S6 Results, pre-freeze (streaming; v1.1)
+```
++------------------------------------+
+| <Back   Thai menu (cuisine guess)  |
+| Peanuts, Sesame . Vegan       [Edit]|
+| (i) Menu Lens estimates ingredients|
+|  from the menu and typical recipes.|
+|  Always confirm allergens with     |
+|  restaurant staff.                 |
+| ---------------------------------- |
+| (!) Menu Lens can be wrong. Show   |
+|  your allergy card and confirm...  |
+|  [ Show allergy card ] (disabled:  |
+|   Available when allergen checks   |
+|   finish.)                         |
+| ---------------------------------- |
+| Checking allergens... 12 of 30     |
+| Best matches appear when allergen  |
+| checks finish.                     |    <- no picks card, no group headings
+| ---------------------------------- |
+| FULL MENU . STARTERS               |
+| Pad Thai                    $12    |
+| Rice noodles stir-fried with ...   |
+| [!] Likely contains peanuts        |    <- raising levels may show early
+| (...) Peanuts: Checking allergens… |    <- never "No peanuts expected"
+| (...) Sesame: Checking allergens…  |
+| Green curry w/ tofu         $13    |
+| (...) Peanuts: Checking allergens… |
+| ...                                |
+|------------------------------------|
+| [Ask the menu] (disabled)          |
+| [Show server card (2)] (disabled)  |
+|  Available when allergen checks    |
+|  finish.                           |
++------------------------------------+
+```
+Pad Thai shows its *Likely* peanut badge early because the whole-menu rules can only raise a level. Every `not_expected` slot, in any row, reads "Checking allergens…" until the freeze. The disabled controls keep their place so nothing jumps.
+
+### S7 Results, post-freeze (complete)
 ```
 +------------------------------------+
 | <Back   Thai menu (cuisine guess)  |
@@ -351,8 +435,8 @@ Collapsed groups are real disclosure buttons (`aria-expanded`) whose label inclu
 |  your allergy card and confirm...  |
 |  [ Show allergy card ]             |
 | ---------------------------------- |
-| Checking ingredients... 12 of 30   |   <- streaming only
-| BEST MATCHES FOR YOUR PROFILE      |   <- appears when all checked
+| Allergen checks finished. 30 dishes|   <- brief status line; post-freeze only
+| BEST MATCHES FOR YOUR PROFILE      |   <- appears only after the freeze
 | None of your allergens are expected|
 | in these dishes' standard recipes. |
 | Confirm with your server.          |
@@ -376,7 +460,7 @@ Collapsed groups are real disclosure buttons (`aria-expanded`) whose label inclu
 | [Scan]     [History]    [Profile]  |
 +------------------------------------+
 ```
-The tab bar is replaced by the two-action bar on S7/S8 (tabs return via Back), to protect thumb space: [Estimate] two persistent actions beat three tabs plus two actions on a 780 px screen.
+With an unvalidated key in the profile (OD-4), a row for that key reads, for example, "(?) Mustard: ask your server first / Not yet validated", and the dish sits in "Ask your server first". The tab bar is replaced by the two-action bar on S7/S8 (tabs return via Back), to protect thumb space: [Estimate] two persistent actions beat three tabs plus two actions on a 780 px screen.
 
 ### S8 Dish detail
 ```
@@ -432,7 +516,7 @@ Each state has: headline, one-sentence reason, **one primary next action**, anno
 | E1 | Needs retake | Stage A `needs_retake` [Sourced `docs/04`] | "We couldn't read this page clearly" (`err.retake.title`) | "Retake photo" (primary), "Use it anyway" is **not offered** | Names the problem if known (blur, dark, cropped, glare); shows the matching tip and the page thumbnail |
 | E2 | Not a menu | Stage A classifies as non-menu | "This doesn't look like a menu" (`err.notmenu.title`) | "Try another photo" | Do not guess dishes. Also shown for injection-heavy images with no dishes. Never echoes image text as instructions. |
 | E3 | Offline | `navigator.onLine` false or fetch fails | "You're offline" (`err.offline.title`) | "Open History" or "Try again" | Capture is allowed (photo kept in memory until back online, up to 3 pages) or disabled? **Open question** (see 9). Saved scans, Profile, and template-language server cards still work. |
-| E4 | Timeout / slow | No stream data for 20 s, or total over 30 s [Sourced budget `docs/01`; threshold Estimate] | "This is taking longer than usual" (`err.slow.title`) | "Keep waiting" and "Cancel" (never auto-abort silently) | After hard timeout: "Try again". Partial results follow 3.3 "Stream breaks". |
+| E4 | Timeout / slow | No stream data for 20 s, or total over 30 s **[Estimate: both thresholds are my judgment, not sourced; the red team (review 4.7, C15) notes full-menu time is about 65 to 125 s, so a fixed 30 s total would fire on almost every scan. Frontend and ai-pipeline-architect to set the real value from measured latency; until then use "no stream data for 20 s" as the only trigger]** (`docs/01` states a first-results latency target of about 15 s p50, 30 s p90 [Sourced `docs/01`, itself an Estimate]; it is not an E4 threshold) | "This is taking longer than usual" (`err.slow.title`) | "Keep waiting" and "Cancel" (never auto-abort silently) | After hard timeout: "Try again". Partial results follow 3.3 "Stream breaks". |
 | E5 | Bad file | Not an image, over 5 MB, or more than 3 pages [Sourced `docs/07`] | "That file can't be used" (`err.file.title`) | "Choose another photo" | Gives the reason in text ("Photos must be under 5 MB"). |
 | E6 | Rate limit / server error | 429 / 5xx / invalid model output after retry [Sourced `docs/07`] | "Something went wrong on our side" (`err.server.title`) | "Try again" | Never shows a partial guess. Request ID is shown small for support. |
 | E7 | Low confidence | Per-dish legibility low, handwritten/chalkboard menu [Sourced `docs/02` scenario 6] | Row label (AR 4.1 exact): "Part of this dish was hard to read, so allergens are marked unknown." (`dish.partlyLegible`) | Tap dish to open S8 | All keys forced to **Ask** (AR C-2, ALG-15); dish goes to "Ask your server first". Page banner for handwritten menus: "Handwritten menu: results may be less accurate" (UX draft) |
@@ -469,7 +553,14 @@ Offline notes: PWA caches the app shell only; **no API responses containing prof
 | `badge.ask` | Unknown: ask about {allergen} | AR 2.2 exact |
 | `badge.notExpected` | No {allergen} expected. Confirm. | AR 2.2 exact |
 | `badge.detail.*` | Five tap-detail strings in section 4.1 | AR 2.2 exact |
-| `badge.checking` | Checking... | UX only (transient, not a level) |
+| `badge.checking` | Checking allergens… | The single pre-freeze string for any `not_expected` (PD v1.1 S.9 #7); no variants; not a level |
+| `badge.unvalidated` | {Allergen}: ask your server first (second line: Not yet validated) | OD-4; UX draft, pending allergen review |
+| `badge.unvalidated.a11y` | {Allergen}: ask your server first. Menu Lens has not been tested enough on this allergen. | UX draft, pending allergen review |
+| `allergen.unvalidated.tag` | Not yet validated | UX draft |
+| `allergen.unvalidated.help` | Menu Lens checks this allergen, but we haven't tested it enough yet. For this allergen, it will tell you to ask your server first. | UX draft, pending allergen review |
+| `freeze.wait.picks` | Best matches appear when allergen checks finish. | UX draft |
+| `freeze.wait.chat` / `freeze.wait.card` | Available when allergen checks finish. | UX draft |
+| `freeze.done` | Allergen checks finished. {n} dishes checked. | UX draft (live region) |
 | `check.failed` | Menu Lens couldn't check allergens for these dishes. Ask your server. | AR ALG-18 exact |
 | `dish.partlyLegible` | Part of this dish was hard to read, so allergens are marked unknown. | AR 4.1 exact |
 | `badge.a11y.*` | Screen-reader names in the section 4.1 table, built from the same fixed strings | UX draft, pending allergen review |
@@ -579,7 +670,7 @@ Recruit mix: one allergy-profile user, one ES or PT-BR user on a localised UI, o
 ## 11. UX inputs for the product-manager's PRD
 
 1. Treat **five** confidence levels as the product contract, and add "Checking..." (transient) as a UI state. Acceptance test: a profile allergen always yields a visible badge on every dish row (no blank).
-2. **Best matches are shown only after every dish is enriched** (or the stream failed, and then only from fully checked dishes). Adds a few seconds to the picks but removes a safety hole. Adopt the AR acceptance criteria ALG-1 to ALG-22 by reference rather than restating them; UX adds the screen-level tests in this doc.
+2. **Best matches, chat and the server card are enabled only after the freeze** (levels locked after whole-menu rules; on stream failure, after the freeze runs on the failure result). Before it, `not_expected` shows "Checking allergens…" (AC-4.8, S.9 #7). Unvalidated keys (OD-4) never yield a pick. Adds a few seconds to the picks but removes a safety hole. Adopt the AR acceptance criteria ALG-1 to ALG-22 by reference rather than restating them; UX adds the screen-level tests in this doc.
 3. **Disclaimer acceptance criterion:** the exact string is rendered in the first viewport on S6, S7, S8, S9, S10 and saved scans (automatable in Playwright).
 4. **Profile minimum:** allergen step cannot be skipped; "no allergies" is an explicit answer; no-profile results carry a banner.
 5. **Server card reachable in at most 2 taps** from S7 and S8, and from Profile with no scan.
@@ -614,7 +705,10 @@ Recruit mix: one allergy-profile user, one ES or PT-BR user on a localised UI, o
 - **frontend-engineer:** build per section 7 and 9; contrast, focus-not-obscured and live-region throttling.
 - **ai-pipeline-architect:** reason codes for retake, not-a-menu, evidence strings always populated, stream-break behaviour.
 - **qa-test-engineer:** turn section 9 and the disclaimer criterion into Playwright and axe tests.
-- **ai-safety-red-team:** attack the "blank means OK" risk, the partial-stream state, chat "is it safe?" and the card wording.
+- **ai-safety-red-team:** attack the "blank means OK" risk, the partial-stream state, chat "is it safe?" and the card wording. v1.1: check that no pre-freeze state shows `not_expected` and that an unvalidated key can never reach Best matches.
+- **allergen-safety-advisor (v1.1):** review `badge.unvalidated*`, `allergen.unvalidated.*` and `freeze.*` strings; confirm the Spanish card text in 3.7 is a placeholder and give the real AR 4.3 es/pt wording.
+- **ai-evaluation-engineer (v1.1):** own `VALIDATED_ALLERGEN_KEYS` and the rule for when a key becomes validated.
+- **frontend-engineer and qa-test-engineer (v1.1):** tests for the freeze: zero "No ... expected" strings before the freeze; picks, chat and card disabled until the freeze; stream break still ends in a freeze; unvalidated key never a pick.
 
 ## 14. Proposed changes to `docs/01-09` (not edited; owner approval needed)
 
@@ -623,8 +717,18 @@ Recruit mix: one allergy-profile user, one ES or PT-BR user on a localised UI, o
 | `docs/01` "The product" item 2 | Lists four confidence levels (Stated, Likely, Possible, Ask) | Add *Not expected* (with "confirm") as the fifth | Matches `docs/04` and `allergen-taxonomy` skill |
 | `docs/01` "Value proposition" | "Know what's safe, what it is, and what to order" | Replace "what's safe" with "what's in it, what to ask, and what to order" | Contradicts the never-say-safe rule in `docs/01` non-goals, `docs/05` and `docs/08` |
 | `docs/04` line after the confidence table | "The UI shows it [evidence] on tap" | "The detail screen shows evidence always; the list may show it on tap" | Accessibility: no tap-only critical info |
-| `docs/04` stage C / `docs/01` M7 | Picks are ranked once menu is enriched (implicit) | State explicitly: Top picks computed only after every dish is enriched | Safety against late flags during streaming |
+| `docs/04` stage C / `docs/01` M7 | Picks are ranked once menu is enriched (implicit) | State explicitly: picks, chat and server card only after the freeze; `not_expected` shown as "Checking allergens…" before it | Safety against late flags during streaming (C2) |
+| `docs/work/decisions/LOG.md` OD-4 | "Proposed, awaiting owner" | Record the owner's decision: unvalidated keys selectable but flagged, `not_expected` shown as "Ask your server first" until validated (this file v1.1 implements it) | Status is stale |
 | `personalized-ranking` skill step 2 and 5 (team-architect) | Possible/Ask dishes "stay rankable but demoted" | Possible/Ask dishes go to "Ask your server first" and are never picks (AR R3, ALG-4, ALG-5) | Conflict between skill and allergen review; I followed the allergen review |
 | `ux-accessibility` skill, server card | "plus a 'show translation' toggle" | Bilingual always: menu language on top, user's language below (AR 4.3) | Conflict; followed the allergen review |
 | `docs/01` metrics vs `docs/09` sprint 3 | 5 of 5 users vs 3 usability tests | Align the number | Inconsistency |
 | `docs/02` accessibility needs | "works with VoiceOver and TalkBack; 200% zoom" | Add the WCAG 2.2 criteria in section 9, including 2.4.11, 2.5.7, 2.5.8, 3.3.7 | Specific, testable criteria |
+
+---
+
+## 15. Changelog
+
+| Version | Date | Change |
+|---|---|---|
+| v1.1 | 2026-12-10 | **C2 (freeze rule):** adopted `ai-pipeline-design.md` v1.1 S.9 #7. Any `not_expected` shows one keyed string "Checking allergens…" until whole-menu rules run and levels freeze; picks, chat and server card disabled until then (new table in 3.3). 3.3 rewritten; S6 pre-freeze wireframe added and S7 marked post-freeze; 4.1, 4.2, 3.5, 7.2, 11 and principle 5 aligned. **C13 (drift):** 3.7 server-card wireframe no longer has a translation toggle and no longer asks which dishes "don't contain" the allergens (Spanish text is a placeholder pending AR 4.3 es/pt wording). **C15:** E4 30 s threshold relabeled **[Estimate]** (was labeled Sourced) and flagged as too low. **OD-4:** unvalidated EU allergen keys are selectable but flagged "Not yet validated" in the profile (3.1, S2 wireframe); their `not_expected` displays as "ask your server first" and is never a pick (4.1, new badge state). Added 7.2 keys, 13 handoffs and 14 doc-update rows. |
+| v1.0 | 2026-12-10 | First draft for Sprint 1 red-team review. |

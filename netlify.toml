@@ -1,0 +1,5 @@
+[build]
+  base = "app"
+  command = "npm run build --if-present"
+  publish = "dist"
+  functions = "netlify/functions"

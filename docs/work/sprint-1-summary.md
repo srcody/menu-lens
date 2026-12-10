@@ -59,6 +59,8 @@ Full table: review §9.
 ## 5. Owner decisions needed
 This table merges PRD D-1..D-7, red-team O1–O10, allergen Q1–Q6 and pipeline open questions, with duplicates removed. The IDs match `decisions/LOG.md`. "Team recommendation" is the combined position. Any disagreement between agents is listed in the Dissent column.
 
+**Update 2026-12-10:** the project owner accepted the team recommendations for OD-1..OD-7; recorded as Decided in `decisions/LOG.md`.
+
 | ID | Decision | Merged from | Team recommendation | Dissent / note |
 |---|---|---|---|---|
 | OD-1 | Cost ceiling per 30-dish scan | D-1, O1, PD Q1 | **≤ $0.50 hard ceiling**, $0.40 target, $0.20 stretch. Prohibited levers: never drop keys, floors C-1..C-8, the freeze or the fail-safe. Change effort or model only after an eval run. Over the ceiling, cut scope (2 pages, chat off) | PRD proposed a $0.40 ceiling, based on PD v1.0 ($0.37). Red team: $0.40 sits below the v1.1 estimate and invites unsafe cuts. I side with the red team |

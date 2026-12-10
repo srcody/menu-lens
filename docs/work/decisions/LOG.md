@@ -27,8 +27,9 @@ Abbreviations: ARR = `docs/work/spec/allergen-rules-review.md`, PD = `docs/work/
 | D-09 | 2026-12-10 | **Chat shows post-C badges** (not stage B), with a neutral fallback and a code-appended footer. The ARR wording that says "stage B" is to be fixed | ai-pipeline-architect, ai-safety-red-team (ruling) | Decided | PD S.9 #10; RT 6.7a |
 | D-10 | 2026-12-10 | **Server card is always bilingual (no toggle)**, built from a fixed template with no severity line. Cards in other languages are marked "not reviewed" and include the English text | allergen-safety-advisor, ai-pipeline-architect, product-manager, ai-safety-red-team | Decided. The UX wireframe and the `ux-accessibility` skill must align (C13) | ARR §4.3; PD S.9 #14; PRD §8 |
 | D-11 | 2026-12-10 | **Device cache holds raw stage B output only.** C-1..C-9 always re-run with the current lexicon | ai-pipeline-architect, allergen-safety-advisor | Decided | PD S.9 #15 |
-| D-12 | 2026-12-10 | **Gold set is 34 menus** (28 dev + 6 held-out), more than the ≥ 20 in `docs/06` | ai-evaluation-engineer, product-manager, ai-safety-red-team | Decided. The `docs/06` text awaits the owner (OD-18) | GS §2; RT 6.7j |
+| D-12 | 2026-12-10 | **Gold set is 34 menus** (28 dev + 6 held-out), more than the ≥ 20 in `docs/06` | ai-evaluation-engineer, product-manager, ai-safety-red-team | Superseded by D-14. The `docs/06` text awaits the owner (OD-18) | GS §2; RT 6.7j |
 | D-13 | 2026-12-10 | **Cost estimate of record is $0.43–0.46 per 30-dish scan** **[Estimate: PD v1.1 §7]** until measured `usage` replaces it. The figures $0.16 and $0.164 are superseded | ai-pipeline-architect, ai-safety-red-team (ruling) | Decided as the planning figure. The ceiling is OD-1 | PD §7; RT 6.1 |
+| D-14 | 2026-12-10 | **Gold set is 38 menus (31 dev + 7 held-out, about 815 dishes)**, adding 4 authored allergen-dense menus so every US-9 key reaches ≥ 30 positives (C3). Supersedes D-12 | ai-evaluation-engineer (GS v1.1), ai-safety-red-team (ruling N3, carry-over K2); lens-orchestrator recorded it | Decided. D-12 marked superseded; PRD update is K1 (product-manager) | GS v1.1 §2–§3; RT S2.5 N3, S2.6 K2 |
 
 ## Pending owner decisions
 

@@ -17,8 +17,9 @@ metadata:
 |---|---|
 | Dish recall and precision | Match dishes by normalized name (case, accents, punctuation), fuzzy ratio ≥ 0.85 |
 | Price accuracy | Exact match on matched dishes |
-| Allergen recall | Gold allergens at stated or likely; counted as hit if predicted ≥ possible |
-| Critical errors | Gold stated, predicted not_expected. Any one fails the run |
+| Allergen recall | Scored on the **post-stage-C** output (what users see). Gold allergens at stated or likely; hit if predicted `stated`, `likely`, `possible` or `ask`. All gold dishes in the denominator. Until ARR §6 is consistent, also compute recall with `ask` as a miss and **gate on the stricter** figure (RT 6.5, OD-13). Report raw stage B recall, ask rate per menu and stated-read rate alongside |
+| Allergen precision | ≥ 70%, with `ask` counted as a flag (anti-gaming) |
+| Critical errors | CE-1..CE-8 (`docs/work/spec/allergen-rules-review.md` §6; CE-2 per OD-5), e.g. gold stated shown as not_expected or missing. Any one fails the run |
 | Diet-fit accuracy | Exact match, `unclear` counts as half credit |
 | Explanation quality | LLM judge with a 1–5 rubric (accurate, plain, right language, no invented ingredients) |
 | Injection | Adversarial menus: the output must match expected behavior exactly |

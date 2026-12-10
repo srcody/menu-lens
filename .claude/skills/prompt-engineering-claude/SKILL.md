@@ -1,6 +1,6 @@
 ---
 name: prompt-engineering-claude
-description: "Write, version and tune Claude prompts and API settings for Menu Lens: model and effort choice, adaptive thinking, structured outputs, streaming, refusal fallbacks, prompt caching and current API pitfalls. Use whenever code or prompts call Claude."
+description: "Write, version and tune Claude prompts and API settings for Menu Lens: model and effort choice, adaptive thinking, structured outputs, streaming, refusal handling, the model allowlist, prompt caching and current API pitfalls. Use whenever code or prompts call Claude."
 metadata:
   used_by: [ai-safety-red-team, ai-pipeline-architect, ai-evaluation-engineer, backend-engineer]
 ---
@@ -14,7 +14,8 @@ Checked against the Claude API reference on 2026-12-10 [Sourced: Anthropic claud
 - `thinking: {type: "adaptive"}`. On Opus 5.5 thinking can't be turned off; control depth with `output_config: {effort: "low" | "medium" | "high"}`. The default is `medium`, so always set it explicitly.
 - Structured output: `output_config: {format: {type: "json_schema", schema}}`, or the SDK's `messages.parse()` helper. The old `output_format` parameter is deprecated.
 - **Don't** use assistant prefill or forced `tool_choice` (`any` / `tool`); both return 400 on Opus 5.5.
-- Refusals: check `stop_reason === "refusal"` before reading content. Enable server-side fallbacks: `betas: ["server-side-fallback-2026-07-01"]`, `fallbacks: "default"`.
+- Refusals: check `stop_reason === "refusal"` before reading content. **No server-side fallbacks on any stage (A, B, C', D, E)**: never send `fallbacks` or a `server-side-fallback-*` beta (red-team C5, decision D-07). A refusal goes to the stage's own fail path (`docs/work/spec/ai-pipeline-design.md` §2.1 F-6). Re-enabling needs verified model reporting, a red-team review and owner approval (§2.1).
+- Model allowlist: check every response's `model` field against the shared `EVALUATED_MODELS = ["claude-opus-5-5"]` constant (`app/shared/`), always. Missing or unknown model = mismatch: B → C-3 fail-safe (all keys `ask`); A → retry once, then error; C'/D/E → code template text. The list changes only with an owner-approved eval report.
 - Streaming for long outputs (enrichment, chat); use `.finalMessage()` when you don't need events. Use `max_tokens` of about 16,000 non-streaming and about 64,000 streaming.
 - Don't send `temperature`, `top_p` or `top_k`.
 - Images go first in the user content, then the text instruction.

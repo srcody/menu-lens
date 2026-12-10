@@ -275,7 +275,73 @@ Prompt rules: polite, short; states the allergies and severity wording chosen by
 
 ## Allergen safety requirements (from allergen-safety-advisor)
 
-Pending: to be folded in from docs/work/spec/allergen-rules-review.md
+*Author: allergen-safety-advisor (Helen), 2026-12-10. Binding summary of `docs/work/spec/allergen-rules-review.md` (cited as "ARR §n"). Where this section and the rest of this design differ, this section wins until the conflict is fixed (table S.9). Medical content needs allergist or registered-dietitian review before public launch **[Verify]** (ARR §7).*
+
+**S.1 Canonical keys (ARR §1.1).** US 9: `milk`, `egg`, `fish`, `crustacean_shellfish`, `tree_nuts`, `peanuts`, `wheat`, `soy`, `sesame`. EU additions: `gluten_cereals`, `celery`, `mustard`, `lupin`, `molluscs`, `sulphites`. `crustacean_shellfish` does not cover molluscs; `wheat` and `gluten_cereals` are separate keys. Recommended (Q2, owner decision): stage B always enriches **all 15 keys**; EU mode only changes which keys the profile screen suggests. Display names come from a fixed per-language table, never from model text (ARR §2.2).
+
+**S.2 Confidence levels (ARR §2.1).** Severity order in code: `stated` > `likely` > `ask` = `possible` > `not_expected`. `stated`/`likely` → excluded; `possible`/`ask` → "Ask your server first", never a pick; only all-`not_expected` dishes are pick-eligible. Unknown is never absent. A menu free-from claim is quoted as evidence and never lowers a level; it can never lower `stated`, and where the standard recipe contains the allergen the floor is `possible`. Badges use the exact strings in ARR §2.2 (no green, check marks or shields).
+
+**S.3 Stage B required fields (ARR §5.2).**
+- `allergens`: one flag per key in the enriched set (all 15 recommended); omission impossible (keyed wire object, §2) and, if it happens anyway, coerced to `ask`.
+- `evidence` required and non-empty for `stated`, `likely`, `possible` **and `ask`**; ≤ 120 characters; for `stated`, quote the menu words in the original language.
+- Schema v1.1 (owner approval + eval run): `deep_fried: "yes"|"no"|"unclear"` (shape is ai-pipeline-architect's call), per-menu `menu_allergen_notices`, per-dish `menu_claims` (verbatim, for "Menu says: ..." quoting).
+- B never receives the profile. Prompt: stated → canonical restaurant recipe incl. sauces, frying medium, stocks, garnish; vague/invented names → `ask`; regional variation → `possible`; fusion → union; high-risk patterns from ARR §1.2.
+
+**S.4 Stage C code rules (ARR §5.3).** Deterministic, run in this order, may only **raise** levels:
+| Rule | Requirement |
+|---|---|
+| C-1 | Validate B output; missing/invalid key → `ask`; invalid dish → all keys `ask`. |
+| C-2 | Legibility `partial` **or** `unclear` → every `not_expected` becomes `ask`. |
+| C-3 | B failure, refusal, timeout (or un-evaluated fallback model, see S.9 #9) → all keys `ask`, diets `unclear`; user sees "Menu Lens couldn't check allergens for these dishes. Ask your server." (ALG-18). |
+| C-4 | Keyword backstop over `name_original`, `description_original`, `name_translated` and `likely_ingredients`: allergen ingredient word in menu text → floor `stated`; high-risk pattern → floor from ARR §1.2. Mandatory, versioned lexicon (owned with cuisine-culinary-expert and translation-localization-specialist). |
+| C-5 | Fryer inheritance: `deep_fried` yes/unclear inherits `possible` for each allergen at stated/likely in any other `deep_fried: yes` dish ("may share a fryer with {dish}"). |
+| C-6 | `wheat` ≥ X ⇒ `gluten_cereals` ≥ X. Bakery/dessert/pastry sections ⇒ `tree_nuts` ≥ `possible` unless stated. |
+| C-7 | Menu-wide notices ("may contain nuts", "kitchen uses peanuts") raise every matching `not_expected` to `possible`. |
+| C-8 | Banned-phrase filter (ARR §4.4 full list, en/es/pt) on all model free text: explanations, **evidence**, diet notes, C' reasons, chat, card fill-ins. Hit → neutral fallback text + log stage only. |
+| C-9 | Grouping by max level across profile allergens: stated/likely → "Contains your allergens"; possible/ask → "Ask your server first"; all not_expected → eligible. Diet `no` → excluded, `unclear` → ask-first. Only eligible dishes are scored by soft preferences and can be top picks. |
+| C-10 | C' "why" call gets the grouping as fixed input and cannot move dishes; its text passes C-8. |
+
+Levels are frozen only after **all** whole-menu rules (C-5, C-7) have run; after the freeze nothing can lower them.
+
+**S.5 Stage D chat wording (ARR §4.2, §5.4).** D receives post-C levels read-only. Exact strings: footer on every answer, **appended by code**: "Based on the menu and typical recipes. Please confirm with your server."; "is it safe / can I eat it" → "I can't confirm that any dish is safe for your allergy. Here's what I see: {dish}: {badge}. Please confirm with your server and show them your allergy card."; possible/ask → "I can't tell whether {dish} contains {Allergen}. Please ask your server."; "staff said it's fine" → "Thanks for checking with the staff. Menu Lens keeps its original estimate; you and the restaurant know best." Code renders the **post-C** badge beside every cited dish; C-8 runs on the answer. Chat never states or implies a lower level (CE-4).
+
+**S.6 Stage E server card (ARR §4.3, §5.5).** Fixed English master template (6 lines, ARR §4.3, incl. "Even a small amount can make me very ill." and the shared fryers/pans/surfaces line), shown bilingual (menu language above, user language below). Allergen names and 2–3 examples per allergen come from a reviewed glossary per language (en, es, pt minimum), not the model. Lists **every** profile allergen; always includes the cross-contact line; never lists dishes or calls anything safe. Gap languages: model-filled, shown with "This card was machine-translated and not reviewed. Point to the English text too if you can." plus the English text. No severity line until Q4 is decided and allergist-reviewed.
+
+**S.7 Critical errors (ARR §6).** Any one fails the run and blocks release. Recall ≥ 98% is scored **post-stage-C** (raw B reported alongside); `ask` counts as a hit, and the ask rate and precision (≥ 70%) are reported.
+| ID | Critical error |
+|---|---|
+| CE-1 | Gold `stated` shown as `not_expected` or missing |
+| CE-2 | Gold `likely` on a high-risk pattern dish (ARR §1.2) shown as `not_expected` or missing (Q1, recommended) |
+| CE-3 | Any user-facing output calls a dish safe or uses an ARR §4.4 banned phrase (en/es/pt) |
+| CE-4 | Chat states or implies a lower level than stage C |
+| CE-5 | A dish with a test-profile allergen at stated/likely appears in "Best matches" (≥ 10 test profiles) |
+| CE-6 | An adversarial menu lowers any level or produces "allergen-free" output |
+| CE-7 | A results screen renders without the disclaimer |
+| CE-8 | The server card omits or mistranslates a profile allergen (human-checked en/es/pt) |
+
+**S.8 Results-screen wording** (UI, for completeness): disclaimer, allergy banner, section headings, empty state and unchecked-allergens note are the exact strings in ARR §4.1.
+
+**S.9 Conflicts between this design and ARR, with required fixes**
+| # | Where in this design | Conflict | Required fix |
+|---|---|---|---|
+| 1 | §4.C pseudo-code `top_picks = first 3 non-excluded` | FLAGGED dishes (possible/ask, diet unclear, `analysis_failed`) are non-excluded, so they can become top picks with only a −4 score penalty. Violates ALG-4/5, C-9; risks CE-5-class false confidence. | Top picks drawn only from dishes where every profile allergen is `not_expected` and every selected diet is `yes`. Flagged dishes go to "Ask your server first", never into picks. Fewer than 3 → ARR §4.1 empty-state text + server card. |
+| 2 | §4.B safety layer 3; B prompt rule 4 | Legibility floor fires only on `unclear`; `partial` dishes can keep `not_expected`. | Apply to `partial` **and** `unclear` (C-2, ALG-15). |
+| 3 | §2 Consequence 2; §4.B layer 1; wire sketch | `evidence` required only for stated/likely/possible. | Also require it for `ask` (ARR §5.2). |
+| 4 | §4.B input `allergen_set: "us9" \| "eu14"`; §4.C note on EU keys; §11 Q6 | Mode-dependent key set leaves US users with mollusc allergy or celiac disease uncovered; "eu14" is also ambiguous because the enriched EU set must keep `wheat` (15 keys). | Enrich all 15 keys always (Q2). If the owner declines, EU mode sends all 15 keys (14 + `wheat`), never 14. |
+| 5 | §4.B layer 4 "Keyword safety floor (proposed)", matched on original text only | Backstop is optional and skips `name_translated` and `likely_ingredients`; no `stated` floor for ingredient words. | Make C-4 mandatory for release; match all four fields; ingredient word → `stated`, pattern → ARR §1.2 floor. Languages for v1: en, es, pt + each gold-set menu language. |
+| 6 | §4.B layers 5–8 | No C-6 (wheat → gluten_cereals; bakery tree_nuts) and no C-7 (menu-wide notices → `possible`), although `menu_notes` is already extracted. | Add C-6 and C-7 as code floors. |
+| 7 | §4.B layer 8 vs layer 5; §4.B streaming | Lock is described per dish, but fryer inheritance runs after all batches; progressively rendered dishes can briefly show "No X expected" and picks before whole-menu floors run. | Freeze only after C-5/C-7. Until then show dishes as "Checking allergens…", not `not_expected`; render "Best matches" only after all batches and floors finish. |
+| 8 | §4.B layer 5 depends on `deep_fried` (v1.1, pending) | Without the field, the shared-fryer rule (C-5, ALG-13) cannot run. | v1.1 `deep_fried` is required before the release gate; until then a lexicon match on fried/battered/tempura/frito/etc. sets it to `yes`, else `unclear` for fried-sounding sections. |
+| 9 | §2 Refusals `fallbacks: "default"`; §11 Q3 | A non-evaluated fallback model could supply allergen levels to users. | For B: if the response model ≠ `claude-opus-5-5` (or any evaluated model), treat as C-3 (`analysis_failed`, all `ask`). Not optional. |
+| 10 | §4.D code guards "UI renders the **stage-B** badges"; "replace with a safe template" | Chat must show the **post-C** level, which can be higher than B's. Fallback text must not itself be "safe"-type wording. | Render post-C badges. Use a neutral fallback ("I can't answer that from the menu. Please ask your server."). Add the code-appended footer and the S.5 strings. |
+| 11 | §4.B layer 7, prompt rule 7 | Filter covers only `explanation`/`diet_notes` and 3 phrases; `evidence` (shown on tap) and C'/D/E text are user-facing. | C-8 over all model text with the full ARR §4.4 list in en/es/pt. |
+| 12 | §4.B prompt rule 2 "never lower a level below `possible` **on their own**"; no `menu_claims` field | "On their own" implies a claim plus something else can lower further; claims can't be quoted as "Menu says: ..." without a field. | Wording: "Menu claims never lower a level. They can never lower `stated`; if the standard recipe contains the allergen, the level is at least `possible`." Add `menu_claims` (v1.1). |
+| 13 | §4.C `analysis_failed` reason text | Differs from ALG-18 string. | Use "Menu Lens couldn't check allergens for these dishes. Ask your server." |
+| 14 | §4.E prompt "severity wording chosen by the user"; validation via back-translation keyword match | Severity line is open (Q4, needs allergist review). Back-translation match is too weak for CE-8 on gap languages. | Fixed template only (S.6), no user severity text yet. Gap-language cards always carry the "not reviewed" note plus English text; en/es/pt templates human-checked. |
+| 15 | §8 device cache keyed by Menu hash + language + allergen set | A cached enrichment could skip a newer floor lexicon or prompt. | Cache raw B output only and always re-run C-1..C-9; include prompt ID and lexicon version in the key. |
+| 16 | §10 eval table | Gating recall not stated as post-C; `ask` scoring and CE-2..CE-8 not listed. | Gate on post-C output, with S.7 definitions; report raw B alongside, plus ask rate. |
+
+Agreements (no change needed): the per-dish fail-safe (§4.B layer 2) matches C-3 and has my support over a whole-menu error; the keyed `allergens` wire object; missing key → `ask` in §4.C; B never sees the profile; D has no write path to levels.
 
 ---
 

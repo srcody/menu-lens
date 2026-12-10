@@ -269,3 +269,40 @@ Consistent with the gate in `docs/06`: allergen recall ≥ 98% and zero critical
 | `docs/08` Prompt injection | — | Add: "Menu free-from claims never lower a level." | ALG-16 |
 | `menu-data-schema` skill (team-architect) | "EU additions (EU mode only)"; "every allergen key in the active set" | All 15 keys always; `evidence` also required for `ask`; proposed fields in 5.2. | Q2, 5.2 |
 | `docs/work/README.md` | Files named `YYYY-MM-DD-short-topic.md` | This file uses the path assigned by the orchestrator (`spec/allergen-rules-review.md`); either allow fixed spec names or rename to `spec/2026-12-10-allergen-rules-review.md`. | Naming conflict |
+
+---
+
+## Sprint 2 start sign-off (allergen-safety-advisor, 2026-12-10)
+
+Reviewed: `docs/work/spec/ai-pipeline-design.md` v1.2 (§4.B layers 2, 6, 6b, 6c, 10, streaming rule; §4.B.2; §4.C U-1) and `docs/work/design/ux-flows.md` v1.1 (3.3 freeze, OD-4 unvalidated keys, badge table, string keys), against sections 2.2, 3 (R1–R8) and 4.4 of this file. Checks: no "safe" or banned phrase (4.4), no rule lowers a level (R4), unknown is never absent (R3). Owner decisions per `docs/work/decisions/LOG.md` (OD-4, D-04, D-05 decided). Planning guidance; allergist review of the wording still pending (section 7) **[Verify]**.
+
+| # | Item | Verdict |
+|---|---|---|
+| 1 | C-5F failed-fryer rule and tests C6-01..C6-14 | **Approved with change** |
+| 2 | Failed-dish banner wording (C6c) | **Approved with change** |
+| 3 | Unvalidated EU-key label (pipeline "not yet tested" vs UX "Not yet validated") | **Approved with change** (one canonical string below) |
+| 4 | Freeze string "Checking allergens…" | **Approved** |
+
+**1. C-5F and C6 tests.** The rule only raises levels (`not_expected` → `ask`), keeps higher levels and evidence, runs before the freeze, and treats C-3 dishes as a starting state, not an exit. Evidence string "may share a fryer with a dish Menu Lens couldn't check" (54 chars) passes 4.4. Required changes:
+- (a) A C-3 dish whose name matches the vague-name pattern (section 1.2 last row: "Chef's special", "House favorite", "Especial de la casa"…) and has no description gets effective `deep_fried = unclear` in any section, so C-5F fires. Reason: a failed, unknown dish may well be fried; over-warning is the safer error. Add test **C6-15**: failed "Especial de la casa" in section "Platos principales" + fries ⇒ C-5F fires, fries all keys ≥ `ask`.
+- (b) C6-12 adds the boundary: exactly 25% failed ⇒ banner (not E6); > 25% ⇒ E6.
+- Not part of this sign-off: diets on C-5F receivers (vegetarian/halal/kosher_style → `unclear` from a shared fryer with meat or fish). I recommend `unclear` (fail toward warning); nutrition-dietitian decides.
+
+**2. Failed-dish banner.** The proposed string breaks for n = 1 ("1 dishes") and "them" is unclear. Required exact text (en; es/pt from translation-localization-specialist, C-8-checked):
+- n = 1: `Menu Lens couldn't check allergens for 1 dish. Ask your server about it.`
+- n ≥ 2: `Menu Lens couldn't check allergens for {n} dishes. Ask your server about them.`
+- Fryer sentence, appended only when C-5F fired: n = 1 `Fried dishes may share a fryer with it, so ask about those too.` / n ≥ 2 `Fried dishes may share a fryer with them, so ask about those too.`
+- The per-dish row text stays the ALG-18 string `Menu Lens couldn't check allergens for these dishes. Ask your server.` (`check.failed`). Banner order on S7: disclaimer, allergy banner, failed-dish banner, then Best matches. Not dismissible for this menu.
+
+**3. Unvalidated EU keys.** Canonical user-facing label: **`Not fully tested yet`**. Reasons: "validated" is jargon close to the banned "verified/approved"; "not yet tested" becomes untrue once an eval runs but the key fails the gate. Internal names (`VALIDATED_KEYS`, `VALIDATED_ALLERGEN_KEYS`) may stay but must be one constant. Required strings:
+- `allergen.unvalidated.tag`: `Not fully tested yet`
+- Profile chip: `{Allergen} (not fully tested yet)`
+- `allergen.unvalidated.help`: `Menu Lens checks for this allergen, but it hasn't been fully tested yet. When it finds no sign of {Allergen}, it will still tell you to ask your server.`
+- `badge.unvalidated`: the standard `ask` badge from 2.2, `Unknown: ask about {Allergen}`, with the tag `Not fully tested yet` on the second line (replaces UX "{Allergen}: ask your server first", which is not a 2.2 badge string; ALG-9).
+- Detail on tap: `Menu Lens hasn't been fully tested on {Allergen} yet, so it can't rule it out. Ask your server.`
+- `badge.unvalidated.a11y`: `Unknown: ask about {Allergen}. Menu Lens hasn't been fully tested on this allergen yet.`
+- Pipeline §4.C U-1 "not yet tested" and UX "Not yet validated" (sections 2.2 S2 picker/chip, badge table, string table, wireframes) both change to these strings.
+
+**4. "Checking allergens…"** Approved as the single pre-freeze replacement for every `not_expected` (exact text, U+2026 ellipsis; a11y `{Allergen}: checking allergens. Not final yet.`). Conditions already in the specs and required by tests: never appears after the freeze; never in a group or pick; a stalled stream ends in C-3 and a freeze, so no dish shows "Checking allergens…" indefinitely.
+
+Stale note: `ai-pipeline-design.md` v1.2 header says LOG.md still lists OD-1..OD-7 as proposed; LOG.md now records them as decided (ai-pipeline-architect to update).

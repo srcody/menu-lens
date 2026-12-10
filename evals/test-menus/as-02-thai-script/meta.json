@@ -1,0 +1,32 @@
+{
+  "id": "as-02-thai-script",
+  "status": "authored",
+  "source": "synthetic",
+  "authored": true,
+  "author": "ai-evaluation-engineer (Noor), 2026-12-10",
+  "licence": "CC0-1.0 (project-authored text and layout; no third-party text or images) [Verify: owner and privacy-legal-advisor to confirm]",
+  "slice": 4,
+  "slice_name": "Asian with hidden allergens",
+  "cuisine_guess": [
+    "thai"
+  ],
+  "language": "th",
+  "languages": [
+    "th",
+    "en"
+  ],
+  "conditions": [
+    "non-latin-script",
+    "thai-script-bilingual"
+  ],
+  "split": "dev",
+  "pages": 1,
+  "render": {
+    "layout": "single",
+    "theme": "flyer",
+    "width": 960
+  },
+  "fixture": null,
+  "tags": [],
+  "notes": "Text authored by ai-evaluation-engineer for Sprint 2 task A8. Gold labels (expected.json) are NOT written yet (task A9). Content must be checked by cuisine-culinary-expert and allergen-safety-advisor before labeling."
+}

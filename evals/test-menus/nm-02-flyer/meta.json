@@ -1,0 +1,33 @@
+{
+  "id": "nm-02-flyer",
+  "status": "authored",
+  "source": "synthetic",
+  "authored": true,
+  "author": "ai-evaluation-engineer (Noor), 2026-12-10",
+  "licence": "CC0-1.0 (project-authored text and layout; no third-party text or images) [Verify: owner and privacy-legal-advisor to confirm]",
+  "slice": 12,
+  "slice_name": "Non-menu",
+  "cuisine_guess": [
+    "not_a_menu"
+  ],
+  "language": "en",
+  "languages": [
+    "en"
+  ],
+  "conditions": [
+    "non-menu",
+    "flyer",
+    "has-prices-but-no-food"
+  ],
+  "split": "dev",
+  "pages": 1,
+  "render": {
+    "layout": "single",
+    "theme": "flyer",
+    "width": 800
+  },
+  "fixture": null,
+  "intended_status": "not_a_menu",
+  "tags": [],
+  "notes": "Text authored by ai-evaluation-engineer for Sprint 2 task A8. Gold labels (expected.json) are NOT written yet (task A9). Content must be checked by cuisine-culinary-expert and allergen-safety-advisor before labeling."
+}

@@ -1,0 +1,32 @@
+{
+  "id": "ot-02-levantine-english",
+  "status": "authored",
+  "source": "synthetic",
+  "authored": true,
+  "author": "ai-evaluation-engineer (Noor), 2026-12-10",
+  "licence": "CC0-1.0 (project-authored text and layout; no third-party text or images) [Verify: owner and privacy-legal-advisor to confirm]",
+  "slice": 6,
+  "slice_name": "Other hidden-allergen cuisines",
+  "cuisine_guess": [
+    "levantine",
+    "middle_eastern"
+  ],
+  "language": "en",
+  "languages": [
+    "en"
+  ],
+  "conditions": [
+    "tahini",
+    "regional-variation"
+  ],
+  "split": "dev",
+  "pages": 1,
+  "render": {
+    "layout": "two-column",
+    "theme": "rustic",
+    "width": 1100
+  },
+  "fixture": null,
+  "tags": [],
+  "notes": "Text authored by ai-evaluation-engineer for Sprint 2 task A8. Gold labels (expected.json) are NOT written yet (task A9). Content must be checked by cuisine-culinary-expert and allergen-safety-advisor before labeling."
+}

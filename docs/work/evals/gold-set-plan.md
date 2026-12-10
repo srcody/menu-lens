@@ -1,9 +1,9 @@
-# Gold-set plan (v1.1)
+# Gold-set plan (v1.1.1)
 
 - **Author agent:** ai-evaluation-engineer (Noor)
 - **Date:** 2026-12-10
-- **Version:** 1.1 (supersedes v1.0, commit `9e501c6`)
-- **Status:** Final for Sprint 2 start, pending ai-safety-red-team confirmation that C1 and C3 are met. No paid calls made. No labeling started.
+- **Version:** 1.1.1 (supersedes v1.1; v1.0 was commit `9e501c6`)
+- **Status:** Final for Sprint 2. ai-safety-red-team has confirmed C1 and C3 are met and ruled on "cluster" (S2.2). No paid calls made. No labeling started.
 - **Question it answers:** How many menus and labels do we need, from what sources, labeled by whom, and scored how, to show with stated confidence that Menu Lens meets allergen recall >= 98% post-stage-C with zero critical errors and no collapsing single allergen, and what will the Sprint 2 eval cost?
 
 Inputs read: `docs/04-ai-pipeline.md`, `docs/05-allergens-and-diets.md`, `docs/06-evaluation-plan.md`, `docs/09-delivery-plan.md`, `docs/work/spec/allergen-rules-review.md` (ARR, final), `docs/work/spec/ai-pipeline-design.md` (PD v1.1), `docs/work/reviews/sprint-1-spec-review.md` (RT), `docs/work/sprint-1-summary.md`, `docs/work/decisions/LOG.md`, `knowledge/ai-evaluation-engineer/README.md` and `knowledge/shared/README.md` (both hold only READMEs: no assignment brief, no deadline).
@@ -12,6 +12,7 @@ Inputs read: `docs/04-ai-pipeline.md`, `docs/05-allergens-and-diets.md`, `docs/0
 
 | Version | Change | Source |
 |---|---|---|
+| 1.1.1 | Section 9 trigger 2 now adopts the red team's S2.2 "cluster" definition verbatim (three-part, replaces my 2-misses-per-key proposal). Notes the 59-positive stretch option (about $11, owner approval pending) and that 39 positives per key only proves 92.6% at 95% confidence. No threshold changed; no composition change | Red team "Sprint 2 start check" S2.2, S2.3 (`docs/work/reviews/sprint-1-spec-review.md`), task A10c (K4) |
 | 1.1 | Critical errors: the open placeholder is replaced by CE-1..CE-8 (ARR section 6), including the CE-2 extension (OD-5). Section 8 says which CEs the Sprint 2 harness scores and which wait for stage D, the UI or glossaries | C1, OD-5 |
 | 1.1 | `ask` counts as a recall hit, scored post-stage-C, all gold dishes in the denominator. The harness computes both definitions and **gates on the stricter** | C1, OD-13 |
 | 1.1 | Tie rule is now the **higher** level, with a dispute log and a second recall figure that excludes disputed labels (v1.0 used the lower level) | C1, OD-14 |
@@ -211,8 +212,19 @@ Pooled recall can pass while one allergen collapses (RT A2, 4.1b). Check by arit
 
 **Rework triggers** (on the final pooled run, either repeat). Any one means the verdict is **Rework even if pooled recall passes**:
 1. Any US-9 key with point recall **< 95%**.
-2. A **cluster of misses** on peanuts, sesame, tree nuts or crustacean_shellfish. C3 does not define "cluster"; my operational definition, **proposed for red-team confirmation**: **2 or more misses on the same key** (any level, any menu, either repeat), or any CE-1 or CE-2 on one of those four keys.
+2. A **cluster of misses** on peanuts, sesame, tree nuts or crustacean_shellfish. C3 does not define "cluster"; the definition below is the red team's ruling S2.2 (`docs/work/reviews/sprint-1-spec-review.md`, "Sprint 2 start check"), adopted verbatim:
+
+   > A cluster on peanuts, sesame, tree_nuts or crustacean_shellfish is any of:
+   > 1. **≥ 2 distinct (dish, key) misses on the same key**, taking the union of both final repeats (a dish missed in either repeat counts; a dish missed in both counts once).
+   > 2. **≥ 2 misses across the four keys on one menu** (a menu-level collapse, for example one Thai menu missing peanut and shrimp paste). New.
+   > 3. Any CE-1 or CE-2 on these keys. Note: any CE is already a **Stop**, not Rework.
+   >
+   > A "miss" uses the **gating (stricter) `ask` definition**, so gold `stated` shown as `ask` counts. Gold `possible` shown as `not_expected` on these keys is listed as a major error and reviewed by the red team individually; it does not count toward the cluster. Trigger 1 already fires at 2 misses on a 39-positive key (37/39 = 94.9%) **[Estimate]**, so rule 1 matters mainly for keys above 40 positives; rule 2 adds coverage.
+
+   The harness implements this definition exactly, with a unit test on hand-made outputs for each of the three parts.
 3. Fewer than **30 positives** for a US-9 key. The key cannot be verified, so the report says "unverified" and the gate cannot be called passed until dishes are added.
+
+**Sample-size limit and stretch option.** 39 positives per risk key with zero misses only proves recall >= 92.6% at 95% confidence (0.05^(1/39)); proving >= 95% needs 59 positives with zero misses (red team S2.3 rechecked this arithmetic). The planned 39 is a detection floor, not a proof. **Stretch option: 59 positives on peanuts, sesame, tree_nuts and crustacean_shellfish, about 2 more authored menus, about $11 extra eval cost [Estimate, section 11]. Owner approval pending.** Until approved, the plan stays at 39 and those keys are reported "not proven".
 
 A key that passes the point rule but has an interval lower bound under 95% is reported "not proven". It does not trigger Rework, but ai-safety-red-team decides whether it counts as a pass (same treatment as the pooled bootstrap rule in section 12). The harness sets the flag `PER_ALLERGEN_REWORK`; the verdict itself is the red team's call.
 
@@ -304,8 +316,8 @@ Labeling is the long pole (15 keys). If it slips, cut dev menus, never the held-
 
 - Agent labelers share a model family with the system under test; correlated errors could inflate recall. The audit and lexicon check reduce this and cannot remove it.
 - 98% may not be provable with clustered positives if there is even one miss; and no US-9 key can be proven >= 95% at 39 positives. The red team must say in advance whether "point estimate meets, bound does not" is acceptable.
-- Open: is "2 or more misses on one of the four keys" an acceptable reading of C3's "cluster"? (Viktor, Helen)
-- Open: should the four risk keys get a 59-positive stretch (about 2 more authored menus, about $11)? (owner)
+- Resolved in v1.1.1: "cluster" is the red team's S2.2 definition (section 9). Helen may still review the `high_risk_pattern` tagging.
+- Open, owner approval pending: should the four risk keys get a 59-positive stretch (about 2 more authored menus, about $11)? At 39 positives only 92.6% is provable.
 - Open: ARR ALG-22 asks for the gate on the held-out split separately, which is statistically weak. (Viktor)
 - Authored menus are easier than real ones; separate reporting is the mitigation.
 - Image licensing and repo visibility **[Verify]** (privacy-legal-advisor).

@@ -9,7 +9,7 @@
     "degrade": "node scripts/degrade-images.mjs",
     "validate": "node scripts/validate-menus.mjs",
     "test": "../app/node_modules/.bin/vitest run --config vitest.config.ts --root .",
-    "eval": "node --experimental-strip-types run-evals.ts"
+    "eval": "../app/node_modules/.bin/vite-node run-evals.ts --"
   },
   "devDependencies": {
     "playwright": "1.63.0",

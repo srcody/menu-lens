@@ -8,7 +8,8 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": ["node"]
+    "types": ["node"],
+    "paths": { "vitest": ["./node_modules/vitest"] }
   },
   "include": ["shared", "netlify", "tests", "../evals/**/*.ts"]
 }

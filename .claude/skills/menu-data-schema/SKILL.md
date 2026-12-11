@@ -2,7 +2,7 @@
 name: menu-data-schema
 description: "The canonical Menu Lens data contract: the Menu, Dish, EnrichedDish, AllergenFlag and Profile JSON shapes and allergen keys shared by prompts, functions, the frontend and evals. Use whenever data crosses a boundary."
 metadata:
-  used_by: [ai-safety-red-team, ai-pipeline-architect, ai-evaluation-engineer, translation-localization-specialist, cuisine-culinary-expert, allergen-safety-advisor, nutrition-dietitian, frontend-engineer, backend-engineer, qa-test-engineer]
+  used_by: [ai-pipeline-architect, ai-evaluation-engineer, frontend-engineer]
 ---
 
 # Menu data schema (v1.1)

@@ -2,7 +2,7 @@
 name: product-requirements
 description: "Write and maintain the Menu Lens product requirements: PRD, user stories with acceptance criteria, MVP cut, prioritization (MoSCoW) and success metrics. Use when deciding what to build or checking whether something is done."
 metadata:
-  used_by: [product-manager, ux-designer]
+  used_by: [product-manager]
 ---
 
 # Product requirements

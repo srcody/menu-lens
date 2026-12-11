@@ -2,7 +2,7 @@
 name: netlify-claude-functions
 description: "Build the Menu Lens backend on Netlify Functions in TypeScript: Claude API calls with @anthropic-ai/sdk, input validation, streaming responses, schema validation, rate limits, secrets and deploy settings. Use for any server-side code or deploy question."
 metadata:
-  used_by: [ai-pipeline-architect, frontend-engineer, backend-engineer]
+  used_by: [backend-engineer]
 ---
 
 # Netlify Functions and the Claude API

@@ -2,7 +2,7 @@
 name: react-pwa-camera
 description: "Build the Menu Lens frontend: React + TypeScript + Vite PWA, camera capture and image prep, streaming results, on-device storage, i18n and the ranking module. Use for any frontend code."
 metadata:
-  used_by: [ux-designer, frontend-engineer]
+  used_by: [frontend-engineer]
 ---
 
 # React PWA with camera

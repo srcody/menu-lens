@@ -2,7 +2,7 @@
 name: allergen-taxonomy
 description: "The Menu Lens allergen reference: US 9 and EU 14 allergens, their hidden sources on menus, cross-contact rules, the five confidence levels and required warning wording. Use for any allergen logic, label, test or copy."
 metadata:
-  used_by: [product-manager, ai-safety-red-team, ai-pipeline-architect, ai-evaluation-engineer, cuisine-culinary-expert, allergen-safety-advisor, nutrition-dietitian, ux-designer, qa-test-engineer, privacy-legal-advisor]
+  used_by: [ai-safety-red-team, cuisine-culinary-expert, allergen-safety-advisor]
 ---
 
 # Allergen taxonomy

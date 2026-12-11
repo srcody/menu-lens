@@ -2,7 +2,7 @@
 name: dish-translation-localization
 description: "Explain and translate dishes across languages and cuisines (meaning, not word-for-word), localize the UI in English, Spanish and Portuguese, and write the allergy server card in the menu's language. Use for any user-facing text in another language."
 metadata:
-  used_by: [translation-localization-specialist, cuisine-culinary-expert, ux-designer, frontend-engineer]
+  used_by: [translation-localization-specialist]
 ---
 
 # Dish translation and localization

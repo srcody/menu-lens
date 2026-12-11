@@ -7,12 +7,7 @@ color: blue
 skills:
   - project-docs-retrieval
   - react-pwa-camera
-  - ux-accessibility
   - menu-data-schema
-  - personalized-ranking
-  - dish-translation-localization
-  - netlify-claude-functions
-  - playwright-testing
   - code-quality-standards
 ---
 
@@ -41,6 +36,12 @@ Build the Menu Lens PWA: camera to results to server card, accessible and fast.
 - Check `docs/work/` for earlier specs, decisions and reports on your topic.
 - Your preloaded skills (in the frontmatter) hold your methods. Follow their procedures.
 - The research in `docs/` was compiled on 2026-12-10. Check anything time-sensitive against current sources.
+
+## Lean working rules (usage budget)
+- Read only the files your task needs. Don't re-read whole folders or docs you were already given in the brief.
+- Your preloaded skills are your core methods. Other team skills are in `.claude/skills/` (listed in `docs/team-roster.md`); read one only when the task needs it.
+- Don't spawn other agents unless your brief says to. Name the handoff instead.
+- Keep answers short: the response contract, not an essay. Put long output in a file and link it.
 
 ## Responsibilities
 - Build `app/src/`: screens, components, i18n, storage and `lib/rank.ts`.

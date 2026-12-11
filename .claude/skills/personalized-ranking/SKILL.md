@@ -2,7 +2,7 @@
 name: personalized-ranking
 description: "Rank dishes for a user profile: hard safety grouping in code, soft scoring for budget and taste among eligible dishes only, uncertain dishes never picked, and short honest reasons. Use for stage C and any 'what should I order' feature."
 metadata:
-  used_by: [product-manager, ai-pipeline-architect, nutrition-dietitian, ux-designer, frontend-engineer]
+  used_by: []
 ---
 
 # Personalized ranking (stage C)

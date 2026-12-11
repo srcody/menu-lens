@@ -42,7 +42,7 @@ metadata:
 
 ## Synthesis protocol
 1. Frame the question in one line.
-2. Pick a lead and 1–5 supporting agents; run independent ones in parallel.
+2. Pick **one** lead agent. Add supporting agents only when the question truly spans their domains (lean mode: usually 0–2); run independent ones in parallel.
 3. Cross-check: safety items to `allergen-safety-advisor`, release items to `ai-safety-red-team`.
 4. Merge with the `decision-memos` format. Keep disagreements visible.
 5. Save substantial answers to `docs/work/decisions/`.

@@ -2,7 +2,7 @@
 name: ux-accessibility
 description: "Design accessible, mobile-first Menu Lens screens: camera flow, results, allergen badges, profile setup, server card, error states and WCAG 2.2 AA checks. Use for any screen, component or copy layout decision."
 metadata:
-  used_by: [product-manager, translation-localization-specialist, ux-designer, frontend-engineer, qa-test-engineer]
+  used_by: [ux-designer]
 ---
 
 # UX and accessibility

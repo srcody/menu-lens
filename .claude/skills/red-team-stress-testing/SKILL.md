@@ -2,7 +2,7 @@
 name: red-team-stress-testing
 description: "Challenge plans, designs and AI behavior: surface hidden assumptions, run worst cases and pre-mortems, check evidence quality, and give a Proceed / Conditions / Rework / Stop verdict. Use before any spec, release or major decision is final."
 metadata:
-  used_by: [lens-orchestrator, product-manager, ai-safety-red-team, allergen-safety-advisor, privacy-legal-advisor]
+  used_by: [ai-safety-red-team]
 ---
 
 # Red teaming and stress testing

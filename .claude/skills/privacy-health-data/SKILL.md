@@ -2,7 +2,7 @@
 name: privacy-health-data
 description: "Apply privacy-by-design and health-data caution to Menu Lens: data minimization, on-device storage, EXIF stripping, logging rules, disclaimers, terms, and the laws that may apply (FTC Health Breach Notification Rule, state health-data laws, COPPA). Use for any feature touching user data or user-facing legal text."
 metadata:
-  used_by: [product-manager, ai-safety-red-team, allergen-safety-advisor, backend-engineer, privacy-legal-advisor]
+  used_by: [privacy-legal-advisor]
 ---
 
 # Privacy and health data

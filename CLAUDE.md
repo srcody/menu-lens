@@ -48,7 +48,16 @@ Use **team-architect**, for example "Use team-architect to add an analytics agen
 | Build | `ux-designer`, `frontend-engineer`, `backend-engineer`, `qa-test-engineer` |
 | Launch | `privacy-legal-advisor`, `demo-presentation-coach` |
 
-Models: **opus** for judgment-heavy roles (7), **sonnet** for specialist building (8), **haiku** for fast drafting (1). Personas: Aria (orchestrator), Jordan (product), Viktor (red team), Wren (team architect), Kai (AI pipeline), Noor (evals), Mateo (translation), Rosa (cuisine), Helen (allergens), Leo (nutrition), Mika (UX), Sasha (frontend), Omar (backend), Tess (QA), Celeste (privacy), Pip (demo).
+Models: **opus** for the two safety gatekeepers (`allergen-safety-advisor`, `ai-safety-red-team`), **sonnet** for everyone else (13), **haiku** for fast drafting (1). Personas: Aria (orchestrator), Jordan (product), Viktor (red team), Wren (team architect), Kai (AI pipeline), Noor (evals), Mateo (translation), Rosa (cuisine), Helen (allergens), Leo (nutrition), Mika (UX), Sasha (frontend), Omar (backend), Tess (QA), Celeste (privacy), Pip (demo).
+
+## Lean mode: keep usage down
+The project has a weekly Claude usage budget. Every agent call starts fresh and re-reads files, so:
+- **One agent per task.** Bring in reviewers only at sprint gates or for allergen and safety changes.
+- **Do simple work directly** in the main session (small edits, running tests, git) instead of spawning an agent.
+- **Short briefs, short answers.** Give agents only the files they need; agents return the response contract, not essays.
+- **No duplicate work.** One labeler plus a spot-check, not two full independent passes.
+- **Fresh session per sprint.** Run `/compact` when a session gets long. Use `/model sonnet` for routine coding.
+- **Tests focus on safety paths and the main user flow.** Don't grow the suite for its own sake.
 
 ## Conventions every agent follows
 - **Evidence labels:** every figure or claim is **[Sourced]**, **[Estimate]** (inputs shown) or **[Verify]**.

@@ -2,7 +2,7 @@
 name: ai-eval-harness
 description: "Build and run the Menu Lens AI evaluation: gold test menus, deterministic scorers, LLM-as-judge rubrics, regression reports and release thresholds. Use before any prompt, model or schema change ships."
 metadata:
-  used_by: [ai-safety-red-team, ai-pipeline-architect, ai-evaluation-engineer, allergen-safety-advisor, qa-test-engineer]
+  used_by: [ai-evaluation-engineer]
 ---
 
 # AI evaluation harness

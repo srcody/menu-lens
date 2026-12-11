@@ -2,7 +2,7 @@
 name: prompt-engineering-claude
 description: "Write, version and tune Claude prompts and API settings for Menu Lens: model and effort choice, adaptive thinking, structured outputs, streaming, refusal handling, the model allowlist, prompt caching and current API pitfalls. Use whenever code or prompts call Claude."
 metadata:
-  used_by: [ai-safety-red-team, ai-pipeline-architect, ai-evaluation-engineer, backend-engineer]
+  used_by: [ai-pipeline-architect, backend-engineer]
 ---
 
 # Prompt engineering for Claude

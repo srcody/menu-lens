@@ -10,6 +10,11 @@ metadata:
 
 Run this sprint: **$ARGUMENTS**
 
+## Lean mode
+- One agent per task; do small edits, test runs and git in the main session yourself.
+- Reviews only at the gate: one combined red-team pass, plus allergen-safety-advisor if allergen logic changed.
+- Start the sprint in a fresh session; run `/compact` when context grows.
+
 ## Steps
 1. **Plan:** have `lens-orchestrator` read `docs/09-delivery-plan.md` and `docs/work/`, then list this sprint's tasks: owner agent, inputs, output file, dependencies. Show the plan to the project owner before spending on paid API calls.
 2. **Execute** in dependency order, delegating with the Agent tool (agent name as `subagent_type`). Run independent tasks in parallel.

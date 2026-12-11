@@ -2,7 +2,7 @@
 name: dish-ingredient-inference
 description: "Infer the likely ingredients, preparation and hidden allergens of a dish from its name, description and cuisine, with evidence and confidence. Use for stage B enrichment, gold-set labeling and reviewing model outputs."
 metadata:
-  used_by: [ai-pipeline-architect, ai-evaluation-engineer, translation-localization-specialist, cuisine-culinary-expert, allergen-safety-advisor, nutrition-dietitian]
+  used_by: [cuisine-culinary-expert, allergen-safety-advisor]
 ---
 
 # Dish ingredient inference

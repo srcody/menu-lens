@@ -2,7 +2,7 @@
 name: nutrition-estimation
 description: "Estimate calorie and macro ranges for restaurant dishes from the dish, cuisine and typical portion, and decide when to show ranges or nothing. Use for calorie features, diet scoring and nutrition copy."
 metadata:
-  used_by: [cuisine-culinary-expert, nutrition-dietitian]
+  used_by: [nutrition-dietitian]
 ---
 
 # Nutrition estimation

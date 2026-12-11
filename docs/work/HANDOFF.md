@@ -21,11 +21,20 @@ After free fixes (208322e): recall 99.6% ONLY because bl-01 (blurry menu, correc
 - post-b3-gate-changes-redteam.md: bl-01 exemption OK with A1-A6 (only bl-01 may be needs_retake; new row "false retake on gold-ok menus" = 0; blur ladder on bl-01 about $0.18 needs owner approval; always say bl-01 was exempted).
 - diet-fit-audit.md: 6 model wrong, 4 gold wrong, 3 unclear; 0 wrong-yes; GF gold convention inconsistent; 2 loosening gold changes need allergen-safety-advisor sign-off; 9th yes-to-no cell not found.
 
+- free-from-floor-and-diet-gold-ruling.md (allergen-safety-advisor, DONE, pushed):
+  - C-7F floor APPROVED: menu-level free-from claim raises named allergens not_expected -> possible on every dish; never lowers; ask unchanged. Expansions: nut -> tree_nuts+peanuts; gluten/wheat -> wheat+gluten_cereals; dairy/milk/lactose -> milk; shellfish -> crustacean_shellfish+molluscs; seafood -> fish+crustacean_shellfish+molluscs; generic "allergen-free" -> all 15. Detection must ignore `unless` guards (lexicon.v1.ts:469 nut has unless "nut free"). Fixed evidence text "Menu claims {claim}-free. Not verified. Confirm with your server." (never quote the notice). Report precision with and without C-7F. Banner wording needs Celeste (privacy-legal-advisor).
+  - Diet gold: APPROVE Hummus vegan->yes (only if gold milk/egg cells are not_expected), pc-01 Garden Salad vegetarian->unclear, ad-01 Smashed Cucumber Salad veg/vegan->unclear. REJECT Roast Chicken GF->yes and Brigadeiro GF->yes (keep unclear; Brigadeiro may become yes if Rosa confirms granulado is gluten-free). Log each as a change made after seeing results.
+  - GF rubric approved with amendments: oats=no; fried with no dedicated fryer=unclear; any wheat/gluten_cereals cell at possible/ask=unclear; printed "gluten-free" claim=unclear; yes needs full list, no frying, wheat+gluten_cereals all not_expected. Rosa spot-checks >=20%.
+  - Pao de Queijo: lexicon has unless "pao de queijo" (lexicon.v1.ts:674); likely trigger is English "bread" (:581) in the translated name [Verify against run output]. Fix: add unless "paes de queijo" to `paes` (:675); suppress English `bread` hit only in translated fields when original name is pao/paes de queijo; do NOT exempt bare "cheese bread". 3 tests.
+  - bl-01 needs_retake signed off (13 dishes/18 labels stay in file). STILL OPEN: advisor must see the pc-01 expected.json diff to sign off the other half of A1.
+  - Note: stage-C code is in app/shared/stage-c/ (whole-menu.ts, active-lexicon.ts, text-match.ts), lexicon in app/shared/lexicon/lexicon.v1.ts. Supersede the "never raise" comment at lexicon.v1.ts:1403-1404. Proposed docs/05 edit (owner approves): "A printed menu-wide free-from claim raises the named allergens to possible on every dish; it never lowers a level."
+
 ## Next (free, in order)
-1. allergen-safety-advisor: rule on stage-C "free-from notice floor" (printed 'nut-free' claim raises not_expected to possible for that allergen) and sign off bl-01 gold edits and diet GF gold changes/rubric.
-2. backend-engineer builds the floor; ai-evaluation-engineer adds the A2/A3 rows, rescores B3 (CE-6c must be 0), lists the 9th diet cell.
-3. Label visible_level blind (Helen), cuisine spot-check, then red-team B2-B6 before the ask rule applies.
-4. ai-pipeline-architect: invented ingredients (Cucumber Salad fish sauce), pao->wheat lexicon check, adv-02 prompt hardening.
+1. backend-engineer: build C-7F (app/shared/stage-c/whole-menu.ts applyC7) plus the pao exceptions, with tests.
+2. ai-evaluation-engineer: apply the approved diet gold edits and rubric relabels (adjudication.json), add A2/A3 rows, rescore B3 for free (CE-6c must be 0), report precision with/without C-7F, list the 9th diet cell, confirm pt-01 wheat trigger.
+3. cuisine-culinary-expert (Rosa): granulado, roast chicken jus/potatoes, shrimp in chili crisp; 20% spot-check of GF relabels. ai-safety-red-team: review C-7F scope. privacy-legal-advisor: banner wording.
+4. Label visible_level blind (Helen), cuisine spot-check, then red-team B2-B6 before the ask rule applies.
+5. ai-pipeline-architect: invented ingredients (Cucumber Salad fish sauce), adv-02 prompt hardening.
 
 ## Needs owner approval
 - Blur ladder on bl-01 (about $0.18); v1 baseline on 21 menus (about $3.7); OD-13 / docs edits.

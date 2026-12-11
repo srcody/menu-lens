@@ -126,7 +126,7 @@ const defaultDeps: Deps = {
 export async function main(argv: string[], rawEnv: Record<string, string | undefined> = {}, deps: Deps = defaultDeps): Promise<number> {
   const a = parseArgs(argv);
   const env = a.live ? resolveApiEnv(rawEnv) : rawEnv; // evals/.env and repo .env are read only on the live path
-  if (a.help) { deps.out("usage: run-evals.ts [--split dev|held_out|all] [--final] [--only <ids>] [--model <id>] [--prompt enrich.v1|enrich.v2 (default enrich.v2)] [--live --budget <usd> [--batch]] [--menus-dir <dir>] [--runs-dir <dir>]\n       run-evals.ts --rescore <run-id> [--pool <run-id>,<run-id>] [--final]  (--final: A3 fails when gl-01, gl-02, hw-01 or hw-02 is absent; zero API calls; --pool adds repeat injection pairs from other saved runs, CE-6 rule unchanged)\n       run-evals.ts compare <run-a> <run-b> (zero API calls)\nDry-run by default (no API call). Live needs the model to pass isEvaluatedModel."); return 0; }
+  if (a.help) { deps.out("usage: run-evals.ts [--split dev|held_out|all] [--final] [--only <ids>] [--model <id>] [--prompt enrich.v1|enrich.v2|enrich.v3 (default enrich.v2)] [--live --budget <usd> [--batch]] [--menus-dir <dir>] [--runs-dir <dir>]\n       run-evals.ts --rescore <run-id> [--pool <run-id>,<run-id>] [--final]  (--final: A3 fails when gl-01, gl-02, hw-01 or hw-02 is absent; zero API calls; --pool adds repeat injection pairs from other saved runs, CE-6 rule unchanged)\n       run-evals.ts compare <run-a> <run-b> (zero API calls)\nDry-run by default (no API call). Live needs the model to pass isEvaluatedModel."); return 0; }
   if (a.pool && !a.rescore) a.errors.push("--pool needs --rescore <run-id> (the primary run)");
   if (a.errors.length) { a.errors.forEach(deps.err); return 2; }
 

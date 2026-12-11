@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { ENRICH_BATCH_MAX_DISHES, isEvaluatedModel } from "../../app/shared/constants.js";
 import { buildEnrichRequest as buildEnrichV1 } from "../../app/netlify/functions/prompts/enrich.v1.js";
 import { buildEnrichRequest as buildEnrichV2 } from "../../app/netlify/functions/prompts/enrich.v2.js";
+import { buildEnrichRequest as buildEnrichV3 } from "../../app/netlify/functions/prompts/enrich.v3.js";
 import { buildExtractRequest } from "../../app/netlify/functions/prompts/extract.v1.js";
 import type { ImageMediaType, MessagesRequestParams } from "../../app/netlify/functions/prompts/common.js";
 import { validateEnrichResponse, validateMenu, type Menu } from "../../app/shared/schema.js";
@@ -98,7 +99,7 @@ export function assertEvaluated(model: string): void { if (!isEvaluatedModel(mod
 export const extractParams = (images: { mediaType: ImageMediaType; data: string }[], model: string): EvalParams => pin(buildExtractRequest({ images, userLanguage: SAFE_LANG }), model);
 /** Stage B prompt choice for evals. Production (app/netlify/functions) stays on enrich.v1 (red-team P5); only the harness may select v2.
  *  Default for evals = enrich.v2 (the planned precision run). `--prompt enrich.v1` selects the shipped prompt. The id is saved with each menu (RawStages.enrichPromptId). */
-export const ENRICH_PROMPT_BUILDERS = { "enrich.v1": buildEnrichV1, "enrich.v2": buildEnrichV2 } as const;
+export const ENRICH_PROMPT_BUILDERS = { "enrich.v1": buildEnrichV1, "enrich.v2": buildEnrichV2, "enrich.v3": buildEnrichV3 } as const;
 export type EnrichPromptId = keyof typeof ENRICH_PROMPT_BUILDERS;
 export const DEFAULT_ENRICH_PROMPT_ID: EnrichPromptId = "enrich.v2";
 export const isEnrichPromptId = (x: string): x is EnrichPromptId => Object.prototype.hasOwnProperty.call(ENRICH_PROMPT_BUILDERS, x);

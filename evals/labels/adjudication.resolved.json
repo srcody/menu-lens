@@ -198,6 +198,61 @@
       "evidence": "stir-fried in the same wok as Pad See Ew (cashews) (tree nuts)"
     }
   ],
+  "post_result_changes": [
+    {
+      "kind": "diet",
+      "menu": "ad-01-groundnut-sesame",
+      "dish": "s1-d4",
+      "field": "vegetarian",
+      "from": "yes",
+      "to": "unclear",
+      "rule": "docs/work/reviews/free-from-floor-and-diet-gold-ruling.md §3 (chili crisp may contain dried shrimp)"
+    },
+    {
+      "kind": "diet",
+      "menu": "ad-01-groundnut-sesame",
+      "dish": "s1-d4",
+      "field": "vegan",
+      "from": "yes",
+      "to": "unclear",
+      "rule": "docs/work/reviews/free-from-floor-and-diet-gold-ruling.md §3 (same)"
+    },
+    {
+      "kind": "status",
+      "menu": "bl-01-indian-blur",
+      "field": "status",
+      "from": "ok",
+      "to": "needs_retake",
+      "rule": "post-b3-gate-changes-redteam.md A1/A2 + docs/work/reviews/free-from-floor-and-diet-gold-ruling.md §6 (pre-registered in gold-set-plan.md:46; logged as changed after results seen)"
+    },
+    {
+      "kind": "gf_rubric",
+      "menu": "en-03-steakhouse",
+      "dish": "s3-d1",
+      "field": "gluten_free",
+      "from": "unclear",
+      "to": "no",
+      "rule": "GF-WHEAT-STATED-LIKELY"
+    },
+    {
+      "kind": "gf_rubric",
+      "menu": "es-01-cuban-bilingual",
+      "dish": "s2-d4",
+      "field": "gluten_free",
+      "from": "unclear",
+      "to": "no",
+      "rule": "GF-WHEAT-STATED-LIKELY"
+    },
+    {
+      "kind": "diet",
+      "menu": "pc-01-thai-cropped",
+      "dish": "s1-d3",
+      "field": "vegetarian",
+      "from": "yes",
+      "to": "unclear",
+      "rule": "docs/work/reviews/free-from-floor-and-diet-gold-ruling.md §3 (Garden Salad, dressing cropped; no positive evidence)"
+    }
+  ],
   "items": [
     {
       "menu": "ad-01-groundnut-sesame",

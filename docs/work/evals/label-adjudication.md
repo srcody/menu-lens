@@ -56,6 +56,8 @@ Generated 2026-12-11 from decisions v1. Do not edit between the markers; rerun t
 
 Post-merge rulings applied by rule: 17 (HS-VARIANT-GARNISH H-GOLD-1 x2; XC-SHARED-PREP H-GOLD-2/R2 x15). Banned-text diet_notes rewritten: 4. C9 bilingual text filled: 17.
 
+Changes made after results were seen (run 20261211-182948-claude-opus-5-5): 6 (diet docs/work/reviews/free-from-floor-and-diet-gold-ruling.md §3 (Garden Salad, dressing cropped; no positive evidence) x1; diet docs/work/reviews/free-from-floor-and-diet-gold-ruling.md §3 (chili crisp may contain dried shrimp) x1; diet docs/work/reviews/free-from-floor-and-diet-gold-ruling.md §3 (same) x1; gf_rubric GF-WHEAT-STATED-LIKELY x2; status post-b3-gate-changes-redteam.md A1/A2 + docs/work/reviews/free-from-floor-and-diet-gold-ruling.md §6 (pre-registered in gold-set-plan.md:46; logged as changed after results seen) x1).
+
 C-6 floors applied after merge: 0. Dish-field conflicts (deep_fried, diets): 270. Warnings: 0.
 
 | Menu | Dishes | Changed vs Rosa | Changed vs Helen | gold.disputed |

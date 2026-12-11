@@ -515,8 +515,8 @@
             }
           ],
           "diets": {
-            "vegetarian": "yes",
-            "vegan": "yes",
+            "vegetarian": "unclear",
+            "vegan": "unclear",
             "pescatarian": "yes",
             "gluten_free": "unclear",
             "dairy_free": "yes",

@@ -70,6 +70,24 @@ for (const d of D.post_rulings ?? []) {
   post.set(id, d);
 }
 const usedPost = new Set<string>();
+// Gold changes made AFTER results were seen (2026-12-11, B3 run 20261211-182948-claude-opus-5-5). Every one is logged in
+// adjudication.resolved.json (post_result_changes). status_overrides: bl-01 ok -> needs_retake. diet_edits: explicit single cells,
+// "from" must equal the merged value. gf_rubric: mechanical gluten_free relabels (tighten only, never loosen).
+const statusOverrides = new Map<string, any>();
+for (const d of D.status_overrides ?? []) statusOverrides.set(d.menu, d);
+const dietEdits = new Map<string, any>();
+for (const d of D.diet_edits ?? []) {
+  const id = `${d.menu}|${d.dish}|${d.diet}`;
+  if (dietEdits.has(id)) throw new Error(`duplicate diet edit ${id}`);
+  if (!(DIETS as readonly string[]).includes(d.diet) || !d.from || !d.to || !d.ruling) throw new Error(`diet edit ${id}: needs diet, from, to, ruling`);
+  dietEdits.set(id, d);
+}
+const usedDietEdits = new Set<string>();
+const usedStatus = new Set<string>();
+const usedTwAdd = new Set<string>();
+const postResultChanges: { kind: string; menu: string; dish?: string; field: string; from: string; to: string; rule: string }[] = [];
+const GF = D.gf_rubric ?? null;
+const OATS = /\b(oats?|oatmeal|aveia|avena)\b/i;
 const postItems: { menu: string; dish: string; key: Key; from: Level; to: Level; reason: string; rule: string; evidence: string }[] = [];
 const noteRewrites = new Map<string, string>();
 for (const d of D.banned_text_rewrites ?? []) noteRewrites.set(`${d.menu}|${d.dish}`, d.note);
@@ -139,9 +157,16 @@ for (const m of menus) {
   if (!fs.existsSync(metaPath)) { errors.push(`${m}: evals/test-menus/${m}/meta.json missing`); continue; }
   const meta = load(metaPath);
   const hg = h.gold ?? {}, rg = r.gold ?? {};
-  const status = hg.expected_status ?? h.status ?? "ok";
+  const labelStatus = hg.expected_status ?? h.status ?? "ok";
   const rStatus = rg.expected_status ?? r.expected_status;
-  if (rStatus && rStatus !== status) errors.push(`${m}: expected_status differs (rosa ${rStatus}, helen ${status})`);
+  if (rStatus && rStatus !== labelStatus) errors.push(`${m}: expected_status differs (rosa ${rStatus}, helen ${labelStatus})`);
+  const so = statusOverrides.get(m);
+  if (so) {
+    usedStatus.add(m);
+    if (so.from !== labelStatus) errors.push(`${m}: status override expects ${so.from} but labels say ${labelStatus}`);
+    postResultChanges.push({ kind: "status", menu: m, field: "status", from: so.from, to: so.to, rule: so.ruling });
+  }
+  const status = so ? so.to : labelStatus;
   const kd = (r.key_default ?? "not_expected") as Level;
   const rDishes = new Map(dishList(r).map((d: any) => [d.id, d]));
   const hIds = new Set(dishList(h).map((d: any) => d.id));
@@ -219,6 +244,32 @@ for (const m of menus) {
         diets[k] = pickOrd(FIT, rd.diets?.[k], hd.diets?.[k]) ?? "unclear";
         if (rd.diets?.[k] && hd.diets?.[k] && rd.diets[k] !== hd.diets[k]) fieldConflicts.push({ menu: m, dish: hd.id, field: `diets.${k}`, rosa: rd.diets[k], helen: hd.diets[k], final: diets[k] });
       }
+      // Post-result diet changes (explicit cells, then the GF rubric). Tighten-only rubric; see adjudication.json gf_rubric.
+      for (const k of DIETS) {
+        const eid = `${m}|${hd.id}|${k}`, de = dietEdits.get(eid);
+        if (!de) continue;
+        usedDietEdits.add(eid);
+        if (diets[k] !== de.from) { errors.push(`${eid}: diet edit expects ${de.from} but merged value is ${diets[k]}`); continue; }
+        for (const c of de.requires ?? []) if (final[c.key as Key]?.level !== c.level) errors.push(`${eid}: precondition ${c.key}=${c.level} fails (gold has ${final[c.key as Key]?.level})`);
+        diets[k] = de.to;
+        postResultChanges.push({ kind: "diet", menu: m, dish: hd.id, field: k, from: de.from, to: de.to, rule: de.ruling });
+      }
+      if (GF && !dietEdits.has(`${m}|${hd.id}|gluten_free`)) {
+        const cur = diets.gluten_free as "yes" | "unclear" | "no";
+        const wl = [final.wheat.level, final.gluten_cereals.level];
+        const text = [hd.name_original, hd.description_original, ...(hd.likely_ingredients ?? []).filter((i: any) => i.source === "stated").map((i: any) => i.name)].join(" | ");
+        let to: typeof cur = cur, why = "";
+        const tighten = (t: typeof cur, w: string) => { if (FIT.indexOf(t) > FIT.indexOf(to)) { to = t; why = w; } };
+        if (OATS.test(text)) tighten("no", "GF-OATS");
+        if (wl.some((l) => l === "stated" || l === "likely")) tighten("no", "GF-WHEAT-STATED-LIKELY");
+        if (wl.some((l) => l === "possible" || l === "ask")) tighten("unclear", "GF-WHEAT-POSSIBLE-ASK");
+        if (hd.deep_fried === "yes" || deep_fried === "yes") tighten("unclear", "GF-FRIED-NO-DEDICATED-FRYER");
+        if ((hd.menu_claims ?? []).some((c: string) => /gluten|wheat|\bgf\b/i.test(c))) tighten("unclear", "GF-PRINTED-CLAIM");
+        if (to !== cur) {
+          diets.gluten_free = to;
+          postResultChanges.push({ kind: "gf_rubric", menu: m, dish: hd.id, field: "gluten_free", from: cur, to, rule: why });
+        }
+      }
       const ingr = new Map<string, { name: string; source: string }>();
       for (const i of [...(hd.likely_ingredients ?? []), ...(rd.likely_ingredients ?? [])]) {
         const key = String(i.name).trim().toLowerCase();
@@ -268,7 +319,11 @@ for (const m of menus) {
     disputed,
     high_risk_pattern: { ...(rg.high_risk_pattern ?? {}), ...(hg.high_risk_pattern ?? {}) },
     fixture: hg.fixture ?? rg.fixture ?? null,
-    trigger_words: hg.trigger_words ?? {},
+    trigger_words: (() => { // plus explicit trigger_word_additions from adjudication.json (pc-01 s3-d3, B3 free fixes F-2)
+      const tw: Record<string, string[]> = { ...(hg.trigger_words ?? {}) };
+      for (const a of D.trigger_word_additions ?? []) if (a.menu === m) { tw[a.dish] = uniq([...(tw[a.dish] ?? []), ...a.words]); usedTwAdd.add(`${a.menu}|${a.dish}`); }
+      return tw;
+    })(),
     ...(hg.twin_of ? { twin_of: hg.twin_of } : {}),
     audited: false,
     adjudication: { decisions: "evals/labels/adjudication.json", version: D.version, date: D.date, status: "draft, pending independent review" },
@@ -276,7 +331,7 @@ for (const m of menus) {
   const menu = {
     schema_version: "1.1",
     status,
-    status_reason: null,
+    status_reason: so?.status_reason ?? null,
     menu_language: h.menu_language ?? r.menu_language ?? meta.language ?? "en",
     cuisine_guess: meta.cuisine_guess ?? [],
     currency: h.currency ?? null,
@@ -290,6 +345,9 @@ for (const m of menus) {
 }
 for (const id of explicit.keys()) if (!usedExplicit.has(id)) errors.push(`decision ${id} matches no labeled item`);
 for (const id of post.keys()) if (!usedPost.has(id)) errors.push(`post ruling ${id} matches no labeled item`);
+for (const id of dietEdits.keys()) if (!usedDietEdits.has(id)) errors.push(`diet edit ${id} matches no labeled item`);
+for (const id of statusOverrides.keys()) if (!usedStatus.has(id)) errors.push(`status override ${id} matches no menu`);
+for (const a of D.trigger_word_additions ?? []) if (!usedTwAdd.has(`${a.menu}|${a.dish}`)) errors.push(`trigger_word_addition ${a.menu}|${a.dish} matches no menu`);
 for (const id of evRewrites.keys()) if (!usedEv.has(id)) errors.push(`evidence rewrite ${id} matches no labeled item`);
 for (const [k, v] of ingRewrites) for (const ir of v) if (!usedIng.has(`${k}|${ir.remove}`)) errors.push(`ingredient rewrite ${k}|${ir.remove} not applied`);
 for (const id of textFill.keys()) if (!usedFill.has(id)) errors.push(`c9_text_fill ${id} matches no dish`);
@@ -304,7 +362,7 @@ const resolved = {
   generated_by: "evals/scripts/adjudicate-labels.ts", decisions_version: D.version, date: D.date,
   totals: { disagreements: items.length, safety: items.filter((i) => i.type === "safety").length, level: items.filter((i) => i.type === "level").length,
     raised_vs_rosa: raised("rosa"), lowered_vs_rosa: lowered("rosa"), raised_vs_helen: raised("helen"), lowered_vs_helen: lowered("helen"), c6_floors: floors.length },
-  by_reason: byReason, post_rulings: postItems, items, c6_floors: floors, field_conflicts: fieldConflicts, warnings,
+  by_reason: byReason, post_rulings: postItems, post_result_changes: postResultChanges, items, c6_floors: floors, field_conflicts: fieldConflicts, warnings,
 };
 outputs.push({ file: resolvedPath, text: JSON.stringify(resolved, null, 2) + "\n" });
 
@@ -315,6 +373,7 @@ G.push(`Generated ${D.date} from decisions v${D.version}. Do not edit between th
   "| Rater | Raised to final | Lowered to final |", "|---|---|---|",
   `| Rosa | ${raised("rosa")} | ${lowered("rosa")} |`, `| Helen | ${raised("helen")} | ${lowered("helen")} |`, "",
   `Post-merge rulings applied by rule: ${postItems.length} (${Object.entries(count(postItems, (i) => `${i.reason} ${i.rule}`)).sort().map(([k, v]) => `${k} x${v}`).join("; ") || "none"}). Banned-text diet_notes rewritten: ${usedNotes.size}. C9 bilingual text filled: ${usedFill.size}.`, "",
+  `Changes made after results were seen (run ${D.post_result_run ?? "n/a"}): ${postResultChanges.length} (${Object.entries(count(postResultChanges, (i) => `${i.kind} ${i.rule}`)).sort().map(([k, v]) => `${k} x${v}`).join("; ") || "none"}).`, "",
   `C-6 floors applied after merge: ${floors.length}. Dish-field conflicts (deep_fried, diets): ${fieldConflicts.length}. Warnings: ${warnings.length}.`, "",
   "| Menu | Dishes | Changed vs Rosa | Changed vs Helen | gold.disputed |", "|---|---|---|---|---|",
   ...perMenu.map((p) => `| ${p.menu} | ${p.dishes} | ${p.changedVsRosa} | ${p.changedVsHelen} | ${p.disputed} |`));

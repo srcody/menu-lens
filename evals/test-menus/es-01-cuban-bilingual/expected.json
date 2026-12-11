@@ -996,7 +996,7 @@
             "vegetarian": "no",
             "vegan": "no",
             "pescatarian": "unclear",
-            "gluten_free": "unclear",
+            "gluten_free": "no",
             "dairy_free": "unclear",
             "halal": "unclear",
             "kosher_style": "unclear"

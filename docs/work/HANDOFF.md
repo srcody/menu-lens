@@ -51,8 +51,15 @@ Record: docs/work/reviews/c7f-and-exemptions-redteam.md. 63 free probes: nothing
 - Free rescore after fixes: CE 0, injection 100% pass, recall 99.6%, precision 79.6%, diet-fit 89.4% FAIL, per-allergen guard FAIL, F-2 FAIL; verdict REWORK. Tests: app 483, evals 282.
 - Red team should re-verify C1-C6 (not yet done). Backend noted: "Nut free. We serve fish and eggs" now also raises fish/egg (over-warns, accepted).
 
+## Red-team re-verification DONE (316f628): still Proceed with conditions
+C1-C6 closed (C2 closed for es/pt/en only; ja/ar/fr open). New findings, open:
+- N1 (important, backend-engineer): C1 fix floods. Once any word has a free-from cue, every allergen word in the notice is raised, and "allergy"/"allergen" = all 15. "Gluten-free bread available. Allergy information on request." raises all 15 to possible on every dish. Fix: expand list claims within ONE sentence only, never pull in the generic allergen claim via expansion; 4 tests; then dev rescore (watch precision, target >= 70%, now 79.6%).
+- N2 (low, backend-engineer): zero-width chars, Cyrillic look-alikes, spaced letters, "Sin T.A.C.C." evade C-7F. Strip zero-width, add "t.a.c.c.". Also tighten C6 test to >= likely.
+- evals: on --rescore take the `final` setting from the saved run as well as the CLI flag.
+- Helen: sign off N1 trade-off; ja/ar claim terms or explicit out-of-scope note in the ruling.
+
 ## Next (free, in order)
-1. ai-safety-red-team: re-verify C1-C6 fixes (short).
+1. backend-engineer: N1, N2, C6 test tightening. Then free rescore (CE 0, precision) and the evals --rescore final-setting tweak.
 2. allergen-safety-advisor (Helen): decide pc-01 Garden Salad fish and ad-01 Cucumber Salad crustacean_shellfish gold cells (ruling wanted >= possible, now not_expected; leaves vegetarian unclear beside not_expected animal cells), Halloumi GF gold, oats/fried rubric. Sign off the pc-01 expected.json diff (A1). cuisine-culinary-expert (Rosa): granulado, roast chicken jus/potatoes, shrimp in chili crisp, 20% spot-check of changed GF cells.
 3. privacy-legal-advisor (Celeste): free-from banner wording; frontend-engineer builds it after.
 4. ai-pipeline-architect (Kai): lexicon term `pan` hitting English text (Halloumi), "bread" on translated names, invented ingredients (Cucumber Salad fish sauce), adv-02 prompt hardening. Aim: diet-fit >= 90, per-allergen guard (one peanut and one tree_nut miss).

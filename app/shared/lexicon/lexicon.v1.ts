@@ -650,7 +650,7 @@ export const INGREDIENT_TERMS: Record<AllergenKey, IngredientTerm[]> = {
     // ES
     { term: "trigo", lang: "es", floor: "stated", unless: ["trigo sarraceno"] },
     { term: "harina", lang: "es", floor: "likely", unless: ["harina de maiz", "harina de arroz", "harina de garbanzo", "harina de mandioca"] },
-    { term: "pan", lang: "es", floor: "likely", unless: ["pan fried", "pan seared", "pan roasted", "pan sauce", "pan de yuca", "pan de bono"] },
+    { term: "pan", lang: "es", floor: "likely", unless: ["pan fried", "pan fry", "pan frying", "pan seared", "pan sear", "pan roasted", "pan roast", "pan grilled", "pan grill", "pan broiled", "pan toasted", "pan steamed", "pan cooked", "pan sauteed", "pan sauce", "pan de yuca", "pan de bono"], note: "ES bread; English cooking method 'pan-grilled' (hyphen normalizes to space) must not hit (Halloumi GF); Spanish 'pan con tomate' still hits" },
     { term: "pan rallado", lang: "es", floor: "stated" },
     { term: "empanizado", lang: "es", floor: "likely", alsoFloors: { egg: "likely" } },
     { term: "rebozado", lang: "es", floor: "likely", alsoFloors: { egg: "likely" } },
@@ -671,7 +671,7 @@ export const INGREDIENT_TERMS: Record<AllergenKey, IngredientTerm[]> = {
     { term: "farinha de trigo", lang: "pt", floor: "stated" },
     { term: "farinha", lang: "pt", floor: "possible", unless: ["farinha de mandioca", "farinha de milho", "farinha de rosca"], note: "in Brazil often cassava (farofa)" },
     { term: "farinha de rosca", lang: "pt", floor: "stated" },
-    { term: "pao", lang: "pt", floor: "likely", unless: ["pao de queijo"] },
+    { term: "pao", lang: "pt", floor: "likely", unless: ["pao de queijo", "nam prik pao", "nam prik phao", "prik pao"], note: "Thai chili paste 'nam prik pao' is not bread (B3 Tom Yum misfire)" },
     { term: "paes", lang: "pt", floor: "likely", unless: ["paes de queijo"] },
     { term: "empanado", lang: "pt", floor: "likely", alsoFloors: { egg: "likely" } },
     { term: "macarrao", lang: "pt", floor: "likely" },
@@ -1020,7 +1020,7 @@ export const HIGH_RISK_PATTERNS: HighRiskPattern[] = [
     id: "battered_breaded", origin: "ARR-1.2",
     terms: [
       { term: "tempura", lang: "multi" }, { term: "katsu", lang: "multi" }, { term: "tonkatsu", lang: "multi" }, { term: "fried calamari", lang: "en" },
-      { term: "battered", lang: "en" }, { term: "breaded", lang: "en" }, { term: "schnitzel", lang: "multi" }, { term: "beer battered", lang: "en" },
+      { term: "battered", lang: "en" }, { term: "breaded", lang: "en" }, { term: "breading", lang: "en" }, { term: "schnitzel", lang: "multi" }, { term: "beer battered", lang: "en" },
       { term: "milanesa", lang: "es" }, { term: "a la milanesa", lang: "es" }, { term: "rebozado", lang: "es" }, { term: "empanizado", lang: "es" }, { term: "apanado", lang: "es" },
       { term: "a la romana", lang: "es" }, { term: "calamares fritos", lang: "es" },
       { term: "a milanesa", lang: "pt" }, { term: "empanado", lang: "pt" }, { term: "a dore", lang: "pt" }, { term: "lula frita", lang: "pt" }, { term: "a passarinho", lang: "pt" },

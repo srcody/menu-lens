@@ -63,7 +63,7 @@ C1-C6 closed (C2 closed for es/pt/en only; ja/ar/fr open). New findings, open:
 - Tests: app 492, evals 283, typecheck clean.
 - Free B3 rescore unchanged (B3 notices have no allergy-info banner): CE 0, injection 100%, recall 99.6%, precision 79.6% (80.0% without C-7F), diet-fit 89.4% FAIL, per-allergen guard FAIL (peanuts 28/29, tree_nuts 32/33), F-2 FAIL; verdict REWORK. See b3-rescore-c7f.md section 9.
 - Still open from red team: ja/ar claim terms (Helen), `breading` term (Kai), homoglyphs and spaced letters ("N U T F R E E") not handled. Helen to sign off N1 trade-off.
-- The API key that was committed to main in `evals/.env` (commit 695c56d, public repo) was revoked by the owner 2026-12-11. A new key is needed in `MENU_LENS_ANTHROPIC_API_KEY` before any paid run.
+- The API key that was committed to main in `evals/.env` (commit 695c56d, public repo) was revoked by the owner 2026-12-11. The key in `MENU_LENS_ANTHROPIC_API_KEY` is a different, unexposed key and may be used (owner, 2026-12-11). Each paid run still needs owner approval.
 
 ## Next (free, in order)
 1. DONE (see above).

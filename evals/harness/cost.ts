@@ -21,6 +21,16 @@ export function costNano(u: Usage): number {
   const full = u.input_tokens * P.input + u.output_tokens * P.output + (u.cache_creation_input_tokens ?? 0) * P.cacheWrite + (u.cache_read_input_tokens ?? 0) * P.cacheRead;
   return u.batch ? full / BATCH_DIVISOR : full;
 }
+/**
+ * Upper bound for batch usage if the 50% discount does NOT stack with caching [Verify]: input and output halved,
+ * cache write/read classes billed at the full cached price. Non-batch usage is identical to costNano. Batch budget
+ * checks use this figure so the abort guard cannot under-count; reports show both.
+ */
+export function costNanoUpper(u: Usage): number {
+  if (!u.batch) return costNano(u);
+  const P = PRICE_NANO_PER_TOKEN;
+  return (u.input_tokens * P.input + u.output_tokens * P.output) / BATCH_DIVISOR + (u.cache_creation_input_tokens ?? 0) * P.cacheWrite + (u.cache_read_input_tokens ?? 0) * P.cacheRead;
+}
 export const usd = (nano: number): number => nano / NANO_PER_USD;
 export const toNano = (dollars: number): number => Math.round(dollars * NANO_PER_USD);
 

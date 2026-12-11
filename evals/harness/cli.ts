@@ -3,6 +3,8 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { isEvaluatedModel } from "../../app/shared/constants.js";
 import { BudgetTracker, estimateRunUsd, type Usage } from "./cost.js";
+import { makeLiveBatchRunner, makeLiveRunner, resolveApiEnv, type BatchRunner } from "./live.js";
+import type { RawStages } from "./pipeline.js";
 import { loadRun, makeRunId, rescoreRun, renderCompare, writeRunMeta, writeSavedMenu, type RunMeta } from "./runs.js";
 import type { EvalMenu, GoldMenu, MenuMeta, PredMenu } from "./types.js";
 
@@ -72,7 +74,8 @@ export function selectOnly(all: MenuEntry[], ids: string[], final: boolean): { m
   return { menus: [...new Set(ids)].map((i) => byId.get(i)!), error: null };
 }
 
-export interface RunnerResult { pred: PredMenu; usages: Usage[]; models: string[] }
+/** pred null = the pipeline failed for this menu (scored as all gold dishes missed). raw = per-stage answers, so stage C can be re-run offline. */
+export interface RunnerResult { pred: PredMenu | null; usages: Usage[]; models: string[]; raw?: RawStages; error?: string }
 export type PipelineRunner = (m: MenuEntry) => Promise<RunnerResult>;
 
 export interface LiveOutcome { menus: EvalMenu[]; tracker: BudgetTracker; aborted: boolean; abortReason: string | null; modelMismatches: number }
@@ -94,17 +97,20 @@ export async function runLive(entries: MenuEntry[], runner: PipelineRunner, budg
   return { menus: done, tracker, aborted, abortReason: aborted ? `budget exceeded: spent ${tracker.spentUsd.toFixed(4)} USD of approved ${budgetUsd.toFixed(2)} USD` : null, modelMismatches: mismatches };
 }
 
-export interface RunnerOpts { model: string; batch: boolean }
-export interface Deps { out: (s: string) => void; err: (s: string) => void; makeRunner: (opts: RunnerOpts) => PipelineRunner; now?: () => Date }
+/** apiKey is passed only on the live path, after every guard. It is never printed. */
+export interface RunnerOpts { model: string; batch: boolean; menusDir?: string; apiKey?: string; budgetUsd?: number }
+export interface Deps { out: (s: string) => void; err: (s: string) => void; makeRunner: (opts: RunnerOpts) => PipelineRunner; makeBatchRunner?: (opts: RunnerOpts & { budgetUsd: number }) => BatchRunner; now?: () => Date }
 const defaultDeps: Deps = {
   out: (s) => console.log(s),
   err: (s) => console.error(s),
-  makeRunner: () => { throw new Error("live pipeline runner is not wired yet: it needs the stage A/B/C code from the backend (Sprint 2 A4/A6) and the owner-approved budget step"); },
+  makeRunner: (o) => makeLiveRunner(o),
+  makeBatchRunner: (o) => makeLiveBatchRunner(o),
 };
 
 /** Exit codes: 0 ok, 1 gate failed, 2 usage error or refused, 3 aborted on budget. */
-export async function main(argv: string[], env: Record<string, string | undefined> = {}, deps: Deps = defaultDeps): Promise<number> {
+export async function main(argv: string[], rawEnv: Record<string, string | undefined> = {}, deps: Deps = defaultDeps): Promise<number> {
   const a = parseArgs(argv);
+  const env = a.live ? resolveApiEnv(rawEnv) : rawEnv; // evals/.env and repo .env are read only on the live path
   if (a.help) { deps.out("usage: run-evals.ts [--split dev|held_out|all] [--final] [--only <ids>] [--model <id>] [--live --budget <usd> [--batch]] [--menus-dir <dir>] [--runs-dir <dir>]\n       run-evals.ts --rescore <run-id>      (zero API calls)\n       run-evals.ts compare <run-a> <run-b> (zero API calls)\nDry-run by default (no API call). Live needs the model to pass isEvaluatedModel."); return 0; }
   if (a.errors.length) { a.errors.forEach(deps.err); return 2; }
 
@@ -136,17 +142,39 @@ export async function main(argv: string[], env: Record<string, string | undefine
   }
   if (est > a.budget!) { deps.err(`refused: estimate ${est.toFixed(2)} USD exceeds budget ${a.budget!.toFixed(2)} USD`); return 2; }
   if (!env.ANTHROPIC_API_KEY) { deps.err("refused: ANTHROPIC_API_KEY is not set"); return 2; }
-  let runner: PipelineRunner;
-  try {
-    const base = deps.makeRunner({ model: a.model, batch: a.batch });
-    // Batch usage is priced at half in cost.ts; flag it here so the tracker and the saved run agree.
-    runner = a.batch ? async (m) => { const r = await base(m); return { ...r, usages: r.usages.map((u) => ({ ...u, batch: true })) }; } : base;
-  } catch (e) { deps.err(`refused: ${(e as Error).message}`); return 2; }
   const runId = makeRunId((deps.now ?? (() => new Date()))(), a.model);
   const meta: RunMeta = { runId, createdAt: (deps.now ?? (() => new Date()))().toISOString(), model: a.model, batch: a.batch, split: a.split, final: a.final, only: a.only, budgetUsd: a.budget, aborted: null, menuIds: [] };
+  const ropts = { model: a.model, batch: a.batch, menusDir: a.menusDir, apiKey: env.ANTHROPIC_API_KEY, budgetUsd: a.budget! };
+  if (a.batch && deps.makeBatchRunner) { // real Message Batches path (default deps). Without makeBatchRunner (test seam) the per-menu runner below is priced as batch.
+    let br: BatchRunner;
+    try { br = deps.makeBatchRunner(ropts); } catch (e) { deps.err(`refused: ${(e as Error).message}`); return 2; }
+    meta.batchIds = [];
+    writeRunMeta(a.runsDir, meta);
+    try {
+      const o = await br(sel.menus, { onBatchCreated: (stage, id) => { meta.batchIds!.push(`${stage}:${id}`); writeRunMeta(a.runsDir, meta); } });
+      for (const e of sel.menus) {
+        const r = o.results.get(e.meta.id);
+        if (!r) continue;
+        writeSavedMenu(a.runsDir, runId, { menuId: e.meta.id, pred: r.pred, usages: r.usages, models: r.models, raw: r.raw ?? undefined, error: r.error });
+        meta.menuIds.push(e.meta.id);
+      }
+      writeRunMeta(a.runsDir, { ...meta, aborted: o.abortReason });
+      deps.out(`BATCH spent ${o.spentUsd.toFixed(4)} USD (${o.spentUpperUsd.toFixed(4)} USD if the batch discount does not stack with caching [Verify]); ${o.results.size}/${sel.menus.length} menus; model mismatches ${[...o.results.values()].reduce((n, r) => n + r.models.filter((m) => !isEvaluatedModel(m)).length, 0)}; saved run ${runId}${o.aborted ? "; ABORTED: " + o.abortReason : ""}`);
+      return o.aborted ? 3 : 0;
+    } catch (e) {
+      writeRunMeta(a.runsDir, { ...meta, aborted: `batch failed: ${(e as Error).message}` });
+      deps.err(`batch failed: ${(e as Error).message}; run ${runId} keeps batch ids ${meta.batchIds!.join(", ") || "(none)"}`);
+      return 3;
+    }
+  }
+  let runner: PipelineRunner;
+  try {
+    const base = deps.makeRunner(ropts);
+    runner = a.batch ? async (m) => { const r = await base(m); return { ...r, usages: r.usages.map((u) => ({ ...u, batch: true })) }; } : base;
+  } catch (e) { deps.err(`refused: ${(e as Error).message}`); return 2; }
   writeRunMeta(a.runsDir, meta);
   const out = await runLive(sel.menus, runner, a.budget!, (e, r) => {
-    writeSavedMenu(a.runsDir, runId, { menuId: e.meta.id, pred: r.pred, usages: r.usages, models: r.models });
+    writeSavedMenu(a.runsDir, runId, { menuId: e.meta.id, pred: r.pred, usages: r.usages, models: r.models, raw: r.raw, error: r.error });
     meta.menuIds.push(e.meta.id);
   });
   writeRunMeta(a.runsDir, { ...meta, aborted: out.abortReason });

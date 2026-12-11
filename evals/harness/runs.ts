@@ -5,13 +5,16 @@ import { join } from "node:path";
 import { costNano, usd, type Usage } from "./cost.js";
 import { evaluateGate, scoreRun, type GateResult, type RunScores } from "./gate.js";
 import type { MenuEntry } from "./cli.js";
+import { predFromRaw, type RawStages } from "./pipeline.js";
 import type { EvalMenu, PredMenu } from "./types.js";
 
 export interface RunMeta {
   runId: string; createdAt: string; model: string; batch: boolean; split: string; final: boolean;
   only: string[] | null; budgetUsd: number | null; aborted: string | null; menuIds: string[];
+  batchIds?: string[]; // "A:<id>", "B:<id>": kept so a failed poll never loses paid batch results
 }
-export interface SavedMenu { menuId: string; pred: PredMenu | null; usages: Usage[]; models: string[] }
+/** raw = validated stage A menu + stage B wire answers; --rescore re-runs stage C on them (zero API calls). error = why the pipeline failed for this menu. */
+export interface SavedMenu { menuId: string; pred: PredMenu | null; usages: Usage[]; models: string[]; raw?: RawStages; error?: string }
 export interface SavedRun { meta: RunMeta; menus: SavedMenu[] }
 
 const SAFE_ID = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
@@ -50,7 +53,7 @@ export function rescoreRun(run: SavedRun, gold: MenuEntry[]): { menus: EvalMenu[
   for (const s of run.menus) {
     const g = byId.get(s.menuId);
     if (!g) { missingGold.push(s.menuId); continue; }
-    menus.push({ meta: g.meta, gold: g.gold, pred: s.pred });
+    menus.push({ meta: g.meta, gold: g.gold, pred: s.raw ? predFromRaw(s.raw) : s.pred }); // raw present: current stage-C code and lexicon apply
   }
   const scores = scoreRun(menus);
   return { menus, missingGold, scores, gate: evaluateGate([scores]) };

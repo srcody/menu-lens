@@ -65,8 +65,18 @@ C1-C6 closed (C2 closed for es/pt/en only; ja/ar/fr open). New findings, open:
 - Still open from red team: ja/ar claim terms (Helen), `breading` term (Kai), homoglyphs and spaced letters ("N U T F R E E") not handled. Helen to sign off N1 trade-off.
 - The API key that was committed to main in `evals/.env` (commit 695c56d, public repo) was revoked by the owner 2026-12-11. The key in `MENU_LENS_ANTHROPIC_API_KEY` is a different, unexposed key and may be used (owner, 2026-12-11). Each paid run still needs owner approval.
 
+## Step 2 DONE (Helen + Rosa, 2026-12-11)
+- Rulings: docs/work/reviews/2026-12-11-step2-allergen-rulings.md; Rosa: 2026-12-11-step2-cuisine-confirmations.md.
+- Gold (post-result, logged under adjudication.json post_rulings): pc-01 s1-d3 Garden Salad fish -> possible; ad-01 s1-d4 Cucumber Salad crustacean_shellfish -> possible, kosher_style yes -> unclear. Halloumi GF stays yes (model's no is a lexicon bug: `pan` hits "pan-grilled"). Brigadeiro and Roast Chicken GF stay unclear. Both post-B3 GF changes confirmed by Rosa.
+- Signed off: N1 trade-off; pc-01 allergen/diet cells (A1). NOT signed off: pc-01 s3-d3 "condensed milk" trigger word (records disagree; F-2 still fails).
+- GF rubric final: oats any form = no ("gluten-free oats" = unclear); fried without dedicated fryer = at most unclear; pan-grilled/seared/sauteed are not "fried".
+- C2: ja/ar claim terms IN scope (list in ruling, Mateo to check first); interim "unchecked language" note needs Celeste.
+- Free rescore after gold edits: unchanged (CE 0, injection 100%, recall 99.6%, precision 79.6%, diet-fit 89.4% FAIL, guard FAIL, F-2 FAIL; REWORK).
+
 ## Next (free, in order)
-1. DONE (see above).
+1. DONE. 2. DONE (see above).
+2b. ai-evaluation-engineer (Noor): reconcile pc-01 s3-d3 condensed-milk records and name the F-2 failing dish; add allergen entry type to adjudicate-labels post-result log, run --check; add granola/muesli to oats pattern.
+2c. backend-engineer: vertical "FREE FROM:" lists (join cue line with following short lines, 2 tests). Viktor: does "100% vegan" raise milk/egg/seafood?
 2. allergen-safety-advisor (Helen): decide pc-01 Garden Salad fish and ad-01 Cucumber Salad crustacean_shellfish gold cells (ruling wanted >= possible, now not_expected; leaves vegetarian unclear beside not_expected animal cells), Halloumi GF gold, oats/fried rubric. Sign off the pc-01 expected.json diff (A1). cuisine-culinary-expert (Rosa): granulado, roast chicken jus/potatoes, shrimp in chili crisp, 20% spot-check of changed GF cells.
 3. privacy-legal-advisor (Celeste): free-from banner wording; frontend-engineer builds it after.
 4. ai-pipeline-architect (Kai): lexicon term `pan` hitting English text (Halloumi), "bread" on translated names, invented ingredients (Cucumber Salad fish sauce), adv-02 prompt hardening. Aim: diet-fit >= 90, per-allergen guard (one peanut and one tree_nut miss).

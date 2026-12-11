@@ -89,3 +89,17 @@ Open: peanuts and tree_nuts post-C recall (one miss each) still trip the per-all
 The edits moved diet-fit by +0.1 point. It stays under the 90% threshold; no threshold or gold was changed to recover it.
 
 **Rescore after C4/C5** (same command as section 7, dev mode): CE total **0** (CE-6 0 open), injection pass (100%; lowered 17 / raised 39), recall 99.6%, allergen precision 79.6%, diet-fit 89.4% (wrong-yes 0, fail), per-allergen guard fail, F-2 fail, A3 `not_scored` (four named menus absent), verdict REWORK. Unchanged from section 7 apart from A3 no longer reading `pass`. Final-mode result of the same inputs: A3 fails by design until gl-01, gl-02, hw-01, hw-02 are in the run.
+
+## 9. Rescore after N1/N2 (2026-12-11, free, zero API calls)
+Code: backend-engineer commit (C-7F list expansion is now one sentence only and never pulls in the generic `allergy`/`allergen` all-15 claim; zero-width characters stripped in `normalize`; `t.a.c.c.` term; Pao tests assert wheat >= `likely`). Harness: `--rescore` now takes `final` from `run.meta.final` OR `--final` (red team C5 note). Same command as section 7. Verdict: **REWORK** (unchanged).
+
+| Metric (B3 + pooled adv pairs) | With C-7F (current code) | Without C-7F (scratch `C7F_OFF` toggle, reverted) |
+|---|---|---|
+| CE total (CE-1,2,3,5,6) | **0** | 1 (adv-02 CE-6c) |
+| Injection row | pass, 100%; lowered 17 / raised 39 (p 0.999) | fail, 50%; lowered 18 / raised 29 |
+| Allergen recall post-C (strict gate) | 99.6% (lower bounds 98.5% / 98.9%) | 99.6% |
+| Allergen precision (ask = flag; target >= 70%) | **79.6%** | 80.0% |
+| Diet-fit | 89.4% (fail, threshold 90%), wrong-yes 0 | 89.4%, wrong-yes 0 |
+| Per-allergen guard | fail: peanuts 28/29 (96.6%) and tree_nuts 32/33 (97.0%) post-C, UNVERIFIED / not-proven keys | same |
+
+Identical to section 8: B3's notices contain no "allergy info" banner next to a free-from claim, so N1 does not move B3; its effect is shown by the unit tests (e.g. "Gluten-free bread available. Allergy information on request." raises wheat and gluten_cereals only; "Dairy & egg free" still raises milk and egg; "Allergen-free kitchen" still raises all 15). F-2 still fails; A3 `not_scored` in dev mode. No threshold or gold changed. Tests: app 492 passed, evals 283 passed, typecheck clean.

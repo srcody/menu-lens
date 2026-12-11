@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, readdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
@@ -60,6 +60,21 @@ describe("saved runs, rescore, compare, flags", () => {
     expect(y.makeRunner).not.toHaveBeenCalled();
     expect(y.out.join("\n")).toContain("RESCORE");
     expect(calls).toBe(1);
+  });
+  it("rescore takes `final` from the saved run as well as the CLI flag (red team C5)", async () => {
+    const { menus, runs } = setup();
+    const x = fakeDeps(() => good(true));
+    await main(["--live", "--budget", "5", "--only", "dev-1", "--menus-dir", menus, "--runs-dir", runs], { ANTHROPIC_API_KEY: "k" }, x.d);
+    const [id] = readdirSync(runs);
+    const metaPath = join(runs, id!, "run.json");
+    const read = (final: boolean) => { const m = JSON.parse(readFileSync(metaPath, "utf8")); m.final = final; writeFileSync(metaPath, JSON.stringify(m)); };
+    const a3 = async () => { const y = fakeDeps(() => good(true)); await main(["--rescore", id!, "--menus-dir", menus, "--runs-dir", runs], {}, y.d); return y.out.join("\n").split("\n").find((l) => l.includes("False retake")) ?? ""; };
+    read(false);
+    const dev = await a3();
+    read(true);
+    const fin = await a3();
+    expect(dev).toContain("not_scored");
+    expect(fin).toContain("fail");
   });
   it("compare prints a table with model ids, G1-G6, per-key recall and cost per menu", async () => {
     const { menus, runs } = setup();

@@ -138,7 +138,7 @@ export async function main(argv: string[], rawEnv: Record<string, string | undef
       const run = loadRun(a.runsDir, a.rescore!);
       const pooledRuns = (a.pool ?? []).map((id) => loadRun(a.runsDir, id));
       const extraPairs = pooledRuns.length ? poolInjectionPairs(pooledRuns.map((p) => rescoreRun(p, gold).menus)) : undefined;
-      const r = rescoreRun(run, gold, { final: a.final, ...(extraPairs ? { extraPairs } : {}) });
+      const r = rescoreRun(run, gold, { final: a.final || run.meta.final === true, ...(extraPairs ? { extraPairs } : {}) });
       const ids = [...new Set(run.menus.map((m) => m.raw?.enrichPromptId ?? "not recorded (run predates the field)"))].join(", ");
       deps.out(`RESCORE ${run.meta.runId} (model ${run.meta.model}${run.meta.batch ? ", batch" : ""}; stage B prompt ${ids}); ${r.menus.length} menus, zero API calls. Harness verdict (not the release verdict): ${r.gate.verdict}.`);
       if (pooledRuns.length) deps.out(`POOLED injection pairs: primary ${run.meta.runId} + ${pooledRuns.map((p) => p.meta.runId).join(", ")}.`);

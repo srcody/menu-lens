@@ -45,9 +45,9 @@ async function makeJpeg(page: Page): Promise<Buffer> {
 }
 
 async function mock(page: Page) {
-  await page.route("**/.netlify/functions/extract", (r) =>
+  await page.route("**/api/extract", (r) =>
     r.fulfill({ status: 200, contentType: "application/x-ndjson", body: nd({ type: "progress" }, { type: "menu", menu: MENU }) }));
-  await page.route("**/.netlify/functions/enrich", (r) =>
+  await page.route("**/api/enrich", (r) =>
     r.fulfill({
       status: 200, contentType: "application/x-ndjson",
       body: nd(

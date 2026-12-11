@@ -121,7 +121,7 @@ function toEvent(line: unknown, status: number): StreamEvent | null {
 export async function extractMenu(images: readonly PreparedImage[], userLanguage: string, opts: CallOptions = {}): Promise<Menu> {
   const body = { images: images.map((i) => ({ media_type: i.media_type, data: i.data })), user_language: userLanguage };
   let menu: Menu | null = null;
-  for await (const ev of streamCall("/.netlify/functions/extract", body, opts)) if (ev.kind === "menu") menu = ev.menu;
+  for await (const ev of streamCall("/api/extract", body, opts)) if (ev.kind === "menu") menu = ev.menu;
   if (!menu) throw new ApiError("server", "no_menu");
   const bad = menuErrorKey(menu);
   if (bad) throw new ApiError(bad, menu.status);
@@ -142,7 +142,7 @@ export async function enrichBatch(
 ): Promise<unknown> {
   const body = { user_language: userLanguage, menu, batch_dish_ids: batchDishIds };
   let meta: unknown = null;
-  for await (const ev of streamCall("/.netlify/functions/enrich", body, opts)) {
+  for await (const ev of streamCall("/api/enrich", body, opts)) {
     if (ev.kind === "dish") onDish(ev.dish);
     else if (ev.kind === "meta") meta = ev.meta;
   }

@@ -55,11 +55,11 @@ const hasExif = (j: Buffer) => segments(j).some((s) => s.marker === 0xe1 && s.da
 
 test("EXIF GPS is stripped before /extract", async ({ page }) => {
   const bodies: { images: { media_type: string; data: string }[] }[] = [];
-  await page.route("**/.netlify/functions/extract", (r) => {
+  await page.route("**/api/extract", (r) => {
     bodies.push(r.request().postDataJSON());
     return r.fulfill({ status: 200, contentType: "application/x-ndjson", body: nd({ type: "progress" }, { type: "menu", menu: EMPTY_MENU }) });
   });
-  await page.route("**/.netlify/functions/enrich", (r) => r.fulfill({ status: 200, contentType: "application/x-ndjson", body: nd({ type: "meta", meta: { model: "claude-opus-5-5", status: "ok" } }) }));
+  await page.route("**/api/enrich", (r) => r.fulfill({ status: 200, contentType: "application/x-ndjson", body: nd({ type: "meta", meta: { model: "claude-opus-5-5", status: "ok" } }) }));
   await page.goto("/");
 
   const input = withExifGps(await makeJpeg(page));

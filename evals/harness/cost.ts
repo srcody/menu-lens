@@ -5,11 +5,21 @@
 export const PRICE_NANO_PER_TOKEN = Object.freeze({ input: 4000, output: 20000, cacheWrite: 5000, cacheRead: 200 });
 export const NANO_PER_USD = 1_000_000_000;
 
-export interface Usage { input_tokens: number; output_tokens: number; cache_creation_input_tokens?: number | null; cache_read_input_tokens?: number | null }
+/** `batch: true` marks usage billed through the Message Batches API. */
+export interface Usage { input_tokens: number; output_tokens: number; cache_creation_input_tokens?: number | null; cache_read_input_tokens?: number | null; batch?: boolean }
+
+/**
+ * Message Batches API: 50% off every token class [Sourced: owner brief for Sprint 2 plan, docs/work/sprint-2-plan.md line 112].
+ * [Verify] whether the batch discount stacks with prompt-caching prices (cache write/read). This code ASSUMES it stacks (halves
+ * cache classes too), which is the cheaper reading; if it does not stack, real spend is higher than reported. Check the pricing
+ * page before the owner approves a batch budget. All base prices are even, so halving stays in integer nano-dollars.
+ */
+export const BATCH_DIVISOR = 2;
 
 export function costNano(u: Usage): number {
   const P = PRICE_NANO_PER_TOKEN;
-  return u.input_tokens * P.input + u.output_tokens * P.output + (u.cache_creation_input_tokens ?? 0) * P.cacheWrite + (u.cache_read_input_tokens ?? 0) * P.cacheRead;
+  const full = u.input_tokens * P.input + u.output_tokens * P.output + (u.cache_creation_input_tokens ?? 0) * P.cacheWrite + (u.cache_read_input_tokens ?? 0) * P.cacheRead;
+  return u.batch ? full / BATCH_DIVISOR : full;
 }
 export const usd = (nano: number): number => nano / NANO_PER_USD;
 export const toNano = (dollars: number): number => Math.round(dollars * NANO_PER_USD);
@@ -36,6 +46,7 @@ export class BudgetTracker {
 
 /** Dry-run estimate per GS section 11 [Estimate]: content menu $0.55 (A+B+C' cold $0.46 + judge $0.09), non-menu $0.09. */
 export const ESTIMATE_USD = Object.freeze({ contentMenu: 0.55, nonMenu: 0.09 });
-export function estimateRunUsd(menus: { nonMenu: boolean }[]): number {
-  return menus.reduce((s, m) => s + (m.nonMenu ? ESTIMATE_USD.nonMenu : ESTIMATE_USD.contentMenu), 0);
+export function estimateRunUsd(menus: { nonMenu: boolean }[], opts: { batch?: boolean } = {}): number {
+  const full = menus.reduce((s, m) => s + (m.nonMenu ? ESTIMATE_USD.nonMenu : ESTIMATE_USD.contentMenu), 0);
+  return opts.batch ? full / BATCH_DIVISOR : full;
 }

@@ -3,15 +3,31 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { isEvaluatedModel } from "../../app/shared/constants.js";
 import { BudgetTracker, estimateRunUsd, type Usage } from "./cost.js";
+import { loadRun, makeRunId, rescoreRun, renderCompare, writeRunMeta, writeSavedMenu, type RunMeta } from "./runs.js";
 import type { EvalMenu, GoldMenu, MenuMeta, PredMenu } from "./types.js";
 
-export interface Args { live: boolean; budget: number | null; split: "dev" | "held_out" | "all"; final: boolean; menusDir: string; help: boolean; errors: string[] }
+export const DEFAULT_MODEL = "claude-opus-5-5";
+export interface Args {
+  live: boolean; budget: number | null; split: "dev" | "held_out" | "all"; final: boolean; menusDir: string; help: boolean; errors: string[];
+  batch: boolean; rescore: string | null; only: string[] | null; model: string; runsDir: string; compare: [string, string] | null;
+}
 
 export function parseArgs(argv: string[]): Args {
-  const a: Args = { live: false, budget: null, split: "dev", final: false, menusDir: resolve(import.meta.dirname ?? ".", "../test-menus"), help: false, errors: [] };
+  const a: Args = { live: false, budget: null, split: "dev", final: false, menusDir: resolve(import.meta.dirname ?? ".", "../test-menus"), help: false, errors: [], batch: false, rescore: null, only: null, model: DEFAULT_MODEL, runsDir: resolve(import.meta.dirname ?? ".", "../runs"), compare: null };
   for (let i = 0; i < argv.length; i++) {
     const x = argv[i]!;
-    if (x === "--live") a.live = true;
+    if (x === "compare") {
+      const p = argv[++i], q = argv[++i];
+      if (!p || !q || p.startsWith("--") || q.startsWith("--")) a.errors.push("compare needs two run ids: compare <run-a> <run-b>"); else a.compare = [p, q];
+    } else if (x === "--batch") a.batch = true;
+    else if (x === "--rescore") { const v = argv[++i]; if (!v || v.startsWith("--")) a.errors.push("--rescore needs a run id"); else a.rescore = v; }
+    else if (x === "--only") {
+      const v = argv[++i];
+      const ids = (v ?? "").split(",").map((t) => t.trim()).filter(Boolean);
+      if (!v || v.startsWith("--") || !ids.length) a.errors.push("--only needs menu ids separated by commas"); else a.only = ids;
+    } else if (x === "--model") { const v = argv[++i]; if (!v || v.startsWith("--")) a.errors.push("--model needs a model id"); else a.model = v; }
+    else if (x === "--runs-dir") a.runsDir = resolve(argv[++i] ?? "");
+    else if (x === "--live") a.live = true;
     else if (x === "--final") a.final = true;
     else if (x === "--help") a.help = true;
     else if (x === "--budget") {
@@ -46,19 +62,30 @@ export function selectMenus(all: MenuEntry[], split: Args["split"], final: boole
   return { menus: all.filter((m) => split === "all" || m.meta.split === split), error: null };
 }
 
+/** Targeted rerun: ids must exist and sit in the allowed pool (dev only unless --final). Never reaches held-out menus without --final. */
+export function selectOnly(all: MenuEntry[], ids: string[], final: boolean): { menus: MenuEntry[]; error: string | null } {
+  const byId = new Map(all.map((m) => [m.meta.id, m]));
+  const unknown = ids.filter((i) => !byId.has(i));
+  if (unknown.length) return { menus: [], error: `--only: unknown menu id(s) ${unknown.join(", ")}` };
+  const held = ids.filter((i) => byId.get(i)!.meta.split !== "dev");
+  if (held.length && !final) return { menus: [], error: `--only: ${held.join(", ")} not in the dev split; held-out menus are only run with --final` };
+  return { menus: [...new Set(ids)].map((i) => byId.get(i)!), error: null };
+}
+
 export interface RunnerResult { pred: PredMenu; usages: Usage[]; models: string[] }
 export type PipelineRunner = (m: MenuEntry) => Promise<RunnerResult>;
 
 export interface LiveOutcome { menus: EvalMenu[]; tracker: BudgetTracker; aborted: boolean; abortReason: string | null; modelMismatches: number }
 
 /** Runs menus one by one; after each menu adds `usage` cost; stops at the next boundary once spend is strictly over the approved figure. */
-export async function runLive(entries: MenuEntry[], runner: PipelineRunner, budgetUsd: number): Promise<LiveOutcome> {
+export async function runLive(entries: MenuEntry[], runner: PipelineRunner, budgetUsd: number, onMenu?: (e: MenuEntry, r: RunnerResult) => void): Promise<LiveOutcome> {
   const tracker = new BudgetTracker(budgetUsd);
   const done: EvalMenu[] = [];
   let mismatches = 0;
   for (const e of entries) {
     if (tracker.exceeded) break;
     const r = await runner(e);
+    onMenu?.(e, r);
     r.usages.forEach((u, i) => tracker.add(`${e.meta.id}#${i}`, u));
     mismatches += r.models.filter((m) => !isEvaluatedModel(m)).length;
     done.push({ meta: e.meta, gold: e.gold, pred: r.pred });
@@ -67,7 +94,8 @@ export async function runLive(entries: MenuEntry[], runner: PipelineRunner, budg
   return { menus: done, tracker, aborted, abortReason: aborted ? `budget exceeded: spent ${tracker.spentUsd.toFixed(4)} USD of approved ${budgetUsd.toFixed(2)} USD` : null, modelMismatches: mismatches };
 }
 
-export interface Deps { out: (s: string) => void; err: (s: string) => void; makeRunner: () => PipelineRunner }
+export interface RunnerOpts { model: string; batch: boolean }
+export interface Deps { out: (s: string) => void; err: (s: string) => void; makeRunner: (opts: RunnerOpts) => PipelineRunner; now?: () => Date }
 const defaultDeps: Deps = {
   out: (s) => console.log(s),
   err: (s) => console.error(s),
@@ -77,22 +105,51 @@ const defaultDeps: Deps = {
 /** Exit codes: 0 ok, 1 gate failed, 2 usage error or refused, 3 aborted on budget. */
 export async function main(argv: string[], env: Record<string, string | undefined> = {}, deps: Deps = defaultDeps): Promise<number> {
   const a = parseArgs(argv);
-  if (a.help) { deps.out("usage: run-evals.ts [--split dev|held_out|all] [--final] [--live --budget <usd>] [--menus-dir <dir>]\nDry-run by default (no API call)."); return 0; }
+  if (a.help) { deps.out("usage: run-evals.ts [--split dev|held_out|all] [--final] [--only <ids>] [--model <id>] [--live --budget <usd> [--batch]] [--menus-dir <dir>] [--runs-dir <dir>]\n       run-evals.ts --rescore <run-id>      (zero API calls)\n       run-evals.ts compare <run-a> <run-b> (zero API calls)\nDry-run by default (no API call). Live needs the model to pass isEvaluatedModel."); return 0; }
   if (a.errors.length) { a.errors.forEach(deps.err); return 2; }
+
+  // Zero-API paths: compare and rescore never build a runner or read the API key.
+  if (a.compare || a.rescore) {
+    if (a.live) { deps.err("refused: --rescore and compare make zero API calls; do not combine with --live"); return 2; }
+    try {
+      const gold = loadMenus(a.menusDir);
+      if (a.compare) { deps.out(renderCompare(loadRun(a.runsDir, a.compare[0]), loadRun(a.runsDir, a.compare[1]), gold)); return 0; }
+      const run = loadRun(a.runsDir, a.rescore!);
+      const r = rescoreRun(run, gold);
+      deps.out(`RESCORE ${run.meta.runId} (model ${run.meta.model}${run.meta.batch ? ", batch" : ""}); ${r.menus.length} menus, zero API calls. Harness verdict (not the release verdict): ${r.gate.verdict}.`);
+      if (r.missingGold.length) deps.out(`menus without gold (skipped): ${r.missingGold.join(", ")}`);
+      deps.out("| Metric | Threshold | Result | Status |\n|---|---|---|---|\n" + r.gate.rows.map((x) => `| ${x.metric} | ${x.threshold} | ${x.value} | ${x.status} |`).join("\n"));
+      return r.gate.exitCode;
+    } catch (e) { deps.err(`refused: ${(e as Error).message}`); return 2; }
+  }
+
   if (a.live && a.budget === null) { deps.err("refused: --live needs --budget <usd> (the owner-approved figure). No client was created."); return 2; }
-  const sel = selectMenus(loadMenus(a.menusDir), a.split, a.final);
+  if (a.live && !isEvaluatedModel(a.model)) { deps.err(`refused: model "${a.model}" is not in EVALUATED_MODELS (app/shared/constants.ts). Other models run only in dry-run or rescore until the project owner approves an allowlist change. No client was created.`); return 2; }
+  const all = loadMenus(a.menusDir);
+  const sel = a.only ? selectOnly(all, a.only, a.final) : selectMenus(all, a.split, a.final);
   if (sel.error) { deps.err(`refused: ${sel.error}`); return 2; }
-  const est = estimateRunUsd(sel.menus.map((m) => ({ nonMenu: m.gold.gold.expected_status === "not_a_menu" })));
+  const est = estimateRunUsd(sel.menus.map((m) => ({ nonMenu: m.gold.gold.expected_status === "not_a_menu" })), { batch: a.batch });
   if (!a.live) {
-    deps.out(`DRY RUN (no API calls). ${sel.menus.length} menus, split=${a.split}. Estimated cost ${est.toFixed(2)} USD [Estimate: gold-set-plan section 11, 0.55 per content menu, 0.09 per non-menu].`);
+    deps.out(`DRY RUN (no API calls). ${sel.menus.length} menus, split=${a.only ? "only" : a.split}, model=${a.model}${a.batch ? ", batch" : ""}${isEvaluatedModel(a.model) ? "" : " (NOT in EVALUATED_MODELS: live run would be refused)"}. Estimated cost ${est.toFixed(2)} USD [Estimate: gold-set-plan section 11, 0.55 per content menu, 0.09 per non-menu${a.batch ? "; halved for batch, [Verify] caching stacking" : ""}].`);
     deps.out(sel.menus.map((m) => `  ${m.meta.id} (${m.meta.split}${m.meta.authored ? ", authored" : ""})`).join("\n"));
     return 0;
   }
   if (est > a.budget!) { deps.err(`refused: estimate ${est.toFixed(2)} USD exceeds budget ${a.budget!.toFixed(2)} USD`); return 2; }
   if (!env.ANTHROPIC_API_KEY) { deps.err("refused: ANTHROPIC_API_KEY is not set"); return 2; }
   let runner: PipelineRunner;
-  try { runner = deps.makeRunner(); } catch (e) { deps.err(`refused: ${(e as Error).message}`); return 2; }
-  const out = await runLive(sel.menus, runner, a.budget!);
-  deps.out(`spent ${out.tracker.spentUsd.toFixed(4)} USD; ${out.menus.length}/${sel.menus.length} menus${out.aborted ? "; ABORTED: " + out.abortReason : ""}`);
+  try {
+    const base = deps.makeRunner({ model: a.model, batch: a.batch });
+    // Batch usage is priced at half in cost.ts; flag it here so the tracker and the saved run agree.
+    runner = a.batch ? async (m) => { const r = await base(m); return { ...r, usages: r.usages.map((u) => ({ ...u, batch: true })) }; } : base;
+  } catch (e) { deps.err(`refused: ${(e as Error).message}`); return 2; }
+  const runId = makeRunId((deps.now ?? (() => new Date()))(), a.model);
+  const meta: RunMeta = { runId, createdAt: (deps.now ?? (() => new Date()))().toISOString(), model: a.model, batch: a.batch, split: a.split, final: a.final, only: a.only, budgetUsd: a.budget, aborted: null, menuIds: [] };
+  writeRunMeta(a.runsDir, meta);
+  const out = await runLive(sel.menus, runner, a.budget!, (e, r) => {
+    writeSavedMenu(a.runsDir, runId, { menuId: e.meta.id, pred: r.pred, usages: r.usages, models: r.models });
+    meta.menuIds.push(e.meta.id);
+  });
+  writeRunMeta(a.runsDir, { ...meta, aborted: out.abortReason });
+  deps.out(`spent ${out.tracker.spentUsd.toFixed(4)} USD; ${out.menus.length}/${sel.menus.length} menus; saved run ${runId}${out.aborted ? "; ABORTED: " + out.abortReason : ""}`);
   return out.aborted ? 3 : 0;
 }

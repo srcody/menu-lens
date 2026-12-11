@@ -7,7 +7,7 @@ Noor, AI Evaluation Engineer · 2026-12-11 · zero API calls · gold stays DRAFT
 |---|---|
 | Diet gold edits (approved only) | Done: 3 cells. Hummus NOT applied (condition fails, see 2). |
 | GF rubric relabels | Done, mechanical, tighten-only: 2 cells. |
-| A2 / A3 gate rows | Done, 5 new tests. `cd evals && npm test`: 269 passed, 3 skipped (was 267 + 2 skipped-as-before). |
+| A2 / A3 gate rows | Done, 5 new tests. `cd evals && npm test`: 269 passed, 3 skipped (HANDOFF listed 267; +5 new A2/A3 tests, counts of skipped not re-baselined). |
 | Rescore of run 20261211-182948 | **BLOCKED.** `evals/runs/` is git-ignored and the saved run is not in this checkout or anywhere on disk (only synthetic test runs under /tmp). It cannot be rebuilt without a paid re-run. |
 | C-7F path check | Done: harness has one stage C path (below). |
 

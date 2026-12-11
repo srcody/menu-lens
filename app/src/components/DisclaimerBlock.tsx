@@ -1,0 +1,12 @@
+import { disclaimerText } from "../../shared/ui/results-copy";
+import { useI18n } from "../i18n";
+
+/** The one place the required disclaimer is rendered (AR 4.1; ux-flows 3.9). In flow, never dismissible. */
+export function DisclaimerBlock() {
+  const { lang } = useI18n();
+  return (
+    <aside className="disclaimer" data-testid="disclaimer" lang={lang}>
+      <p>{disclaimerText(lang)}</p>
+    </aside>
+  );
+}

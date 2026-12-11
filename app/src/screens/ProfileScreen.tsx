@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
+import { ServerCard } from "../components/ServerCard";
 import { disclaimerText } from "../../shared/ui/results-copy";
 import { AllergenPicker, BudgetField, DietPicker, LanguagePicker } from "../components/Pickers";
 import { useI18n } from "../i18n";
@@ -9,6 +10,8 @@ export function ProfileScreen() {
   const { state, update, lang, deleteAll } = useAppState();
   const { t } = useI18n();
   const [confirming, setConfirming] = useState(false);
+  const [card, setCard] = useState(false);
+  const closeCard = useCallback(() => setCard(false), []);
   return (
     <main className="screen">
       <h1>{t("profile.title")}</h1>
@@ -19,6 +22,8 @@ export function ProfileScreen() {
       <DietPicker state={state} update={update} />
       <BudgetField state={state} update={update} />
       <p>{disclaimerText(lang)}</p>
+      {state.profile.allergens.length > 0 && <button type="button" onClick={() => setCard(true)}>{t("profile.showCard")}</button>}
+      {card && <ServerCard allergens={state.profile.allergens} onClose={closeCard} />}
       {confirming ? (
         <div role="alertdialog" aria-labelledby="del-q" className="confirm">
           <p id="del-q">{t("profile.delete.confirm")}</p>

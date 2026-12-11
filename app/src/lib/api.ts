@@ -19,7 +19,7 @@ export type StreamEvent =
   | { kind: "progress" }
   | { kind: "menu"; menu: Menu }
   | { kind: "dish"; dish: EnrichedDishWire }
-  | { kind: "meta" };
+  | { kind: "meta"; meta: unknown };
 
 /** E4: only trigger is no stream data for 20 s (ux-flows §6, N5/C15). Never auto-aborts. */
 export const STALL_MS = 20_000;
@@ -99,7 +99,7 @@ function toEvent(line: unknown, status: number): StreamEvent | null {
     case "progress":
       return { kind: "progress" };
     case "meta":
-      return { kind: "meta" };
+      return { kind: "meta", meta: o["meta"] };
     case "error":
       throw new ApiError(errorKeyFor(String(o["code"] ?? ""), status), String(o["code"] ?? "error"));
     case "menu": {
@@ -128,14 +128,23 @@ export async function extractMenu(images: readonly PreparedImage[], userLanguage
   return menu;
 }
 
-/** POST /enrich for one batch of dish ids; `onDish` fires per dish as it arrives (merge with mergeEnriched). */
+/**
+ * POST /enrich for one batch of dish ids; `onDish` fires per dish as it arrives. Resolves with the batch `meta`
+ * ({model, status, ...} or null when the stream sent none): stage C needs it for the model allowlist (S.9 #9),
+ * so a missing meta makes the batch C-3 instead of trusting the dishes.
+ */
 export async function enrichBatch(
   menu: Menu,
   batchDishIds: readonly string[],
   userLanguage: string,
   onDish: (d: EnrichedDishWire) => void,
   opts: CallOptions = {},
-): Promise<void> {
+): Promise<unknown> {
   const body = { user_language: userLanguage, menu, batch_dish_ids: batchDishIds };
-  for await (const ev of streamCall("/.netlify/functions/enrich", body, opts)) if (ev.kind === "dish") onDish(ev.dish);
+  let meta: unknown = null;
+  for await (const ev of streamCall("/.netlify/functions/enrich", body, opts)) {
+    if (ev.kind === "dish") onDish(ev.dish);
+    else if (ev.kind === "meta") meta = ev.meta;
+  }
+  return meta;
 }

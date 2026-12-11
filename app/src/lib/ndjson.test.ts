@@ -49,6 +49,6 @@ describe("streamCall", () => {
     await expect(collect(it)).rejects.toEqual(new ApiError("offline", "network"));
   });
   it("yields progress heartbeats", async () => {
-    expect(await call(['{"type":"progress"}\n{"type":"meta","meta":{}}\n'])).toEqual([{ kind: "progress" }, { kind: "meta" }]);
+    expect(await call(['{"type":"progress"}\n{"type":"meta","meta":{}}\n'])).toEqual([{ kind: "progress" }, { kind: "meta", meta: {} }]);
   });
 });

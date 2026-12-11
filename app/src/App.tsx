@@ -22,11 +22,12 @@ export function App() {
       {tab === "profile" ? (
         <ProfileScreen />
       ) : reading ? (
-        <ResultsScreen pages={reading} onBack={() => setReading(null)} />
+        <ResultsScreen pages={reading} onBack={() => setReading(null)} onOpenProfile={() => { setReading(null); setTab("profile"); }} />
       ) : (
         <ScanFlow onRead={setReading} onOpenProfile={() => setTab("profile")} />
       )}
-      <TabBar tab={tab} onChange={setTab} />
+      {/* S7/S8 use their own action bar instead of the tab bar (ux-flows S7); Back returns to the tabs. */}
+      {!(reading && tab === "scan") && <TabBar tab={tab} onChange={setTab} />}
     </div>
   );
 }

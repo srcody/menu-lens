@@ -1,0 +1,235 @@
+// One test per result screen (S6 pre-freeze, S7 post-freeze, S8 detail, S11 server card) plus the global "no 'safe'" scan.
+// Hand-written NDJSON-equivalent fixtures: the api module is mocked and feeds wire dishes; stage C and rank run for real.
+import { cleanup, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { AllergenKey } from "../../shared/constants";
+import type { EnrichedDishWire, Menu } from "../../shared/schema";
+import { BANNER_FAILED_ONE, CHECK_FAILED, EMPTY_STATE } from "../../shared/stage-c";
+import { RESULT_COPY, askBadgeA11y, askBadgeText, disclaimerText } from "../../shared/ui/results-copy";
+import { allergens as mkAllergens, menuOf, wire } from "../../tests/stage-c/helpers";
+import { ApiError } from "../lib/api";
+import { CARD_GLOSSARY } from "../lib/server-card";
+import { defaultState, saveState } from "../lib/storage";
+import { AppStateProvider } from "../state";
+import { ResultsScreen } from "./ResultsScreen";
+
+vi.mock("../lib/api", async (orig) => ({ ...(await orig<typeof import("../lib/api")>()), extractMenu: vi.fn(), enrichBatch: vi.fn() }));
+import * as api from "../lib/api";
+
+const META = { model: "claude-opus-5-5", status: "ok" };
+const PAGES = [{ id: 1, image: { media_type: "image/jpeg" as const, data: "x", width: 1, height: 1, bytes: 1 } }];
+
+function setProfile(allergens: AllergenKey[], extra: { language?: string; diets?: ("vegan")[] } = {}) {
+  const s = defaultState("en");
+  saveState({ ...s, acknowledged: true, profile: { ...s.profile, allergens, language: extra.language ?? "en", diets: extra.diets ?? [] } });
+}
+
+/** s1-d1 Pad Thai: peanuts stated, sesame ask. s1-d2 Green curry: nothing expected. s1-d3 partial legibility. s2-d1 Soup: peanuts likely. */
+const MENU: Menu = menuOf([
+  { name: "Starters", dishes: [{ name: "Pad Thai" }, { name: "Green curry" }, { name: "Mystery dish", legibility: "partial" }] },
+  { name: "Mains", dishes: [{ name: "Soup" }] },
+]);
+const WIRES: Record<string, EnrichedDishWire> = {
+  "s1-d1": wire("s1-d1", {
+    name_translated: "Pad Thai", explanation: "Stir-fried rice noodles with crushed peanuts.",
+    allergens: mkAllergens("not_expected", { peanuts: { level: "stated", evidence: "menu: crushed peanuts" }, sesame: { level: "ask", evidence: "menu does not say" } }),
+    calories: { min: 600, max: 900, basis: "estimate" }, diets: { vegetarian: "unclear", vegan: "no", pescatarian: "unclear", gluten_free: "unclear", dairy_free: "yes", halal: "unclear", kosher_style: "unclear" },
+    likely_ingredients: [{ name: "rice noodles", source: "stated" }, { name: "egg", source: "typical" }],
+  }),
+  "s1-d2": wire("s1-d2", { name_translated: "Green curry with tofu", explanation: "Coconut curry with tofu and vegetables." }),
+  "s1-d3": wire("s1-d3", { name_translated: "Mystery dish", explanation: "Hard to read." }),
+  "s2-d1": wire("s2-d1", { name_translated: "Soup", explanation: "A clear soup.", allergens: mkAllergens("not_expected", { peanuts: { level: "likely", evidence: "peanut garnish is traditional" } }) }),
+};
+
+/** `hold`: batch sizes that never finish (keeps the screen pre-freeze). `fail`: batch sizes whose stream errors. */
+function mockApi(menu: Menu, opts: { wires?: Record<string, EnrichedDishWire>; hold?: number; fail?: number } = {}) {
+  const wires = opts.wires ?? WIRES;
+  vi.mocked(api.extractMenu).mockResolvedValue(menu);
+  vi.mocked(api.enrichBatch).mockImplementation(async (_m, ids, _l, onDish) => {
+    if (ids.length === opts.hold) return new Promise(() => undefined);
+    if (ids.length === opts.fail) throw new ApiError("server", "enrich_failed");
+    for (const id of ids) onDish(wires[id] ?? wire(id));
+    return META;
+  });
+}
+
+const renderResults = () => render(<AppStateProvider><ResultsScreen pages={PAGES} onBack={() => undefined} /></AppStateProvider>);
+
+/** 9 dishes: batch of 8 (accepted) + batch of 1 (held or failed). */
+const bigMenu = (): Menu => menuOf([{ name: "Many", dishes: Array.from({ length: 9 }, (_, i) => ({ name: `Dish ${i + 1}` })) }]);
+const bigWires = (): Record<string, EnrichedDishWire> => ({
+  "s1-d1": WIRES["s1-d1"] as EnrichedDishWire,
+});
+
+beforeEach(() => { localStorage.clear(); vi.clearAllMocks(); });
+afterEach(cleanup);
+
+describe("S6 results, pre-freeze", () => {
+  it("shows 'Checking allergens…' for not_expected, early raised levels, no groups, no picks, card disabled", async () => {
+    setProfile(["peanuts", "sesame"]);
+    mockApi(bigMenu(), { wires: bigWires(), hold: 1 });
+    renderResults();
+    expect((await screen.findAllByText("Checking allergens…")).length).toBeGreaterThan(0);
+    expect(screen.getByText("Contains peanuts (on menu)")).toBeTruthy(); // may show early: whole-menu rules only raise
+    expect(screen.queryByText(/No .* expected/)).toBeNull();
+    expect(screen.queryByText("Best matches for your profile")).toBeNull();
+    expect(screen.queryByText(/Ask your server first/)).toBeNull();
+    expect(screen.queryByText(/Contains your allergens/)).toBeNull();
+    expect(screen.getByTestId("disclaimer").textContent).toBe(disclaimerText("en"));
+    expect(screen.getByText("Best matches appear when allergen checks finish.")).toBeTruthy();
+    const live = screen.getByTestId("live-region");
+    expect(live.getAttribute("aria-live")).toBe("polite");
+    const cardButtons = screen.getAllByRole("button", { name: /allergy card|server card/i });
+    expect(cardButtons.length).toBe(2);
+    const u = userEvent.setup();
+    for (const b of cardButtons) {
+      expect(b.getAttribute("aria-disabled")).toBe("true");
+      await u.click(b);
+    }
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+});
+
+describe("S7 results, post-freeze", () => {
+  it("renders disclaimer, exact C5 ask string and a11y name, picks and groups", async () => {
+    setProfile(["peanuts", "sesame"]);
+    mockApi(MENU);
+    renderResults();
+    await screen.findByRole("heading", { name: "Best matches for your profile" });
+    expect(screen.getByTestId("disclaimer").textContent).toBe(disclaimerText("en"));
+    expect(screen.getByText("Menu Lens can be wrong. Show your allergy card and confirm every dish with your server.")).toBeTruthy();
+    // C5: visible ask text and accessible name come from results-copy.ts
+    const ask = askBadgeText("ask", "sesame", "en") as string;
+    expect(ask).toBe("Unknown: ask your server about sesame");
+    expect(screen.getAllByText(ask).length).toBeGreaterThan(0);
+    expect(screen.getAllByLabelText(askBadgeA11y("ask", "sesame", "en") as string).length).toBeGreaterThan(0);
+    // levels and groups: Green curry is the only pick; Pad Thai + Mystery ask first; Pad Thai... peanuts stated => contains
+    const picks = screen.getByRole("heading", { name: "Best matches for your profile" }).closest("section") as HTMLElement;
+    expect(within(picks).getByText("Green curry with tofu")).toBeTruthy();
+    expect(within(picks).getAllByText("No peanuts expected. Confirm.").length).toBe(1);
+    expect(screen.getByRole("button", { name: /Ask your server first \(1\)/ }).getAttribute("aria-expanded")).toBe("true"); // Mystery (partial => ask)
+    expect(screen.getByRole("button", { name: /Contains your allergens \(2\)/ }).getAttribute("aria-expanded")).toBe("false");
+    // partial legibility => crop note
+    expect(screen.getAllByText(RESULT_COPY.en.cropNote).length).toBeGreaterThan(0);
+    // card controls enabled
+    expect(screen.getAllByRole("button", { name: /allergy card|server card/i }).every((b) => b.getAttribute("aria-disabled") === null)).toBe(true);
+    expect(screen.getByRole("button", { name: "Show server card (2 allergens)" })).toBeTruthy();
+  });
+
+  it("an unvalidated profile key reads as ask plus 'Not fully tested yet' and is never a pick", async () => {
+    setProfile(["mustard"]);
+    mockApi(MENU);
+    renderResults();
+    await screen.findByText(/Ask your server first/);
+    expect(screen.getAllByText("Not fully tested yet").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Unknown: ask your server about mustard").length).toBeGreaterThan(0);
+    expect(screen.queryByText("No mustard expected. Confirm.")).toBeNull();
+    expect(screen.getByText(EMPTY_STATE)).toBeTruthy(); // nothing eligible, so no picks
+  });
+
+  it("failed batch: row text, banner and the dish goes to 'Ask your server first'", async () => {
+    setProfile(["peanuts"]);
+    mockApi(bigMenu(), { wires: bigWires(), fail: 1 });
+    renderResults();
+    await screen.findByText(BANNER_FAILED_ONE);
+    expect(screen.getAllByText(CHECK_FAILED).length).toBeGreaterThan(0);
+    expect(screen.getByRole("button", { name: /Ask your server first/ })).toBeTruthy();
+  });
+
+  it("uses the Spanish ask string from results-copy for an es profile", async () => {
+    setProfile(["sesame"], { language: "es" });
+    mockApi(MENU);
+    renderResults();
+    await screen.findByText(/Ask your server first|Best matches/);
+    const es = askBadgeText("ask", "sesame", "es") as string;
+    expect((await screen.findAllByText(es)).length).toBeGreaterThan(0);
+    expect(screen.getAllByLabelText(askBadgeA11y("ask", "sesame", "es") as string).length).toBeGreaterThan(0);
+    expect(screen.getByTestId("disclaimer").textContent).toBe(disclaimerText("es"));
+  });
+});
+
+describe("S8 dish detail", () => {
+  it("shows evidence on the page, diets, calories, ingredients and the disclaimer twice", async () => {
+    setProfile(["peanuts", "sesame"], { diets: ["vegan"] });
+    mockApi(MENU);
+    renderResults();
+    const u = userEvent.setup();
+    await screen.findByRole("heading", { name: "Best matches for your profile" });
+    await u.click(screen.getAllByRole("button", { name: "Pad Thai" })[0] as HTMLElement);
+    expect(screen.getByRole("heading", { level: 1, name: "Pad Thai" })).toBeTruthy();
+    expect(screen.getByText("The menu lists menu: crushed peanuts.")).toBeTruthy();
+    expect(screen.getByText("Menu Lens can't tell from this menu. Ask your server.")).toBeTruthy();
+    expect(screen.getByText("Evidence: menu does not say")).toBeTruthy();
+    expect(screen.getAllByLabelText(askBadgeA11y("ask", "sesame", "en") as string).length).toBe(1);
+    expect(screen.getByText("Vegan: not suited")).toBeTruthy();
+    expect(screen.getByText("About 600 to 900 kcal (estimate, typical portion)")).toBeTruthy();
+    expect(screen.getByText("Stated on menu: rice noodles")).toBeTruthy();
+    expect(screen.getAllByTestId("disclaimer").length).toBe(2);
+    await u.click(screen.getByRole("button", { name: "Back" }));
+    expect(screen.getByRole("heading", { name: "Best matches for your profile" })).toBeTruthy();
+  });
+});
+
+describe("S11 server card", () => {
+  it("lists every profile allergen, the cross-contact line and the disclaimer; menu language above, yours below", async () => {
+    setProfile(["peanuts", "sesame"]);
+    mockApi(MENU); // menu_language "es"
+    renderResults();
+    const u = userEvent.setup();
+    await u.click(await screen.findByRole("button", { name: "Show server card (2 allergens)" }));
+    const dialog = screen.getByRole("dialog");
+    const blocks = Array.from(dialog.querySelectorAll("section.card-block"));
+    expect(blocks.map((b) => b.getAttribute("lang"))).toEqual(["es", "en"]);
+    for (const [i, lang] of (["es", "en"] as const).entries()) {
+      const b = within(blocks[i] as HTMLElement);
+      expect(b.getByText(CARD_GLOSSARY[lang].peanuts)).toBeTruthy();
+      expect(b.getByText(CARD_GLOSSARY[lang].sesame)).toBeTruthy();
+      expect(blocks[i]?.querySelectorAll("li").length).toBe(2);
+    }
+    expect(within(blocks[1] as HTMLElement).getByText("Please also tell me if food is cooked in shared fryers, pans or on shared surfaces.")).toBeTruthy();
+    expect(within(blocks[0] as HTMLElement).getByText(/freidoras, sartenes o superficies compartidas/)).toBeTruthy();
+    expect(within(dialog).getByTestId("disclaimer").textContent).toBe(disclaimerText("en"));
+    expect(dialog.textContent).not.toMatch(/Pad Thai|Green curry|Soup/); // never lists dishes
+    expect(screen.queryByText(/machine-translated/)).toBeNull(); // es is a template language
+    await u.click(within(dialog).getByRole("button", { name: "Close" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("a gap language falls back to English with the not-reviewed notice", async () => {
+    setProfile(["peanuts"]);
+    mockApi({ ...MENU, menu_language: "th" });
+    renderResults();
+    const u = userEvent.setup();
+    await u.click(await screen.findByRole("button", { name: "Show server card (1 allergen)" }));
+    const dialog = screen.getByRole("dialog");
+    expect(within(dialog).getByText("This card was machine-translated and not reviewed. Point to the English text too if you can.")).toBeTruthy();
+    expect(dialog.querySelectorAll("section.card-block").length).toBe(1);
+    expect(within(dialog).getByText("I have a serious food allergy.")).toBeTruthy();
+  });
+});
+
+describe("no screen says 'safe'", () => {
+  it("S6, S7, S8 and S11 (en and es)", async () => {
+    const u = userEvent.setup();
+    const bad = /\bsafe\b|\bsafely\b|\bseguro\b|\bsegura\b/i;
+    for (const lang of ["en", "es"]) {
+      localStorage.clear();
+      setProfile(["peanuts", "sesame"], { language: lang, diets: ["vegan"] });
+      mockApi(bigMenu(), { wires: bigWires(), hold: 1 });
+      const s6 = renderResults();
+      await screen.findAllByText("Checking allergens…");
+      expect(document.body.textContent).not.toMatch(bad);
+      s6.unmount();
+      mockApi(MENU);
+      renderResults();
+      await screen.findByRole("heading", { name: /Best matches|Mejores|best matches/i });
+      expect(document.body.textContent).not.toMatch(bad);
+      await u.click(screen.getAllByRole("button", { name: "Pad Thai" })[0] as HTMLElement);
+      expect(document.body.textContent).not.toMatch(bad);
+      await u.click(screen.getByRole("button", { name: /server card/i }));
+      expect(document.body.textContent).not.toMatch(bad);
+      cleanup();
+    }
+  });
+});

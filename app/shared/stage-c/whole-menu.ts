@@ -1,5 +1,5 @@
 // Whole-menu stage C rules, run once after ALL batches finished or failed (PD §4.B steps 6-9):
-// C-5 fryer inheritance -> C-5F failed-fryer rule -> C-7 menu-wide notices -> C-6 re-check
+// C-5 fryer inheritance -> C-5W shared wok/blender/scoop (peanuts, tree nuts, sesame) -> C-5F failed-fryer rule -> C-7 menu-wide notices -> C-6 re-check
 // (wheat -> gluten_cereals after whole-menu raises) -> diet step (ceilings + C-5F-D) -> C-8 final pass.
 // Every rule only raises allergen levels; diets only move toward `no` (yes -> unclear -> no).
 
@@ -31,6 +31,45 @@ export function applyC5(dishes: readonly WorkDish[]): void {
       if (s.id === r.id) continue;
       for (const k of snap.get(s.id) ?? []) {
         raise(r, k, "possible", `${C5_EVIDENCE_PREFIX}${clip(s.base.name_original, EVIDENCE_MAX_CHARS - C5_EVIDENCE_PREFIX.length)}`, "C-5");
+      }
+    }
+  }
+}
+
+/** Equipment classes C-5W covers, and the only keys it applies to (peanuts, tree nuts, sesame). */
+export const C5W_KEYS: readonly AllergenKey[] = Object.freeze(["peanuts", "tree_nuts", "sesame"] as const);
+export type EquipmentClass = "wok" | "blender" | "scoop";
+const C5W_NOUN: Readonly<Record<EquipmentClass, string>> = { wok: "wok", blender: "blender", scoop: "scoop" };
+
+/** Equipment classes of a dish, from PRINTED text only (section name, name_original, description_original). Never model text. */
+export function equipmentClasses(w: WorkDish, cl: CompiledLexicon): Set<EquipmentClass> {
+  const texts = [prepare(w.section_name), prepare(w.base.name_original), prepare(w.base.description_original)];
+  const out = new Set<EquipmentClass>();
+  for (const e of cl.sharedEquipment) if (texts.some((t) => contains(t, e.term))) out.add(e.cls);
+  return out;
+}
+
+/**
+ * C-5W (shared wok, blender or scoop; peanuts, tree_nuts and sesame only): a dish prepared the same way as another dish on the
+ * menu that has the key at stated/likely is raised to at least `possible`, with the source dish named. Never lowers. Source levels
+ * are snapshotted first, so the pass is order-independent and a raised receiver never becomes a source.
+ */
+export function applyC5W(dishes: readonly WorkDish[], cl: CompiledLexicon): void {
+  if (cl.sharedEquipment.length === 0) return;
+  const classes = new Map(dishes.map((d) => [d.id, equipmentClasses(d, cl)]));
+  const snap = new Map(dishes.map((d) => [d.id, C5W_KEYS.filter((k) => d.flags[k].level === "stated" || d.flags[k].level === "likely")]));
+  for (const r of dishes) {
+    const rc = classes.get(r.id) as Set<EquipmentClass>;
+    if (rc.size === 0) continue;
+    for (const s of dishes) {
+      if (s.id === r.id) continue;
+      const sc = classes.get(s.id) as Set<EquipmentClass>;
+      for (const cls of rc) {
+        if (!sc.has(cls)) continue;
+        const prefix = `may share a ${C5W_NOUN[cls]} with `;
+        for (const k of snap.get(s.id) ?? []) {
+          raise(r, k, "possible", `${prefix}${clip(s.base.name_original, EVIDENCE_MAX_CHARS - prefix.length)}`, "C-5W");
+        }
       }
     }
   }
@@ -152,6 +191,7 @@ export function applyC8Final(d: WorkDish, cl: CompiledLexicon, lang?: string): v
 /** All whole-menu rules in PD order. Returns whether C-5F fired on a checked dish. */
 export function applyWholeMenu(dishes: readonly WorkDish[], notices: readonly string[], cl: CompiledLexicon, lang?: string): boolean {
   applyC5(dishes);
+  applyC5W(dishes, cl);
   const c5fFired = applyC5F(dishes);
   applyC7(dishes, notices, cl);
   for (const d of dishes) applyC6(d, cl);

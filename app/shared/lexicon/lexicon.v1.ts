@@ -11,8 +11,10 @@
 // Medical content needs allergist or registered-dietitian review before public launch [Verify].
 
 export const LEXICON_VERSION = "lexicon.v1.1";
-// v1.1 (DRAFT, pending allergen-safety-advisor + ai-safety-red-team sign-off): (1) "cake" no longer fires on "fish cake(s)" (milk floor dropped; wheat and egg floors kept);
-// (2) NON_FRIED_ITEM_TERMS: clearly non-fried drinks/frozen items skip the snacks_often_fried SECTION floor only (their own name/description fried terms still apply).
+// v1.1 (DRAFT, sign-off fixes R1-R8 / P1-P5 applied): (1) "cake" no longer fires on "fish cake(s)"/"fishcake(s)": wheat and egg stay likely, milk stays at `possible` (R7);
+// (2) NON_FRIED_ITEM_TERMS: clearly non-fried drinks/frozen items skip the snacks_often_fried SECTION floor only, matched on the PRINTED name only
+// ("cocktail" and "soda" removed, R4/P3); (3) fried terms churro, funnel cake, sopapilla, sopaipilla, zeppole, fried oreo (R5/P3);
+// (4) SHARED_EQUIPMENT_TERMS feed stage C rule C-5W (shared wok, blender or scoop; peanuts, tree nuts, sesame only).
 export const LEXICON_STATUS = "draft-v1: pending cuisine-culinary-expert and translation-localization-specialist review";
 
 // ---------------------------------------------------------------------------------------------
@@ -629,8 +631,11 @@ export const INGREDIENT_TERMS: Record<AllergenKey, IngredientTerm[]> = {
     { term: "pie", lang: "en", floor: "likely" },
     { term: "tart", lang: "en", floor: "likely" },
     { term: "cake", lang: "en", floor: "likely", alsoFloors: { egg: "likely", milk: "likely" }, unless: ["fish cake", "fish cakes"] },
-    { term: "fish cake", lang: "en", floor: "likely", alsoFloors: { egg: "likely" } }, // v1.1: keeps wheat + egg likely, drops milk
-    { term: "fish cakes", lang: "en", floor: "likely", alsoFloors: { egg: "likely" } },
+    // v1.1 (R7): fish cakes keep wheat + egg likely; milk drops from likely to possible (butter/cream/milk mash in some British and Norwegian recipes) [Verify cuisine-culinary-expert].
+    { term: "fish cake", lang: "en", floor: "likely", alsoFloors: { egg: "likely", milk: "possible" } },
+    { term: "fish cakes", lang: "en", floor: "likely", alsoFloors: { egg: "likely", milk: "possible" } },
+    { term: "fishcake", lang: "en", floor: "likely", alsoFloors: { egg: "likely", milk: "possible" } },
+    { term: "fishcakes", lang: "en", floor: "likely", alsoFloors: { egg: "likely", milk: "possible" } },
     { term: "cookie", lang: "en", floor: "likely" },
     { term: "biscuit", lang: "en", floor: "likely" },
     { term: "waffle", lang: "en", floor: "likely", alsoFloors: { egg: "likely", milk: "likely" } },
@@ -1177,7 +1182,7 @@ export const HIGH_RISK_PATTERNS: HighRiskPattern[] = [
       { term: "معمول", lang: "ar", match: "substring" }, { term: "كنافة", lang: "ar", match: "substring" }, { term: "حلويات", lang: "ar", match: "substring" },
       { term: "maamoul", lang: "multi" }, { term: "knafeh", lang: "multi" }, { term: "kunafa", lang: "multi" }, { term: "basbousa", lang: "multi" },
     ],
-    unless: ["pastel de nata"],
+    unless: ["pastel de nata", "fish cake", "fish cakes", "crab cake", "crab cakes"], // v1.1: seafood cakes are not bakery (rice cake left for cuisine-culinary-expert)
     floors: { tree_nuts: "possible", wheat: "likely" },
     evidence: "baked goods and desserts may contain nuts or share equipment with them",
     note: "ARR row is tree_nuts possible; wheat likely is v1 addition (most baked goods). Dish-level complement to the C-6 section rule",
@@ -1269,6 +1274,8 @@ export const DEEP_FRIED_TERMS: DeepFriedTerm[] = [
   { term: "schnitzel", lang: "multi", value: "yes" }, { term: "croquette", lang: "en", value: "yes" }, { term: "spring roll", lang: "en", value: "yes" },
   { term: "egg roll", lang: "en", value: "yes" }, { term: "samosa", lang: "multi", value: "yes" }, { term: "pakora", lang: "multi", value: "yes" },
   { term: "bhaji", lang: "multi", value: "yes" }, { term: "falafel", lang: "multi", value: "yes" }, { term: "churros", lang: "multi", value: "yes" },
+  { term: "churro", lang: "multi", value: "yes" }, { term: "funnel cake", lang: "en", value: "yes" }, { term: "sopapilla", lang: "multi", value: "yes" },
+  { term: "sopaipilla", lang: "multi", value: "yes" }, { term: "zeppole", lang: "multi", value: "yes" }, { term: "fried oreo", lang: "en", value: "yes" },
   { term: "doughnut", lang: "en", value: "yes" }, { term: "donut", lang: "en", value: "yes" }, { term: "beignet", lang: "multi", value: "yes" },
   { term: "chimichanga", lang: "multi", value: "yes" }, { term: "flautas", lang: "es", value: "yes" }, { term: "taquitos", lang: "es", value: "yes" },
   { term: "hush puppies", lang: "en", value: "yes" }, { term: "fish and chips", lang: "en", value: "yes" }, { term: "wings", lang: "en", value: "unclear" },
@@ -1317,9 +1324,21 @@ export const DEEP_FRIED_TERMS: DeepFriedTerm[] = [
  *  name or description, still apply. Not applied to baked goods or pies (a hand pie can be fried). */
 export const NON_FRIED_ITEM_TERMS: { term: string; lang: LexLang; match?: MatchMode }[] = [
   { term: "milkshake", lang: "en" }, { term: "shake", lang: "en" }, { term: "shakes", lang: "en" }, { term: "smoothie", lang: "en" },
-  { term: "float", lang: "en" }, { term: "lemonade", lang: "en" }, { term: "soda", lang: "en" },
-  { term: "cocktail", lang: "en" }, { term: "ice cream", lang: "en" }, { term: "gelato", lang: "multi" }, { term: "sorbet", lang: "multi" },
+  { term: "float", lang: "en" }, { term: "lemonade", lang: "en" },
+  { term: "ice cream", lang: "en" }, { term: "gelato", lang: "multi" }, { term: "sorbet", lang: "multi" },
   { term: "sundae", lang: "en" },
+];
+
+/** v1.1 (DRAFT): words that put a dish in a shared-equipment class for stage C rule C-5W. Matched on the PRINTED section name,
+ *  name_original and description_original only (never model text). C-5W applies to peanuts, tree_nuts and sesame only. [Verify allergist] */
+export const SHARED_EQUIPMENT_TERMS: { term: string; lang: LexLang; cls: "wok" | "blender" | "scoop"; match?: MatchMode }[] = [
+  { term: "wok", lang: "multi", cls: "wok" }, { term: "stir fry", lang: "en", cls: "wok" }, { term: "stir fries", lang: "en", cls: "wok" },
+  { term: "stir fried", lang: "en", cls: "wok" }, { term: "stir frying", lang: "en", cls: "wok" },
+  { term: "smoothie", lang: "en", cls: "blender" }, { term: "shake", lang: "en", cls: "blender" }, { term: "milkshake", lang: "en", cls: "blender" },
+  { term: "blended", lang: "en", cls: "blender" }, { term: "frappe", lang: "multi", cls: "blender" }, { term: "batido", lang: "es", cls: "blender" },
+  { term: "licuado", lang: "es", cls: "blender" }, { term: "vitamina", lang: "pt", cls: "blender" },
+  { term: "ice cream", lang: "en", cls: "scoop" }, { term: "gelato", lang: "multi", cls: "scoop" }, { term: "scoop", lang: "en", cls: "scoop" },
+  { term: "sundae", lang: "en", cls: "scoop" }, { term: "helado", lang: "es", cls: "scoop" }, { term: "sorvete", lang: "pt", cls: "scoop" },
 ];
 
 export const SECTION_TERMS: SectionTerm[] = [

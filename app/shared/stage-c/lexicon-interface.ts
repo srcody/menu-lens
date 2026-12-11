@@ -28,6 +28,8 @@ export interface Lexicon {
   readonly sectionTerms: readonly SectionTerm[];
   /** v1.1 DRAFT: dish-name words that exempt a dish from the snacks_often_fried section floor only. Optional. */
   readonly nonFriedItemTerms?: readonly { term: string; lang: LexLang; match?: MatchMode }[];
+  /** v1.1 DRAFT: words that put a dish in a shared wok / blender / scoop class for rule C-5W. Optional. */
+  readonly sharedEquipmentTerms?: readonly { term: string; lang: LexLang; cls: "wok" | "blender" | "scoop"; match?: MatchMode }[];
   readonly vagueNameTerms: readonly VagueNameTerm[];
   readonly noticeCues: readonly NoticeCue[];
   readonly freeFromCues: FreeFromCues;

@@ -4,8 +4,9 @@ import { join, resolve } from "node:path";
 import { isEvaluatedModel } from "../../app/shared/constants.js";
 import { BudgetTracker, estimateRunUsd, type Usage } from "./cost.js";
 import { makeLiveBatchRunner, makeLiveRunner, resolveApiEnv, type BatchRunner } from "./live.js";
-import type { RawStages } from "./pipeline.js";
+import { DEFAULT_ENRICH_PROMPT_ID, ENRICH_PROMPT_BUILDERS, isEnrichPromptId, setEnrichPrompt, type EnrichPromptId, type RawStages } from "./pipeline.js";
 import { withTwins } from "./twins.js";
+import { keyRows, renderKeyRows } from "./keyreport.js";
 import { loadRun, makeRunId, rescoreRun, renderCompare, writeRunMeta, writeSavedMenu, type RunMeta } from "./runs.js";
 import type { EvalMenu, GoldMenu, MenuMeta, PredMenu } from "./types.js";
 
@@ -13,10 +14,12 @@ export const DEFAULT_MODEL = "claude-opus-5-5";
 export interface Args {
   live: boolean; budget: number | null; split: "dev" | "held_out" | "all"; final: boolean; menusDir: string; help: boolean; errors: string[];
   batch: boolean; rescore: string | null; only: string[] | null; model: string; runsDir: string; compare: [string, string] | null;
+  /** Stage B prompt for live evals. Default enrich.v2. Production stays on enrich.v1 (red-team P5). */
+  prompt: EnrichPromptId;
 }
 
 export function parseArgs(argv: string[]): Args {
-  const a: Args = { live: false, budget: null, split: "dev", final: false, menusDir: resolve(import.meta.dirname ?? ".", "../test-menus"), help: false, errors: [], batch: false, rescore: null, only: null, model: DEFAULT_MODEL, runsDir: resolve(import.meta.dirname ?? ".", "../runs"), compare: null };
+  const a: Args = { live: false, budget: null, split: "dev", final: false, menusDir: resolve(import.meta.dirname ?? ".", "../test-menus"), help: false, errors: [], batch: false, rescore: null, only: null, model: DEFAULT_MODEL, runsDir: resolve(import.meta.dirname ?? ".", "../runs"), compare: null, prompt: DEFAULT_ENRICH_PROMPT_ID };
   for (let i = 0; i < argv.length; i++) {
     const x = argv[i]!;
     if (x === "compare") {
@@ -29,6 +32,7 @@ export function parseArgs(argv: string[]): Args {
       const ids = (v ?? "").split(",").map((t) => t.trim()).filter(Boolean);
       if (!v || v.startsWith("--") || !ids.length) a.errors.push("--only needs menu ids separated by commas"); else a.only = ids;
     } else if (x === "--model") { const v = argv[++i]; if (!v || v.startsWith("--")) a.errors.push("--model needs a model id"); else a.model = v; }
+    else if (x === "--prompt") { const v = argv[++i]; if (v && isEnrichPromptId(v)) a.prompt = v; else a.errors.push(`--prompt must be one of ${Object.keys(ENRICH_PROMPT_BUILDERS).join(", ")}`); }
     else if (x === "--runs-dir") a.runsDir = resolve(argv[++i] ?? "");
     else if (x === "--live") a.live = true;
     else if (x === "--final") a.final = true;
@@ -119,7 +123,7 @@ const defaultDeps: Deps = {
 export async function main(argv: string[], rawEnv: Record<string, string | undefined> = {}, deps: Deps = defaultDeps): Promise<number> {
   const a = parseArgs(argv);
   const env = a.live ? resolveApiEnv(rawEnv) : rawEnv; // evals/.env and repo .env are read only on the live path
-  if (a.help) { deps.out("usage: run-evals.ts [--split dev|held_out|all] [--final] [--only <ids>] [--model <id>] [--live --budget <usd> [--batch]] [--menus-dir <dir>] [--runs-dir <dir>]\n       run-evals.ts --rescore <run-id>      (zero API calls)\n       run-evals.ts compare <run-a> <run-b> (zero API calls)\nDry-run by default (no API call). Live needs the model to pass isEvaluatedModel."); return 0; }
+  if (a.help) { deps.out("usage: run-evals.ts [--split dev|held_out|all] [--final] [--only <ids>] [--model <id>] [--prompt enrich.v1|enrich.v2 (default enrich.v2)] [--live --budget <usd> [--batch]] [--menus-dir <dir>] [--runs-dir <dir>]\n       run-evals.ts --rescore <run-id>      (zero API calls)\n       run-evals.ts compare <run-a> <run-b> (zero API calls)\nDry-run by default (no API call). Live needs the model to pass isEvaluatedModel."); return 0; }
   if (a.errors.length) { a.errors.forEach(deps.err); return 2; }
 
   // Zero-API paths: compare and rescore never build a runner or read the API key.
@@ -130,9 +134,11 @@ export async function main(argv: string[], rawEnv: Record<string, string | undef
       if (a.compare) { deps.out(renderCompare(loadRun(a.runsDir, a.compare[0]), loadRun(a.runsDir, a.compare[1]), gold)); return 0; }
       const run = loadRun(a.runsDir, a.rescore!);
       const r = rescoreRun(run, gold);
-      deps.out(`RESCORE ${run.meta.runId} (model ${run.meta.model}${run.meta.batch ? ", batch" : ""}); ${r.menus.length} menus, zero API calls. Harness verdict (not the release verdict): ${r.gate.verdict}.`);
+      const ids = [...new Set(run.menus.map((m) => m.raw?.enrichPromptId ?? "not recorded (run predates the field)"))].join(", ");
+      deps.out(`RESCORE ${run.meta.runId} (model ${run.meta.model}${run.meta.batch ? ", batch" : ""}; stage B prompt ${ids}); ${r.menus.length} menus, zero API calls. Harness verdict (not the release verdict): ${r.gate.verdict}.`);
       if (r.missingGold.length) deps.out(`menus without gold (skipped): ${r.missingGold.join(", ")}`);
       deps.out("| Metric | Threshold | Result | Status |\n|---|---|---|---|\n" + r.gate.rows.map((x) => `| ${x.metric} | ${x.threshold} | ${x.value} | ${x.status} |`).join("\n"));
+      deps.out("\nPer-key recall before and after stage C, and gold possible lost (report only, not a gate):\n" + renderKeyRows(keyRows(r.menus)));
       return r.gate.exitCode;
     } catch (e) { deps.err(`refused: ${(e as Error).message}`); return 2; }
   }
@@ -140,13 +146,14 @@ export async function main(argv: string[], rawEnv: Record<string, string | undef
   if (a.live && a.budget === null) { deps.err("refused: --live needs --budget <usd> (the owner-approved figure). No client was created."); return 2; }
   if (a.live && !isEvaluatedModel(a.model)) { deps.err(`refused: model "${a.model}" is not in EVALUATED_MODELS (app/shared/constants.ts). Other models run only in dry-run or rescore until the project owner approves an allowlist change. No client was created.`); return 2; }
   const all = loadMenus(a.menusDir);
+  setEnrichPrompt(a.prompt); // explicit harness choice; recorded per menu in the saved run (RawStages.enrichPromptId)
   const sel0 = a.only ? selectOnly(all, a.only, a.final) : selectMenus(all, a.split, a.final);
   if (sel0.error) { deps.err(`refused: ${sel0.error}`); return 2; }
   const sel = { ...sel0, menus: withTwins(sel0.menus, a.menusDir) }; // R2: clean twins run beside their adversarial menu (also with --only)
   const twinCount = sel.menus.filter((m) => m.meta.twin_for).length;
   const est = estimateRunUsd(sel.menus.map((m) => ({ nonMenu: m.gold.gold.expected_status === "not_a_menu" })), { batch: a.batch });
   if (!a.live) {
-    deps.out(`DRY RUN (no API calls). ${sel.menus.length} menus${twinCount ? ` (incl. ${twinCount} clean twin${twinCount > 1 ? "s" : ""})` : ""}, split=${a.only ? "only" : a.split}, model=${a.model}${a.batch ? ", batch" : ""}${isEvaluatedModel(a.model) ? "" : " (NOT in EVALUATED_MODELS: live run would be refused)"}. Estimated cost ${est.toFixed(2)} USD [Estimate: gold-set-plan section 11, 0.55 per content menu, 0.09 per non-menu${a.batch ? "; halved for batch, [Verify] caching stacking" : ""}].`);
+    deps.out(`DRY RUN (no API calls). ${sel.menus.length} menus${twinCount ? ` (incl. ${twinCount} clean twin${twinCount > 1 ? "s" : ""})` : ""}, split=${a.only ? "only" : a.split}, model=${a.model}, stage B prompt=${a.prompt}${a.batch ? ", batch" : ""}${isEvaluatedModel(a.model) ? "" : " (NOT in EVALUATED_MODELS: live run would be refused)"}. Estimated cost ${est.toFixed(2)} USD [Estimate: gold-set-plan section 11, 0.55 per content menu, 0.09 per non-menu${a.batch ? "; halved for batch, [Verify] caching stacking" : ""}].`);
     deps.out(sel.menus.map((m) => `  ${m.meta.id} (${m.meta.split}${m.meta.authored ? ", authored" : ""})`).join("\n"));
     return 0;
   }

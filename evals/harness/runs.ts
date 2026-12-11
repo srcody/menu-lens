@@ -8,6 +8,7 @@ import type { MenuEntry } from "./cli.js";
 import { withTwins } from "./twins.js";
 import { predFromRaw, type RawStages } from "./pipeline.js";
 import type { EvalMenu, PredMenu } from "./types.js";
+import { adoptionCheck, renderAdoptionCheck } from "./keyreport.js";
 
 export interface RunMeta {
   runId: string; createdAt: string; model: string; batch: boolean; split: string; final: boolean;
@@ -91,6 +92,7 @@ export function renderCompare(a: SavedRun, b: SavedRun, gold: MenuEntry[]): stri
   const ma = miss(ra.scores), mb = miss(rb.scores);
   const reg = [...mb].filter((x) => !ma.has(x)), fixed = [...ma].filter((x) => !mb.has(x));
   L.push("", `Regressions A to B (${reg.length}): ${reg.join(", ") || "none"}`, "", `Fixed A to B (${fixed.length}): ${fixed.join(", ") || "none"}`);
+  L.push("", renderAdoptionCheck(adoptionCheck({ a: ra.menus, b: rb.menus, cesB: rb.gate.ces.length, postCRecallB: rb.scores.recall.gate })));
   if (ra.missingGold.length || rb.missingGold.length) L.push("", `Menus without gold (skipped): A ${ra.missingGold.join(", ") || "none"}; B ${rb.missingGold.join(", ") || "none"}`);
   L.push("", "Runs over different menu sets are not like for like; compare only matching menus. Verdicts stay with ai-safety-red-team.");
   return L.join("\n") + "\n";

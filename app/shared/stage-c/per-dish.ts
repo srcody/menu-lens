@@ -79,6 +79,7 @@ export interface CompiledLexicon {
   readonly friedSection: readonly CompiledTerm[];
   readonly snacksSection: readonly CompiledTerm[];
   readonly nonFriedItem: readonly CompiledTerm[];
+  readonly sharedEquipment: readonly { term: CompiledTerm; cls: "wok" | "blender" | "scoop" }[];
   readonly bakerySection: readonly CompiledTerm[];
   readonly ffBefore: readonly string[];
   readonly ffAfter: readonly { norm: string; substring: boolean }[];
@@ -108,6 +109,7 @@ export function compileLexicon(lex: Lexicon): CompiledLexicon {
     friedSection: lex.sectionTerms.filter((t) => t.category === "fried").map((t) => compileTerm(t.term, t.match)),
     snacksSection: lex.sectionTerms.filter((t) => t.category === "snacks_often_fried").map((t) => compileTerm(t.term, t.match)),
     nonFriedItem: (lex.nonFriedItemTerms ?? []).map((t) => compileTerm(t.term, t.match)),
+    sharedEquipment: (lex.sharedEquipmentTerms ?? []).map((t) => ({ term: compileTerm(t.term, t.match), cls: t.cls })),
     bakerySection: lex.sectionTerms.filter((t) => t.category === "bakery_dessert").map((t) => compileTerm(t.term, t.match)),
     ffBefore: lex.freeFromCues.before.map((x) => normalize(x.cue)),
     ffAfter: lex.freeFromCues.after.map((x) => ({ norm: normalize(x.cue), substring: x.match === "substring" })),
@@ -156,7 +158,8 @@ export function vagueMatches(w: WorkDish, cl: CompiledLexicon): CVague[] {
 /** deep_fried lexicon (PD §4.B, lexicon-v1 §1): item match => its value; fried section => unclear; else no. */
 export function lexiconDeepFried(w: WorkDish, cl: CompiledLexicon): DeepFried {
   const texts = [w.base.name_original, w.base.description_original, w.analysis_failed ? null : w.name_translated, ...w.likely_ingredients.map((i) => i.name)].map(prepare);
-  const nameTexts = [w.base.name_original, w.analysis_failed ? null : w.name_translated].map(prepare);
+  // R6/P3: the exemption reads the PRINTED name only. Model text (name_translated) may raise a floor, never withhold one.
+  const nameTexts = [prepare(w.base.name_original)];
   let v: DeepFried = "no";
   for (const f of cl.fried) {
     if (anyMatch(texts, [f.term], cl.notFryer)) v = higherDeepFried(v, f.value);
@@ -164,7 +167,7 @@ export function lexiconDeepFried(w: WorkDish, cl: CompiledLexicon): DeepFried {
   }
   const sec = [prepare(w.section_name)];
   if (anyMatch(sec, cl.friedSection)) v = higherDeepFried(v, "unclear");
-  // v1.1 DRAFT: a "sides/snacks" section floor is skipped for clearly non-fried drinks and frozen items (own name only).
+  // v1.1 DRAFT: a "sides/snacks" section floor is skipped for clearly non-fried drinks and frozen items (printed name only).
   else if (anyMatch(sec, cl.snacksSection) && !anyMatch(nameTexts, cl.nonFriedItem)) v = higherDeepFried(v, "unclear");
   return v;
 }

@@ -6,7 +6,7 @@
 // fail-safe, scored honestly). There is no in-batch retry: rerun failed menus with --only. Latency is NOT measured here.
 import { costNano, costNanoUpper, toNano, usd, type Usage } from "./cost.js";
 import {
-  chunkIds, dishIds, enrichParams, extractParams, loadMenuImages, parseEnrich, parseMenu, predFromRaw,
+  chunkIds, dishIds, enrichParams, getEnrichPromptId, extractParams, loadMenuImages, parseEnrich, parseMenu, predFromRaw,
   type BatchRequest, type EvalClient, type PipelineOutput, type RawResponse, type RawStages, type WireBatch,
 } from "./pipeline.js";
 import type { MenuEntry } from "./cli.js";
@@ -67,7 +67,7 @@ export async function runBatchPipeline(client: EvalClient, entries: MenuEntry[],
       menus.set(e.meta.id, p.value);
     }
   }
-  const finish = (menuId: string, raw: RawStages) => out.set(menuId, { pred: predFromRaw(raw), usages: usages.get(menuId) ?? [], models: models.get(menuId) ?? [], raw });
+  const finish = (menuId: string, raw: RawStages) => out.set(menuId, { pred: predFromRaw(raw), usages: usages.get(menuId) ?? [], models: models.get(menuId) ?? [], raw: { ...raw, enrichPromptId: getEnrichPromptId() } });
   for (const [id, m] of menus) if (m.status !== "ok") finish(id, { menu: m, batches: [], language: "en" });
 
   // Budget check between rounds (batch spend is only known when a round ends).

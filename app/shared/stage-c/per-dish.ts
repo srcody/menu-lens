@@ -3,6 +3,7 @@
 // -> C-4 keyword backstop -> C-6 derived keys. Every rule only raises. C-3 is a starting state, not an
 // exit (C6a): C-2, the deep_fried lexicon, C-4 and C-6 run on failed dishes too, using stage-A fields.
 
+import { looksTruncated } from "./truncation.js";
 import {
   ALLERGEN_KEYS,
   CONFIDENCE_LEVELS,
@@ -334,6 +335,11 @@ export function applyPerDishFloors(w: WorkDish, cl: CompiledLexicon, cuisineGues
   const lex = cl.lex;
   // Snapshot of the model's own wheat level (before any C raise): the typical-side cap below applies only when B already said `possible`.
   const bWheatPossible = !w.analysis_failed && w.flags.wheat.level === "possible";
+  // C-2T truncation backstop: a description that looks cut off is at least `partial`, even if stage A said clear. Raise only.
+  if (w.base.legibility === "clear" && looksTruncated(w.base.description_original)) {
+    w.base = { ...w.base, legibility: "partial" };
+    w.hits.push("C-2T");
+  }
   // C-2 legibility floor (partial and unclear).
   if (w.base.legibility === "partial" || w.base.legibility === "unclear") {
     for (const k of ALLERGEN_KEYS) if (w.flags[k].level === "not_expected") raise(w, k, "ask", C2_EVIDENCE, "C-2");

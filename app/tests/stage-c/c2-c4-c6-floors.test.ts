@@ -21,6 +21,34 @@ describe("C-2 legibility floor", () => {
   });
 });
 
+describe("C-2T truncation backstop", () => {
+  const PSE = "Wide rice noodles, broccoli and egg stir-fried with soy sauce and chicken,";
+  it("Pad See Ew trailing comma -> partial, tree_nuts ask", () => {
+    const m = one("Pad See Ew", {}, PSE);
+    expect(lvl(m, "s1-d1", "tree_nuts")).toBe("ask");
+    expect(ev(m, "s1-d1", "tree_nuts")).toBe(C2_EVIDENCE);
+    expect(m.dishes[0]?.dish.legibility).toBe("partial");
+  });
+  it.each([
+    ["Wide rice noodles, egg, served wit", "Pad See Ew"],
+    ["Coconut curry with your choice of", "Green Curry"],
+    ["Pollo asado con", "Pollo"],
+    ["Pescado frito y", "Pescado"],
+  ])("dangling connector %s -> ask", (desc, name) => {
+    expect(lvl(one(name, {}, desc), "s1-d1", "tree_nuts")).toBe("ask");
+  });
+  it("complete descriptions unchanged ('leaf' is not a connector)", () => {
+    for (const d of ["Hot and sour soup with mushrooms, lemongrass and lime leaf", "Grilled chicken with rice.", "Ensalada de tomate"]) {
+      const m = one("Tom Yum", {}, d);
+      expect(lvl(m, "s1-d1", "tree_nuts")).toBe("not_expected");
+      expect(m.dishes[0]?.dish.legibility).toBe("clear");
+    }
+  });
+  it("never lowers: unclear stays unclear", () => {
+    expect(one("X", {}, "noodles and", "Main", [], "unclear").dishes[0]?.dish.legibility).toBe("unclear");
+  });
+});
+
 describe("C-4 keyword backstop", () => {
   it("exports the lexicon version", () => {
     expect(ACTIVE_LEXICON.version).toBe(LEXICON_VERSION);

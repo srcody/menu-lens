@@ -32,7 +32,7 @@ export interface WorkDish {
   readonly order: number;
   readonly section_id: string;
   readonly section_name: string;
-  readonly base: Dish;
+  base: Dish; // mutable only for the C-2T legibility raise
   flags: Record<AllergenKey, WorkFlag>;
   diets: Diets;
   name_translated: string;

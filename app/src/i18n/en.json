@@ -121,7 +121,7 @@
   "badge.detail.notExpected": "No {allergen} expected in the standard recipe. Confirm with your server.",
   "badge.evidence": "Evidence: {evidence}",
   "badge.more": "+{n} more",
-  "badge.collapsed": "No expected: {list} (confirm with your server)",
+  "badge.collapsed": "Not expected: {list} (confirm with your server)",
   "diet.conflict": "{diet}: not suited",
   "diet.unclear": "{diet}: unclear, ask",
   "diet.fits": "{diet}: appears to fit",

@@ -10,7 +10,7 @@ const COLLAPSE_QUIET_OVER = 2;
 
 /**
  * Badge group for one row (ux-flows 4.2). Pre-freeze nothing collapses. Post-freeze: the first 3 non-quiet badges show,
- * the rest sit behind "+N more"; `not_expected` badges fold into one "No expected: ..." line when there are more than 2,
+ * the rest sit behind "+N more"; `not_expected` badges fold into one "Not expected: ..." line when there are more than 2,
  * and unvalidated keys are ask-family so they are never folded.
  */
 export function BadgeList({ badges }: { badges: readonly BadgeModel[] }) {

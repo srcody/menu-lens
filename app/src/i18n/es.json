@@ -104,7 +104,7 @@
   "banner.allergy.action": "Mostrar tarjeta de alergias",
   "freeze.wait.picks": "Las mejores coincidencias aparecen cuando terminan las comprobaciones de alérgenos.",
   "freeze.wait.card": "Disponible cuando terminen las comprobaciones de alérgenos.",
-  "freeze.done": "Comprobaciones de alérgenos terminadas. {n} platos comprobados.",
+  "freeze.done": "Comprobaciones de alérgenos terminadas. {n} platos analizados.",
   "freeze.picks": "{n} mejores coincidencias.",
   "badge.stated": "Contiene {allergen} (en el menú)",
   "badge.likely": "Probablemente contiene {allergen}",

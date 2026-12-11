@@ -2,9 +2,9 @@
 // PD S.6). No model call, no dish names, no "safe" wording. Lists every profile allergen and always carries
 // the cross-contact line.
 //
-// REVIEW STATUS: the English master is ARR §4.3 (exact). The Spanish and Portuguese texts below are a first
-// draft by frontend-engineer for translation-localization-specialist and allergen-safety-advisor to review;
-// `CARD_REVIEWED` says so and must flip to true only after a native speaker and the allergen advisor sign off.
+// REVIEW STATUS: the English master is ARR §4.3 (exact). es/pt-BR: translation-localization-specialist revised,
+// allergen-safety-advisor approved the allergen meaning on 2026-12-11 (docs/work/reviews/2026-12-11-t3-es-pt-strings.md).
+// `CARD_REVIEWED` must flip to true only after a human native speaker also signs off. It is still pending.
 // Register: the card is shown to restaurant staff, so ES uses "usted" and PT-BR the polite form.
 import type { AllergenKey } from "../../shared/constants";
 
@@ -41,7 +41,7 @@ const TEMPLATE: Readonly<Record<CardLang, Template>> = {
   es: {
     intro: "Tengo una alergia alimentaria grave.",
     cannotEat: "No puedo comer:",
-    small: "Incluso una cantidad pequeña puede ponerme muy mal.",
+    small: "Incluso una cantidad pequeña puede causarme una reacción alérgica grave.",
     ask: "Por favor, dígame qué platos contienen estos alimentos, también en salsas, aceites, caldos, aderezos (aliños) y adornos.",
     crossContact: "Por favor, dígame también si la comida se cocina en freidoras o sartenes compartidas, o sobre superficies compartidas.",
     thanks: "Muchas gracias por su ayuda.",
@@ -49,7 +49,7 @@ const TEMPLATE: Readonly<Record<CardLang, Template>> = {
   "pt-BR": {
     intro: "Tenho uma alergia alimentar grave.",
     cannotEat: "Não posso comer:",
-    small: "Mesmo uma pequena quantidade pode me deixar muito mal.",
+    small: "Mesmo uma pequena quantidade pode me causar uma reação alérgica grave.",
     ask: "Por favor, me diga quais pratos contêm esses alimentos, inclusive em molhos, óleos, caldos, molhos de salada e enfeites.",
     crossContact: "Por favor, me diga também se a comida é preparada em fritadeiras, panelas ou frigideiras compartilhadas, ou em superfícies compartilhadas.",
     thanks: "Agradeço muito pela sua ajuda.",
@@ -81,7 +81,7 @@ export const CARD_GLOSSARY: Readonly<Record<CardLang, Readonly<Record<AllergenKe
     fish: "pescado (anchoas, atún, salsa de pescado)",
     crustacean_shellfish: "crustáceos (gambas o camarones, cangrejo, langosta)",
     tree_nuts: "frutos secos de cáscara (almendras, nueces, avellanas)",
-    peanuts: "cacahuete o maní (aceite de cacahuete, salsa de cacahuete, mantequilla de cacahuete)",
+    peanuts: "cacahuete, cacahuate o maní (aceite de cacahuete, salsa de cacahuete, mantequilla de cacahuete)",
     wheat: "trigo (harina, pan, pasta)",
     soy: "soja o soya (salsa de soja, tofu, leche de soja)",
     sesame: "sésamo o ajonjolí (semillas de sésamo, tahini, aceite de sésamo)",
@@ -90,7 +90,7 @@ export const CARD_GLOSSARY: Readonly<Record<CardLang, Readonly<Record<AllergenKe
     mustard: "mostaza (semillas de mostaza, mostaza preparada, salsa de mostaza)",
     lupin: "altramuz o lupino (harina de altramuz, semillas de altramuz)",
     molluscs: "moluscos (mejillones, almejas, ostras)",
-    sulphites: "sulfitos (vino, fruta seca, dióxido de azufre)",
+    sulphites: "sulfitos (vino, frutas deshidratadas, dióxido de azufre)",
   },
   "pt-BR": {
     milk: "leite (queijo, manteiga, creme de leite)",
@@ -107,7 +107,7 @@ export const CARD_GLOSSARY: Readonly<Record<CardLang, Readonly<Record<AllergenKe
     mustard: "mostarda (sementes de mostarda, mostarda pronta, molho de mostarda)",
     lupin: "tremoço (farinha de tremoço, sementes de tremoço)",
     molluscs: "moluscos (mexilhões, vôngoles, ostras)",
-    sulphites: "sulfitos (vinho, frutas secas, dióxido de enxofre)",
+    sulphites: "sulfitos (vinho, frutas desidratadas, dióxido de enxofre)",
   },
 };
 
@@ -130,13 +130,14 @@ export function buildCardText(lang: CardLang, allergens: readonly AllergenKey[])
 }
 
 /**
- * PROPOSED notice (final wording is allergen-safety-advisor's) for a menu language with no reviewed card, where the
- * English card is shown instead. Shown in the user's language. Never claims the card is translated or checked.
+ * FINAL notice (allergen-safety-advisor, 2026-12-11) for a menu language with no reviewed card, where the English card is
+ * shown instead. Shown in the user's language. Never claims the card is translated or checked, and tells the user not to
+ * rely on a card the staff can't read. `card.machine` is reserved for a future model-filled card and must not be used here.
  */
 export const GAP_NOTICE: Readonly<Record<CardLang, string>> = {
-  en: "No reviewed card in this language yet. This card is in English.",
-  es: "Aún no hay una tarjeta revisada en este idioma. Esta tarjeta está en inglés.",
-  "pt-BR": "Ainda não há um cartão revisado neste idioma. Este cartão está em inglês.",
+  en: "No reviewed card in this menu's language yet, so this card is in English. Check that the staff can read it. If they can't, don't rely on this card.",
+  es: "Aún no hay una tarjeta revisada en el idioma de este menú, así que esta tarjeta está en inglés. Comprueba que el personal pueda leerla. Si no puede, no confíes en esta tarjeta.",
+  "pt-BR": "Ainda não há um cartão revisado no idioma deste cardápio, então este cartão está em inglês. Confira se a equipe consegue lê-lo. Se não conseguir, não confie neste cartão.",
 };
 
 /** Menu language (BCP-47 from stage A) -> reviewed card language, or null for a gap language. */

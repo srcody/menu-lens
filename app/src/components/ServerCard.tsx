@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { AllergenKey } from "../../shared/constants";
 import { useI18n, type UiLang } from "../i18n";
-import { CARD_LANGS, CARD_LANG_LABEL, buildCardText, cardLangFor, type CardLang, type CardText } from "../lib/server-card";
+import { CARD_LANGS, CARD_LANG_LABEL, GAP_NOTICE, buildCardText, cardLangFor, type CardLang, type CardText } from "../lib/server-card";
 import { DisclaimerBlock } from "./DisclaimerBlock";
 
 type Choice = CardLang | "gap";
@@ -77,7 +77,7 @@ export function ServerCard({ allergens, menuLanguage, onClose }: { allergens: re
       <div className="card-sheet" data-testid="server-card" style={{ fontSize: `${SIZES[size]}px` }}>
         <CardBlock card={topCard} />
         {userCard && <CardBlock card={userCard} heading={t("card.yourLang")} />}
-        {notice && <p className="card-notice" lang={lang}>{t("card.machine")}</p>}
+        {notice && <p className="card-notice" lang={lang}>{GAP_NOTICE[lang]}</p>}
       </div>
       <div className="card-user"><DisclaimerBlock /></div>
     </div>

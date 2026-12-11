@@ -9,7 +9,7 @@ import { BANNER_FAILED_ONE, CHECK_FAILED, EMPTY_STATE } from "../../shared/stage
 import { RESULT_COPY, askBadgeA11y, askBadgeText, disclaimerText } from "../../shared/ui/results-copy";
 import { allergens as mkAllergens, menuOf, wire } from "../../tests/stage-c/helpers";
 import { ApiError } from "../lib/api";
-import { CARD_GLOSSARY, buildCardText } from "../lib/server-card";
+import { CARD_GLOSSARY, GAP_NOTICE, buildCardText } from "../lib/server-card";
 import esJson from "../i18n/es.json";
 import enJson from "../i18n/en.json";
 import { defaultState, saveState } from "../lib/storage";
@@ -205,7 +205,8 @@ describe("S11 server card", () => {
     const u = userEvent.setup();
     await u.click(await screen.findByRole("button", { name: "Show server card (1 allergen)" }));
     const dialog = screen.getByRole("dialog");
-    expect(within(dialog).getByText("This card was machine-translated and not reviewed. Point to the English text too if you can.")).toBeTruthy();
+    expect(within(dialog).getByText(GAP_NOTICE.en)).toBeTruthy();
+    expect(dialog.textContent).not.toMatch(/machine-translated/); // nothing is machine-translated in the gap case
     expect(dialog.querySelectorAll("section.card-block").length).toBe(1);
     expect(within(dialog).getByText("I have a serious food allergy.")).toBeTruthy();
   });

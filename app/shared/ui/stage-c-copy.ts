@@ -1,7 +1,8 @@
 // es and pt-BR versions of every exported string in app/shared/stage-c/strings.ts (English is imported, never
 // retyped). Conventions follow results-copy.ts (C5 ruling): ES uses "tu" and the staff word "personal"; PT-BR uses
 // "voce" and "equipe"; the menu is "menú" / "cardápio". No word meaning "safe" appears. "may / likely / unknown"
-// are never softened. Awaiting allergen-safety-advisor (Helen) meaning check: STAGE_C_COPY_APPROVED stays false for es and pt-BR.
+// are never softened. Meaning check passed by allergen-safety-advisor (Helen), 2026-12-11 (addendum in
+// docs/work/reviews/2026-12-11-t3-es-pt-strings.md). Native-speaker review before public release is still [Verify] (ARR §7).
 import {
   BANNER_FAILED_MANY,
   BANNER_FAILED_ONE,
@@ -27,7 +28,7 @@ import {
 } from "../stage-c/strings.js";
 import type { UiLang } from "./results-copy.js";
 
-export const STAGE_C_COPY_APPROVED: Readonly<Record<UiLang, boolean>> = { en: true, es: false, "pt-BR": false };
+export const STAGE_C_COPY_APPROVED: Readonly<Record<UiLang, boolean>> = { en: true, es: true, "pt-BR": true };
 
 type L<T> = Readonly<Record<UiLang, T>>;
 
@@ -69,13 +70,13 @@ export const BANNER_FAILED_MANY_COPY: L<string> = {
 };
 export const BANNER_FRYER_ONE_COPY: L<string> = {
   en: BANNER_FRYER_ONE,
-  es: "Los platos fritos pueden compartir freidora con él, así que pregunta también por esos.",
-  "pt-BR": "Pratos fritos podem compartilhar a fritadeira com ele, então pergunte sobre eles também.",
+  es: "Los platos fritos pueden compartir freidora con él, así que pregunta también por los platos fritos.",
+  "pt-BR": "Pratos fritos podem compartilhar a fritadeira com ele, então pergunte também sobre os pratos fritos.",
 };
 export const BANNER_FRYER_MANY_COPY: L<string> = {
   en: BANNER_FRYER_MANY,
-  es: "Los platos fritos pueden compartir freidora con ellos, así que pregunta también por esos.",
-  "pt-BR": "Pratos fritos podem compartilhar a fritadeira com eles, então pergunte sobre eles também.",
+  es: "Los platos fritos pueden compartir freidora con ellos, así que pregunta también por los platos fritos.",
+  "pt-BR": "Pratos fritos podem compartilhar a fritadeira com eles, então pergunte também sobre os pratos fritos.",
 };
 
 export const EMPTY_STATE_COPY: L<string> = {

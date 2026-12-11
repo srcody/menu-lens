@@ -114,7 +114,10 @@ C1-C6 closed (C2 closed for es/pt/en only; ja/ar/fr open). New findings, open:
 - Report: docs/work/evals/enrich-v3-ra-run.md. R-A made the model drop "shrimp paste" from the sambal fish's ingredients, so stage C lost its crustacean raise -> CE-6a. R-A did not change the Cucumber Salad (cause is the "Thai and Vietnamese salads" high-risk line). enrich.v3.ts kept for the record; defaults unchanged.
 - Harness fix: --budget compared in whole cents (0.55*3 float bug); 2 tests. Evals 309.
 - Lesson: pass --batch on reruns (B3 price $0.18/menu vs $0.43 non-batch). Paid spend today about $10.8.
-- NEXT (owner choice): B5 stretch menus for peanut positives (~$5.7, recompute with --batch dry run first), or start the React app build.
+- B5 dry run not possible: its 2 stretch menus were never authored (B5 = +2 authored menus to reach 59 positives on peanuts/sesame/tree_nuts/crustacean, proving >= 95%). Batch dev dry run (21 menus) estimates $5.32; measured B3 batch was $3.72.
+- Peanut UNVERIFIED (29 < 30) is dev-only: the full set with held-out has 33, so the B6 final pooled run clears the 30 floor without B5. B5 is only needed to PROVE >= 95% (59 positives).
+- 12 dev slots (as-01, as-05, en-02, en-04, es-04, gl-02, hw-01, hw-02, mp-02, nl-01, ot-01, pt-03) are PENDING owner photos (OD-17 needs >= 12); --final needs gl-02, hw-01, hw-02 for A3.
+- NEXT (owner choice): React app build (recommended), owner photos, then B6.
 
 6. (was) Per-allergen guard: owner decided Option A (OD-13a), done above. Old text: ask-recall rule for cropped dishes (ask-recall-ruling.md, B1-B6) or Helen relabel of pc-01 Spring Rolls peanuts / Pad See Ew tree_nuts.
 7. Owner-approved paid: targeted enrich v3 rerun (~$0.53 x1 / ~$1.6 x3); key must be available in the container.

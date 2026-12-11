@@ -83,7 +83,7 @@
             {
               "allergen": "tree_nuts",
               "level": "possible",
-              "evidence": "coconut milk in marinade (coconut; status varies)"
+              "evidence": "marinade in Indonesian/Malay satay may use candlenut (kemiri)"
             },
             {
               "allergen": "peanuts",
@@ -218,7 +218,7 @@
             {
               "allergen": "tree_nuts",
               "level": "possible",
-              "evidence": "coconut milk in some peanut sauces"
+              "evidence": "regional peanut sauces may use candlenut or cashew [Verify]"
             },
             {
               "allergen": "peanuts",
@@ -835,10 +835,6 @@
               "source": "stated"
             },
             {
-              "name": "yellow curry paste (shrimp paste)",
-              "source": "stated"
-            },
-            {
               "name": "coconut milk",
               "source": "stated"
             },
@@ -856,6 +852,14 @@
             },
             {
               "name": "shrimp paste, fish sauce",
+              "source": "typical"
+            },
+            {
+              "name": "yellow curry paste",
+              "source": "stated"
+            },
+            {
+              "name": "shrimp paste",
               "source": "typical"
             }
           ],
@@ -883,7 +887,7 @@
             {
               "allergen": "tree_nuts",
               "level": "possible",
-              "evidence": "Indonesian curry pastes may use candlenuts"
+              "evidence": "Indonesian-style yellow curry pastes may use candlenut; menu mixes Thai and Indonesian"
             },
             {
               "allergen": "peanuts",

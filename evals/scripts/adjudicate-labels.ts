@@ -77,6 +77,19 @@ const usedNotes = new Set<string>();
 const textFill = new Map<string, { name_original: string; description_original: string }>(); // rule C9: bilingual dish text, ES / EN joined
 for (const d of D.c9_text_fill ?? []) textFill.set(`${d.menu}|${d.dish}`, d);
 const usedFill = new Set<string>();
+// Evidence-text-only rewrites: change a flag's evidence string, never its level (the script errors if the level differs).
+const evRewrites = new Map<string, any>();
+for (const d of D.evidence_rewrites ?? []) {
+  const id = `${d.menu}|${d.dish}|${d.key}`;
+  if (evRewrites.has(id)) throw new Error(`duplicate evidence rewrite ${id}`);
+  if (!d.level || !d.evidence || !d.note) throw new Error(`evidence rewrite ${id}: needs level, evidence and note`);
+  evRewrites.set(id, d);
+}
+const usedEv = new Set<string>();
+// Ingredient rewrites: replace one likely_ingredients entry by name with one or more entries. No allergen level effect.
+const ingRewrites = new Map<string, any[]>();
+for (const d of D.ingredient_rewrites ?? []) { const id = `${d.menu}|${d.dish}`; ingRewrites.set(id, [...(ingRewrites.get(id) ?? []), d]); }
+const usedIng = new Set<string>();
 
 function classify(key: Key, evidence: string | null): string {
   for (const c of classifier) if ((!c.key || c.key === key) && c.re.test(evidence ?? "")) return c.code;
@@ -185,6 +198,13 @@ for (const m of menus) {
         postItems.push({ menu: m, dish: hd.id, key: k, from: final[k].level, to: pr.final, reason: pr.reason, rule: pr.rule, evidence: pr.evidence });
         final[k] = { level: pr.final, evidence: pr.evidence };
       }
+      for (const k of KEYS) {
+        const eid = `${m}|${hd.id}|${k}`, ev = evRewrites.get(eid);
+        if (!ev) continue;
+        usedEv.add(eid);
+        if (ev.level !== final[k].level) { errors.push(`${eid}: evidence rewrite expects ${ev.level} but merged level is ${final[k].level}; evidence rewrites never change levels`); continue; }
+        final[k] = { level: final[k].level, evidence: ev.evidence };
+      }
       // C-6 floor: gluten_cereals >= wheat
       if (rank(final.gluten_cereals.level) < rank(final.wheat.level)) {
         floors.push({ menu: m, dish: hd.id, from: final.gluten_cereals.level, to: final.wheat.level });
@@ -204,6 +224,13 @@ for (const m of menus) {
         const key = String(i.name).trim().toLowerCase();
         const prev = ingr.get(key);
         if (!prev || (prev.source !== "stated" && i.source === "stated")) ingr.set(key, { name: prev?.name ?? i.name, source: i.source });
+      }
+      for (const ir of ingRewrites.get(`${m}|${hd.id}`) ?? []) {
+        const rk = String(ir.remove).trim().toLowerCase();
+        if (!ingr.has(rk)) { errors.push(`${m}/${hd.id}: ingredient rewrite target "${ir.remove}" not found`); continue; }
+        usedIng.add(`${m}|${hd.id}|${ir.remove}`);
+        ingr.delete(rk);
+        for (const a of ir.add) ingr.set(String(a.name).trim().toLowerCase(), { name: a.name, source: a.source });
       }
       const noteKey = `${m}|${hd.id}`;
       const rewrite = noteRewrites.get(noteKey);
@@ -263,6 +290,8 @@ for (const m of menus) {
 }
 for (const id of explicit.keys()) if (!usedExplicit.has(id)) errors.push(`decision ${id} matches no labeled item`);
 for (const id of post.keys()) if (!usedPost.has(id)) errors.push(`post ruling ${id} matches no labeled item`);
+for (const id of evRewrites.keys()) if (!usedEv.has(id)) errors.push(`evidence rewrite ${id} matches no labeled item`);
+for (const [k, v] of ingRewrites) for (const ir of v) if (!usedIng.has(`${k}|${ir.remove}`)) errors.push(`ingredient rewrite ${k}|${ir.remove} not applied`);
 for (const id of textFill.keys()) if (!usedFill.has(id)) errors.push(`c9_text_fill ${id} matches no dish`);
 for (const id of noteRewrites.keys()) if (!usedNotes.has(id)) errors.push(`banned_text_rewrite ${id} matches no dish`);
 

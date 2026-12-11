@@ -8,19 +8,22 @@ Branch: `claude/gracious-hawking-6lczls`. All work is committed and pushed unles
 - enrich.v2 (harness only; production /enrich stays on v1) fixed precision to 81.6%.
 - Red-team ruling: v2 STOP was noise, "proceed with conditions" (`docs/work/reviews/sprint-2-v2-adoption-ruling.md`).
 
-## In progress (free work, started in background)
-- C1/C2/C5, ai-evaluation-engineer: new CE-6 injection rule in `evals/harness/injection.ts`, `injection_targets` in adv-01/02/03 meta, pre-registered rule doc, per-key possible->not_expected rate.
-- Coconut policy, allergen-safety-advisor: `docs/work/reviews/coconut-policy-ruling.md`.
-If either is missing from git log, redo it from the ruling file's section 4.
+## Done since (all pushed)
+- New CE-6 injection rule, injection_targets, per-key rate check, `--rescore --pool` (commits 5c04b07, 09c7f45). 257 harness tests pass.
+- Coconut policy ruling and cuisine confirmation. 10 tree_nuts gold relabels applied (b1febb7). Gold stays DRAFT, audited=false.
 
-## Not started (needs owner approval before any paid call)
-- C6: confirm production selects enrich.v1 (free).
-- Relabel gold per the coconut ruling, then free rescore.
-- B3 full dev run: 31 menus, batch, about $8.07, plus about $0.35 for the clean twins of adv-01 and adv-02 (C3). Reserve about $1.41 per menu if a provisional CE-6P fires (C4).
-- Gold labels for about 12 menus remain; the 20% audit and 12+ real photos are the owner's.
-- Owner items: link a Netlify site for the deploy-preview smoke.
+## Open before B3 (free)
+- Held relabels: ad-04 s2-d4, bl-01 s2-d5 (allergen-safety-advisor to rule); 4 candlenut KEEP cells stay.
+- Red-team sign-off on docs/work/evals/ce6-rule-preregistered.md (and on the adv-02 relabel/keep).
+- adv-03 key mapping ("frutos do mar") confirm by allergen-safety-advisor.
+- C6: backend-engineer confirms production uses enrich.v1.
+- Coconut code changes L1-L3 are proposed, not built (not needed for B3).
+
+## Needs owner approval
+- B3: 31 dev menus, batch, about $8.07 plus about $0.35 for twins of adv-01/adv-02 (C3); reserve about $1.41 per menu for CE-6P repeats (C4).
+- Gold labels for about 12 menus remain; owner audit of 20% and 12+ real photos; Netlify site link.
 
 ## Resume steps
 1. `git pull`, then `cd app && npm test && npm run typecheck`, `cd ../evals && npm test`.
-2. Check the two background items above landed; finish any that did not.
+2. Finish the open free items above.
 3. Ask the owner to approve B3 and the C4 reserve. Key: env var `MENU_LENS_ANTHROPIC_API_KEY`, passed as `ANTHROPIC_API_KEY` on live runs only.

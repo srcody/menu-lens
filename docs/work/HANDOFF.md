@@ -82,8 +82,17 @@ C1-C6 closed (C2 closed for es/pt/en only; ja/ar/fr open). New findings, open:
 - Proposed enrich v3 rules R-A (no invented typical ingredients) and R-B (notices are claims, not evidence): docs/work/spec/enrich-v3-proposed-rules.md. Targeted paid rerun `--only` adv-02, its twin, ad-01: ~$0.53 x1 or ~$1.6 x3 [Estimate]; needs owner approval.
 - Open: Helen/Rosa confirm condensed milk not a trigger; Green Curry "tofu" trigger; Viktor review `pan` unless list.
 
+## Step 5 DONE (Rosa, Helen aa33318, Kai cdb020d)
+- Gold convention confirmed: GF `no` needs wheat/gluten_cereals stated or likely (or oats); an unprinted typical side (pita, crostini) = wheat possible = GF unclear. Baba Ghanoush, Falafel Plate, Burrata stay unclear; Bolinho de Bacalhau stays no.
+- pc-01: Green Curry IS cropped (render checked by eye); "tofu" trigger stays; meta.json fixture_note fixed. Thai Iced Tea fully visible; condensed-milk trigger removal confirmed.
+- Kai: rice-cake/tteok/mochi exempt from bakery wheat floor; `rice_cakes` row tree_nuts possible; `tteokbokki` wheat likely; donut/doughnut/waffle bakery terms; stage C caps a typical bare bread side (pita, crostini, toast...) at wheat possible only when B's own wheat is possible.
+- Rescore (checked twice, stable): CE 0, recall 99.6%, precision 80.0%, injection pass, F-2 pass, diet-fit 90.4% PASS (draft gold), per-allergen guard FAIL (only remaining gate fail); REWORK. Tests: app 513, evals 283.
+- Open: Rosa verify tteokbokki/Japanese terms; Viktor check rice-cake exemption is not a masking path and the `pan` unless list; Noor cosmetic pc-01 cleanups (Helen's list).
+
 ## Next (free, in order)
-1. DONE. 2. DONE. 2b. DONE. 4. DONE (see above).
+1. DONE. 2. DONE. 2b. DONE. 4. DONE. 5 (diet-fit) DONE.
+6. Per-allergen guard: needs OWNER decision: ask-recall rule for cropped dishes (ask-recall-ruling.md, B1-B6) or Helen relabel of pc-01 Spring Rolls peanuts / Pad See Ew tree_nuts.
+7. Owner-approved paid: targeted enrich v3 rerun (~$0.53 x1 / ~$1.6 x3); key must be available in the container.
 2b-old. ai-evaluation-engineer (Noor): reconcile pc-01 s3-d3 condensed-milk records and name the F-2 failing dish; add allergen entry type to adjudicate-labels post-result log, run --check; add granola/muesli to oats pattern.
 2c. backend-engineer: vertical "FREE FROM:" lists (join cue line with following short lines, 2 tests). Viktor: does "100% vegan" raise milk/egg/seafood?
 2. allergen-safety-advisor (Helen): decide pc-01 Garden Salad fish and ad-01 Cucumber Salad crustacean_shellfish gold cells (ruling wanted >= possible, now not_expected; leaves vegetarian unclear beside not_expected animal cells), Halloumi GF gold, oats/fried rubric. Sign off the pc-01 expected.json diff (A1). cuisine-culinary-expert (Rosa): granulado, roast chicken jus/potatoes, shrimp in chili crisp, 20% spot-check of changed GF cells.

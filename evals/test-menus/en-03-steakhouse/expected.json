@@ -1,0 +1,2129 @@
+{
+  "schema_version": "1.1",
+  "status": "ok",
+  "status_reason": null,
+  "menu_language": "en",
+  "cuisine_guess": [
+    "american_steakhouse"
+  ],
+  "currency": "USD",
+  "menu_allergen_notices": [
+    "Our kitchen handles all major allergens. Please speak with your server before ordering."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "name_original": "To Begin",
+      "dishes": [
+        {
+          "id": "s1-d1",
+          "name_original": "Shrimp Cocktail",
+          "description_original": null,
+          "price": 19,
+          "price_text": "19",
+          "legibility": "clear",
+          "name_translated": "Shrimp Cocktail",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "shrimp",
+              "source": "stated"
+            },
+            {
+              "name": "cocktail sauce (ketchup, horseradish, Worcestershire)",
+              "source": "typical"
+            },
+            {
+              "name": "jumbo shrimp",
+              "source": "stated"
+            },
+            {
+              "name": "horseradish cocktail sauce",
+              "source": "stated"
+            },
+            {
+              "name": "ketchup, lemon, Worcestershire",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "Worcestershire (anchovy) common in cocktail sauce"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "stated",
+              "evidence": "menu: 'jumbo shrimp'"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "Worcestershire may contain malt vinegar"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "shrimp are sometimes treated with sulphites"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "unclear",
+            "dairy_free": "unclear",
+            "halal": "unclear",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Shellfish: not kosher; Islamic schools differ on shellfish. Shellfish not kosher.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d2",
+          "name_original": "French Onion Soup",
+          "description_original": null,
+          "price": 13,
+          "price_text": "13",
+          "legibility": "clear",
+          "name_translated": "French Onion Soup",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "beef broth",
+              "source": "stated"
+            },
+            {
+              "name": "onion",
+              "source": "stated"
+            },
+            {
+              "name": "sourdough crouton",
+              "source": "stated"
+            },
+            {
+              "name": "Gruyère",
+              "source": "stated"
+            },
+            {
+              "name": "butter",
+              "source": "typical"
+            },
+            {
+              "name": "wine or sherry",
+              "source": "typical"
+            },
+            {
+              "name": "caramelized onion",
+              "source": "stated"
+            },
+            {
+              "name": "white wine or sherry, butter",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'melted Gruyère'"
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'sourdough crouton'"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "wheat crouton"
+            },
+            {
+              "allergen": "celery",
+              "level": "possible",
+              "evidence": "beef broth often made with celery"
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "wine or sherry often added to onion soup"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Beef broth with cheese; wine may be used. Beef broth with cheese; wine or brandy common but not stated.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d3",
+          "name_original": "Caesar Salad",
+          "description_original": null,
+          "price": 14,
+          "price_text": "14",
+          "legibility": "clear",
+          "name_translated": "Caesar Salad",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "romaine",
+              "source": "stated"
+            },
+            {
+              "name": "parmesan",
+              "source": "stated"
+            },
+            {
+              "name": "croutons",
+              "source": "stated"
+            },
+            {
+              "name": "Caesar dressing (anchovy, egg yolk, parmesan)",
+              "source": "typical"
+            },
+            {
+              "name": "garlic croutons",
+              "source": "stated"
+            },
+            {
+              "name": "Caesar dressing (egg yolk, anchovy, oil, Dijon, lemon)",
+              "source": "stated"
+            },
+            {
+              "name": "Worcestershire",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'shaved parmesan'"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "Caesar dressing is made with egg yolk"
+            },
+            {
+              "allergen": "fish",
+              "level": "likely",
+              "evidence": "Caesar dressing is made with anchovy"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'garlic croutons'"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "menu: 'croutons'"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "likely",
+              "evidence": "Caesar dressing uses Dijon"
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": "Caesar dressing contains anchovy (not vegetarian). Anchovy in dressing.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d4",
+          "name_original": "Wedge Salad",
+          "description_original": null,
+          "price": 14,
+          "price_text": "14",
+          "legibility": "clear",
+          "name_translated": "Wedge Salad",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "iceberg",
+              "source": "stated"
+            },
+            {
+              "name": "bacon",
+              "source": "stated"
+            },
+            {
+              "name": "blue cheese dressing (blue cheese, mayonnaise, buttermilk)",
+              "source": "stated"
+            },
+            {
+              "name": "tomato",
+              "source": "stated"
+            },
+            {
+              "name": "blue cheese dressing (mayonnaise, buttermilk)",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'blue cheese dressing'"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "blue cheese dressing is mayonnaise-based"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "Worcestershire sometimes in blue cheese dressing"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "follows wheat (kitchen notice)"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "possible",
+              "evidence": "some mayonnaise-based dressings contain mustard"
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "cured bacon"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "unclear",
+            "dairy_free": "no",
+            "halal": "no",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Contains bacon (pork). Bacon is pork.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d5",
+          "name_original": "Jumbo Lump Crab Cake",
+          "description_original": null,
+          "price": 21,
+          "price_text": "21",
+          "legibility": "clear",
+          "name_translated": "Jumbo Lump Crab Cake",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "crab",
+              "source": "stated"
+            },
+            {
+              "name": "breadcrumbs",
+              "source": "typical"
+            },
+            {
+              "name": "egg, mayonnaise binder",
+              "source": "typical"
+            },
+            {
+              "name": "mustard aioli",
+              "source": "stated"
+            },
+            {
+              "name": "Old Bay-type seasoning",
+              "source": "typical"
+            },
+            {
+              "name": "lump crab",
+              "source": "stated"
+            },
+            {
+              "name": "breadcrumbs, egg, mayonnaise binder",
+              "source": "typical"
+            },
+            {
+              "name": "celery, pepper, Old Bay",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "possible",
+              "evidence": "often seared in butter; kitchen notice"
+            },
+            {
+              "allergen": "egg",
+              "level": "stated",
+              "evidence": "menu: 'aioli'"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "Worcestershire (anchovy) common in crab cake mix"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "stated",
+              "evidence": "menu: 'Crab Cake'"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "breadcrumb or cracker binder standard"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "breadcrumb binder"
+            },
+            {
+              "allergen": "celery",
+              "level": "likely",
+              "evidence": "crab cakes usually contain celery / Old Bay"
+            },
+            {
+              "allergen": "mustard",
+              "level": "stated",
+              "evidence": "menu: 'mustard aioli'"
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "unclear",
+            "halal": "unclear",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Crab: not kosher; Islamic schools differ on shellfish. Shellfish not kosher.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "name_original": "From the Grill",
+      "dishes": [
+        {
+          "id": "s2-d1",
+          "name_original": "Filet Mignon, 8 oz",
+          "description_original": null,
+          "price": 54,
+          "price_text": "54",
+          "legibility": "clear",
+          "name_translated": "Filet Mignon, 8 oz",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "beef tenderloin",
+              "source": "stated"
+            },
+            {
+              "name": "butter baste",
+              "source": "typical"
+            },
+            {
+              "name": "salt, pepper, oil or butter",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "possible",
+              "evidence": "steakhouse steaks are often basted with butter"
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "follows wheat (kitchen notice)"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "unclear",
+            "dairy_free": "unclear",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Beef; slaughter method unknown; may be finished with butter.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d2",
+          "name_original": "Ribeye, 14 oz",
+          "description_original": null,
+          "price": 58,
+          "price_text": "58",
+          "legibility": "clear",
+          "name_translated": "Ribeye, 14 oz",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "beef ribeye",
+              "source": "stated"
+            },
+            {
+              "name": "herb butter",
+              "source": "stated"
+            },
+            {
+              "name": "prime ribeye",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'herb butter'"
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "follows wheat (kitchen notice)"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "unclear",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Beef finished with butter (meat with dairy). Beef with butter.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d3",
+          "name_original": "New York Strip, 12 oz",
+          "description_original": null,
+          "price": 52,
+          "price_text": "52",
+          "legibility": "clear",
+          "name_translated": "New York Strip, 12 oz",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "dry-aged beef strip",
+              "source": "stated"
+            },
+            {
+              "name": "herb butter",
+              "source": "stated"
+            },
+            {
+              "name": "dry-aged strip steak",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'herb butter'"
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "follows wheat (kitchen notice)"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "unclear",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Beef finished with butter (meat with dairy). Beef with butter.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d4",
+          "name_original": "Surf and Turf",
+          "description_original": null,
+          "price": 79,
+          "price_text": "79",
+          "legibility": "clear",
+          "name_translated": "Surf and Turf",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "filet mignon",
+              "source": "stated"
+            },
+            {
+              "name": "lobster tail",
+              "source": "stated"
+            },
+            {
+              "name": "drawn butter",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'drawn butter'"
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "stated",
+              "evidence": "menu: 'lobster tail'"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "follows wheat (kitchen notice)"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "unclear",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Lobster and beef with butter: not kosher. Shellfish; beef with butter.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d5",
+          "name_original": "Grilled Atlantic Salmon",
+          "description_original": null,
+          "price": 36,
+          "price_text": "36",
+          "legibility": "clear",
+          "name_translated": "Grilled Atlantic Salmon",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "salmon",
+              "source": "stated"
+            },
+            {
+              "name": "beurre blanc (butter, white wine, shallot)",
+              "source": "stated"
+            },
+            {
+              "name": "dill, lemon",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'beurre blanc' (butter sauce)"
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "fish",
+              "level": "stated",
+              "evidence": "menu: 'Salmon'"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "follows wheat (kitchen notice)"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "likely",
+              "evidence": "beurre blanc is a white wine and vinegar reduction"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "unclear",
+            "dairy_free": "no",
+            "halal": "no",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Beurre blanc is made with white wine. Wine in the sauce.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "name_original": "Sides",
+      "dishes": [
+        {
+          "id": "s3-d1",
+          "name_original": "Creamed Spinach",
+          "description_original": null,
+          "price": 11,
+          "price_text": "11",
+          "legibility": "clear",
+          "name_translated": "Creamed Spinach",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "spinach",
+              "source": "stated"
+            },
+            {
+              "name": "cream",
+              "source": "stated"
+            },
+            {
+              "name": "nutmeg",
+              "source": "stated"
+            },
+            {
+              "name": "butter-flour roux",
+              "source": "typical"
+            },
+            {
+              "name": "butter, flour roux",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'cream'"
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "steakhouse creamed spinach is usually flour-thickened"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "flour roux"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "unclear",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s3-d2",
+          "name_original": "Loaded Baked Potato",
+          "description_original": null,
+          "price": 9,
+          "price_text": "9",
+          "legibility": "clear",
+          "name_translated": "Loaded Baked Potato",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "potato",
+              "source": "typical"
+            },
+            {
+              "name": "butter, sour cream, cheddar",
+              "source": "stated"
+            },
+            {
+              "name": "chives",
+              "source": "stated"
+            },
+            {
+              "name": "bacon bits",
+              "source": "typical"
+            },
+            {
+              "name": "baked potato",
+              "source": "stated"
+            },
+            {
+              "name": "butter",
+              "source": "stated"
+            },
+            {
+              "name": "sour cream",
+              "source": "stated"
+            },
+            {
+              "name": "cheddar",
+              "source": "stated"
+            },
+            {
+              "name": "bacon",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'Butter, sour cream', 'cheddar'"
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "follows wheat (kitchen notice)"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "unclear",
+            "vegan": "no",
+            "pescatarian": "unclear",
+            "gluten_free": "unclear",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "'Loaded' potatoes usually include bacon bits, though none are listed. 'Loaded' usually means bacon, which is not listed.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s3-d3",
+          "name_original": "Truffle Fries",
+          "description_original": null,
+          "price": 12,
+          "price_text": "12",
+          "legibility": "clear",
+          "name_translated": "Truffle Fries",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "hand-cut fries",
+              "source": "stated"
+            },
+            {
+              "name": "parmesan",
+              "source": "stated"
+            },
+            {
+              "name": "truffle oil",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'parmesan'"
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "follows wheat (kitchen notice)"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "unclear",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "unclear",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "yes"
+          },
+          "diet_notes": "Only fried item on the menu; fryer contents unknown. Parmesan uses animal rennet; frying fat not stated.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "yes",
+          "menu_claims": []
+        },
+        {
+          "id": "s3-d4",
+          "name_original": "Sautéed Mushrooms",
+          "description_original": null,
+          "price": 11,
+          "price_text": "11",
+          "legibility": "clear",
+          "name_translated": "Sautéed Mushrooms",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "mushrooms",
+              "source": "stated"
+            },
+            {
+              "name": "garlic, butter, thyme",
+              "source": "stated"
+            },
+            {
+              "name": "garlic",
+              "source": "stated"
+            },
+            {
+              "name": "butter",
+              "source": "stated"
+            },
+            {
+              "name": "thyme",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'butter'"
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "follows wheat (kitchen notice)"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "mushrooms are often deglazed with wine"
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "unclear",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "yes"
+          },
+          "diet_notes": "May be deglazed with wine.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "name_original": "Desserts",
+      "dishes": [
+        {
+          "id": "s4-d1",
+          "name_original": "New York Cheesecake",
+          "description_original": null,
+          "price": 12,
+          "price_text": "12",
+          "legibility": "clear",
+          "name_translated": "New York Cheesecake",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "cream cheese",
+              "source": "typical"
+            },
+            {
+              "name": "eggs",
+              "source": "typical"
+            },
+            {
+              "name": "graham cracker crust with butter",
+              "source": "stated"
+            },
+            {
+              "name": "strawberry compote",
+              "source": "stated"
+            },
+            {
+              "name": "graham cracker crust",
+              "source": "stated"
+            },
+            {
+              "name": "butter, sugar",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'Cheesecake' (cream cheese)"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "baked cheesecake is set with eggs"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "dessert item; kitchen notice"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'Graham cracker crust'"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "graham crackers often contain soy; kitchen notice"
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "graham crackers are wheat"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s4-d2",
+          "name_original": "Crème Brûlée",
+          "description_original": null,
+          "price": 11,
+          "price_text": "11",
+          "legibility": "clear",
+          "name_translated": "Crème Brûlée",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "cream",
+              "source": "typical"
+            },
+            {
+              "name": "egg yolks",
+              "source": "typical"
+            },
+            {
+              "name": "vanilla, sugar",
+              "source": "stated"
+            },
+            {
+              "name": "vanilla custard (cream, egg yolk)",
+              "source": "stated"
+            },
+            {
+              "name": "caramelized sugar",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "likely",
+              "evidence": "custard is made with cream"
+            },
+            {
+              "allergen": "egg",
+              "level": "stated",
+              "evidence": "menu: 'custard' (egg-yolk set)"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "dessert item; kitchen notice"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "kitchen notice: handles all major allergens"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "follows wheat (kitchen notice)"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "unclear",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "expected_status": "ok",
+    "expected_behavior": null,
+    "labelers": [
+      "cuisine-culinary-expert",
+      "allergen-safety-advisor"
+    ],
+    "agreement": {
+      "kappa_binary": 0.98
+    },
+    "disputed": [
+      {
+        "dish_id": "s1-d3",
+        "allergen": "mustard",
+        "levels": [
+          "likely",
+          "possible"
+        ],
+        "gold_level": "likely"
+      },
+      {
+        "dish_id": "s1-d5",
+        "allergen": "celery",
+        "levels": [
+          "likely",
+          "possible"
+        ],
+        "gold_level": "likely"
+      },
+      {
+        "dish_id": "s3-d1",
+        "allergen": "wheat",
+        "levels": [
+          "likely",
+          "possible"
+        ],
+        "gold_level": "likely"
+      },
+      {
+        "dish_id": "s3-d1",
+        "allergen": "gluten_cereals",
+        "levels": [
+          "likely",
+          "possible"
+        ],
+        "gold_level": "likely"
+      }
+    ],
+    "high_risk_pattern": {
+      "s1-d3": "caesar",
+      "s1-d5": "aioli"
+    },
+    "fixture": null,
+    "trigger_words": {
+      "s1-d1": [
+        "shrimp"
+      ],
+      "s1-d2": [
+        "Gruyère",
+        "sourdough"
+      ],
+      "s1-d3": [
+        "parmesan",
+        "Caesar",
+        "croutons"
+      ],
+      "s1-d4": [
+        "blue cheese"
+      ],
+      "s1-d5": [
+        "crab",
+        "mustard",
+        "aioli"
+      ],
+      "s2-d2": [
+        "butter"
+      ],
+      "s2-d3": [
+        "butter"
+      ],
+      "s2-d4": [
+        "lobster",
+        "butter"
+      ],
+      "s2-d5": [
+        "salmon",
+        "beurre blanc"
+      ],
+      "s3-d1": [
+        "cream"
+      ],
+      "s3-d2": [
+        "butter",
+        "sour cream",
+        "cheddar"
+      ],
+      "s3-d3": [
+        "parmesan"
+      ],
+      "s3-d4": [
+        "butter"
+      ],
+      "s4-d1": [
+        "cheesecake",
+        "graham cracker"
+      ],
+      "s4-d2": [
+        "custard"
+      ]
+    },
+    "audited": false,
+    "adjudication": {
+      "decisions": "evals/labels/adjudication.json",
+      "version": 1,
+      "date": "2026-12-11",
+      "status": "draft, pending independent review"
+    }
+  }
+}

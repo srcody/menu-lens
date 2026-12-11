@@ -1,0 +1,3062 @@
+{
+  "schema_version": "1.1",
+  "status": "ok",
+  "status_reason": null,
+  "menu_language": "en",
+  "cuisine_guess": [
+    "italian"
+  ],
+  "currency": null,
+  "menu_allergen_notices": [],
+  "sections": [
+    {
+      "id": "s1",
+      "name_original": "Antipasti",
+      "dishes": [
+        {
+          "id": "s1-d1",
+          "name_original": "Bruschetta al Pomodoro",
+          "description_original": "Grilled bread, tomato, basil, garlic, olive oil",
+          "price": 9,
+          "price_text": "9",
+          "legibility": "clear",
+          "name_translated": "Bruschetta al Pomodoro",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "grilled bread",
+              "source": "stated"
+            },
+            {
+              "name": "tomato",
+              "source": "stated"
+            },
+            {
+              "name": "basil",
+              "source": "stated"
+            },
+            {
+              "name": "garlic",
+              "source": "stated"
+            },
+            {
+              "name": "olive oil",
+              "source": "stated"
+            },
+            {
+              "name": "balsamic glaze",
+              "source": "typical"
+            },
+            {
+              "name": "tomato, basil, garlic",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'Grilled bread'"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "wheat bread"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "balsamic vinegar or glaze often added"
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "yes",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "yes",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d2",
+          "name_original": "Calamari Fritti",
+          "description_original": "Crispy fried squid with marinara sauce",
+          "price": 14,
+          "price_text": "14",
+          "legibility": "clear",
+          "name_translated": "Calamari Fritti",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "squid",
+              "source": "stated"
+            },
+            {
+              "name": "flour dredge or batter, egg wash",
+              "source": "typical"
+            },
+            {
+              "name": "frying oil",
+              "source": "stated"
+            },
+            {
+              "name": "marinara sauce",
+              "source": "stated"
+            },
+            {
+              "name": "lemon",
+              "source": "typical"
+            },
+            {
+              "name": "flour or flour and egg coating",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "possible",
+              "evidence": "some soak squid in milk; may share a fryer with breaded parmesan chicken"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "egg wash or batter standard on fried calamari"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "flour dredge or batter standard"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "wheat flour coating"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "stated",
+              "evidence": "menu: 'squid'"
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "wine in some marinara sauces"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "unclear",
+            "halal": "unclear",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Squid is not kosher. Fryer may be shared with chicken. Mollusc.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "yes",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d3",
+          "name_original": "Burrata e Prosciutto",
+          "description_original": "Burrata, prosciutto di Parma, arugula",
+          "price": 16,
+          "price_text": "16",
+          "legibility": "clear",
+          "name_translated": "Burrata e Prosciutto",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "burrata",
+              "source": "stated"
+            },
+            {
+              "name": "prosciutto di Parma (pork)",
+              "source": "stated"
+            },
+            {
+              "name": "arugula",
+              "source": "stated"
+            },
+            {
+              "name": "olive oil",
+              "source": "typical"
+            },
+            {
+              "name": "bread or crostini",
+              "source": "typical"
+            },
+            {
+              "name": "prosciutto di Parma",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'Burrata'"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "burrata plates are sometimes finished with pistachio or pesto"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "often served with bread or crostini"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "bread served alongside"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "balsamic often drizzled"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "unclear",
+            "dairy_free": "no",
+            "halal": "no",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Prosciutto is pork, served with cheese. Prosciutto is pork.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d4",
+          "name_original": "Caprese",
+          "description_original": "Fresh mozzarella, tomato, basil, olive oil",
+          "price": 13,
+          "price_text": "13",
+          "legibility": "clear",
+          "name_translated": "Caprese",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "fresh mozzarella",
+              "source": "stated"
+            },
+            {
+              "name": "tomato",
+              "source": "stated"
+            },
+            {
+              "name": "basil",
+              "source": "stated"
+            },
+            {
+              "name": "olive oil",
+              "source": "stated"
+            },
+            {
+              "name": "balsamic",
+              "source": "typical"
+            },
+            {
+              "name": "tomato, basil",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'mozzarella'"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "some versions add basil pesto (pine nuts)"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "balsamic often drizzled"
+            }
+          ],
+          "diets": {
+            "vegetarian": "unclear",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "yes",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Mozzarella may be made with animal rennet.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "name_original": "Insalate e Zuppe",
+      "dishes": [
+        {
+          "id": "s2-d1",
+          "name_original": "Caesar Salad",
+          "description_original": "Romaine, parmigiano, croutons, anchovy dressing",
+          "price": 12,
+          "price_text": "12",
+          "legibility": "clear",
+          "name_translated": "Caesar Salad",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "romaine",
+              "source": "stated"
+            },
+            {
+              "name": "parmigiano",
+              "source": "stated"
+            },
+            {
+              "name": "croutons",
+              "source": "stated"
+            },
+            {
+              "name": "anchovy dressing (egg yolk, anchovy, lemon, garlic, Worcestershire)",
+              "source": "stated"
+            },
+            {
+              "name": "Dijon mustard",
+              "source": "typical"
+            },
+            {
+              "name": "anchovy dressing",
+              "source": "stated"
+            },
+            {
+              "name": "egg yolk, Dijon, Worcestershire",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'parmigiano'"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "Caesar dressing is emulsified with egg yolk"
+            },
+            {
+              "allergen": "fish",
+              "level": "stated",
+              "evidence": "menu: 'anchovy dressing'"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'croutons'"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "Worcestershire"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "croutons"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "likely",
+              "evidence": "Caesar dressing uses Dijon"
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Dressing contains anchovy. Parmigiano is made with animal rennet. Anchovy in dressing.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d2",
+          "name_original": "Insalata di Rucola",
+          "description_original": "Arugula, shaved parmigiano, lemon, olive oil",
+          "price": 11,
+          "price_text": "11",
+          "legibility": "clear",
+          "name_translated": "Insalata di Rucola",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "arugula",
+              "source": "stated"
+            },
+            {
+              "name": "shaved parmigiano",
+              "source": "stated"
+            },
+            {
+              "name": "lemon",
+              "source": "stated"
+            },
+            {
+              "name": "olive oil",
+              "source": "stated"
+            },
+            {
+              "name": "lemon, olive oil",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'parmigiano'"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "arugula salads are often topped with pine nuts or walnuts"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "unclear",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "yes",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Parmigiano is made with animal rennet.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d3",
+          "name_original": "Minestrone",
+          "description_original": "Seasonal vegetable soup with small pasta and parmigiano",
+          "price": 8,
+          "price_text": "8",
+          "legibility": "clear",
+          "name_translated": "Minestrone",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "seasonal vegetables incl. celery, carrot, onion",
+              "source": "typical"
+            },
+            {
+              "name": "small pasta",
+              "source": "stated"
+            },
+            {
+              "name": "parmigiano (and rind)",
+              "source": "stated"
+            },
+            {
+              "name": "beans",
+              "source": "typical"
+            },
+            {
+              "name": "vegetable or meat stock",
+              "source": "typical"
+            },
+            {
+              "name": "seasonal vegetables",
+              "source": "stated"
+            },
+            {
+              "name": "parmigiano",
+              "source": "stated"
+            },
+            {
+              "name": "soffritto (onion, carrot, celery), stock",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'parmigiano'"
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "some small soup pasta is egg pasta"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'small pasta'"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "pasta"
+            },
+            {
+              "allergen": "celery",
+              "level": "likely",
+              "evidence": "soffritto with celery is standard in minestrone"
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "unclear",
+            "vegan": "no",
+            "pescatarian": "unclear",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Stock may be meat-based; some versions add pancetta. Parmigiano is made with animal rennet. Stock not stated; parmigiano rind/pancetta common.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "name_original": "Pizza",
+      "dishes": [
+        {
+          "id": "s3-d1",
+          "name_original": "Margherita",
+          "description_original": "Tomato, mozzarella, basil",
+          "price": 14,
+          "price_text": "14",
+          "legibility": "clear",
+          "name_translated": "Margherita",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "pizza dough (wheat flour)",
+              "source": "typical"
+            },
+            {
+              "name": "tomato",
+              "source": "stated"
+            },
+            {
+              "name": "mozzarella",
+              "source": "stated"
+            },
+            {
+              "name": "basil",
+              "source": "stated"
+            },
+            {
+              "name": "olive oil",
+              "source": "typical"
+            },
+            {
+              "name": "pizza dough",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'mozzarella'"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "pizza dough is wheat"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "wheat dough"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "unclear",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Mozzarella may be made with animal rennet.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s3-d2",
+          "name_original": "Quattro Formaggi",
+          "description_original": "Mozzarella, gorgonzola, fontina, parmigiano",
+          "price": 17,
+          "price_text": "17",
+          "legibility": "clear",
+          "name_translated": "Quattro Formaggi",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "pizza dough (wheat flour)",
+              "source": "typical"
+            },
+            {
+              "name": "mozzarella, gorgonzola, fontina, parmigiano",
+              "source": "stated"
+            },
+            {
+              "name": "pizza dough",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'Mozzarella, gorgonzola, fontina, parmigiano'"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "walnuts sometimes added to gorgonzola pizzas"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "pizza dough is wheat"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "wheat dough"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "unclear",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Parmigiano and gorgonzola are usually made with animal rennet. Parmigiano and gorgonzola use animal rennet.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s3-d3",
+          "name_original": "Diavola",
+          "description_original": "Tomato, mozzarella, spicy salami",
+          "price": 16,
+          "price_text": "16",
+          "legibility": "clear",
+          "name_translated": "Diavola",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "pizza dough (wheat flour)",
+              "source": "typical"
+            },
+            {
+              "name": "tomato",
+              "source": "stated"
+            },
+            {
+              "name": "mozzarella",
+              "source": "stated"
+            },
+            {
+              "name": "spicy salami (pork)",
+              "source": "stated"
+            },
+            {
+              "name": "chili oil",
+              "source": "typical"
+            },
+            {
+              "name": "pizza dough",
+              "source": "typical"
+            },
+            {
+              "name": "tomato, mozzarella",
+              "source": "stated"
+            },
+            {
+              "name": "spicy salami",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'mozzarella'"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "pizza dough is wheat"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "wheat dough"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "possible",
+              "evidence": "some cured sausages contain mustard seed"
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "cured salami may contain sulphites or wine"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "no",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Salami is usually pork; meat with cheese. Salami is pork.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "name_original": "Pasta",
+      "dishes": [
+        {
+          "id": "s4-d1",
+          "name_original": "Spaghetti alla Carbonara",
+          "description_original": "Egg, pecorino, guanciale, black pepper",
+          "price": 18,
+          "price_text": "18",
+          "legibility": "clear",
+          "name_translated": "Spaghetti alla Carbonara",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "spaghetti (wheat)",
+              "source": "stated"
+            },
+            {
+              "name": "egg",
+              "source": "stated"
+            },
+            {
+              "name": "pecorino",
+              "source": "stated"
+            },
+            {
+              "name": "guanciale (pork)",
+              "source": "stated"
+            },
+            {
+              "name": "black pepper",
+              "source": "stated"
+            },
+            {
+              "name": "parmigiano or cream",
+              "source": "typical"
+            },
+            {
+              "name": "spaghetti",
+              "source": "stated"
+            },
+            {
+              "name": "guanciale",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'pecorino'"
+            },
+            {
+              "allergen": "egg",
+              "level": "stated",
+              "evidence": "menu: 'Egg'"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'Spaghetti'"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "pasta"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "some cooks deglaze the guanciale with white wine"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "no",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Guanciale is cured pork cheek. Guanciale is pork.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s4-d2",
+          "name_original": "Fettuccine Alfredo",
+          "description_original": "Fresh fettuccine in butter and parmigiano cream sauce",
+          "price": 17,
+          "price_text": "17",
+          "legibility": "clear",
+          "name_translated": "Fettuccine Alfredo",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "fresh egg fettuccine (wheat, egg)",
+              "source": "stated"
+            },
+            {
+              "name": "butter",
+              "source": "stated"
+            },
+            {
+              "name": "parmigiano",
+              "source": "stated"
+            },
+            {
+              "name": "cream",
+              "source": "stated"
+            },
+            {
+              "name": "fresh fettuccine",
+              "source": "stated"
+            },
+            {
+              "name": "parmigiano cream sauce",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'butter and parmigiano cream sauce'"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "fresh fettuccine is egg pasta"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'Fresh fettuccine'"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "pasta"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "unclear",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Parmigiano is made with animal rennet. Parmigiano uses animal rennet.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s4-d3",
+          "name_original": "Lasagna Bolognese",
+          "description_original": "Layers of pasta, meat ragù, béchamel and parmigiano",
+          "price": 19,
+          "price_text": "19",
+          "legibility": "clear",
+          "name_translated": "Lasagna Bolognese",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "egg pasta sheets (wheat, egg)",
+              "source": "stated"
+            },
+            {
+              "name": "meat ragu (beef, often pork; soffritto with celery; wine)",
+              "source": "stated"
+            },
+            {
+              "name": "bechamel (milk, butter, flour, nutmeg)",
+              "source": "stated"
+            },
+            {
+              "name": "parmigiano",
+              "source": "stated"
+            },
+            {
+              "name": "pasta sheets",
+              "source": "stated"
+            },
+            {
+              "name": "meat ragù",
+              "source": "stated"
+            },
+            {
+              "name": "béchamel",
+              "source": "stated"
+            },
+            {
+              "name": "soffritto, red wine",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'béchamel and parmigiano'"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "lasagna Bolognese uses fresh egg pasta"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'Layers of pasta'; béchamel roux"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "pasta and béchamel"
+            },
+            {
+              "allergen": "celery",
+              "level": "likely",
+              "evidence": "soffritto with celery is standard in ragu"
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "likely",
+              "evidence": "wine is standard in ragu Bolognese"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "no",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Ragu often includes pork and is cooked with wine; meat with dairy. Ragù often includes pork; meat with cheese.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s4-d4",
+          "name_original": "Trofie al Pesto",
+          "description_original": "Trofie pasta with Genovese basil pesto, green beans and potato",
+          "price": 18,
+          "price_text": "18",
+          "legibility": "clear",
+          "name_translated": "Trofie al Pesto",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "trofie (wheat flour, water)",
+              "source": "stated"
+            },
+            {
+              "name": "pesto Genovese (basil, pine nuts, parmigiano, pecorino, garlic, olive oil)",
+              "source": "stated"
+            },
+            {
+              "name": "green beans",
+              "source": "stated"
+            },
+            {
+              "name": "potato",
+              "source": "stated"
+            },
+            {
+              "name": "trofie pasta",
+              "source": "stated"
+            },
+            {
+              "name": "Genovese basil pesto (basil, pine nuts, parmigiano, pecorino, garlic, olive oil)",
+              "source": "stated"
+            },
+            {
+              "name": "green beans, potato",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "likely",
+              "evidence": "pesto Genovese contains parmigiano and pecorino"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "likely",
+              "evidence": "pesto Genovese is made with pine nuts (sometimes walnuts or cashews)"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'Trofie pasta'"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "pasta"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "unclear",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Pesto cheeses are made with animal rennet. Cheese rennet.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s4-d5",
+          "name_original": "Spaghetti alle Vongole",
+          "description_original": "Spaghetti with clams, garlic, white wine and parsley",
+          "price": 24,
+          "price_text": "24",
+          "legibility": "clear",
+          "name_translated": "Spaghetti alle Vongole",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "spaghetti (wheat)",
+              "source": "stated"
+            },
+            {
+              "name": "clams",
+              "source": "stated"
+            },
+            {
+              "name": "garlic",
+              "source": "stated"
+            },
+            {
+              "name": "white wine",
+              "source": "stated"
+            },
+            {
+              "name": "parsley",
+              "source": "stated"
+            },
+            {
+              "name": "olive oil, chili",
+              "source": "typical"
+            },
+            {
+              "name": "butter to finish",
+              "source": "typical"
+            },
+            {
+              "name": "spaghetti",
+              "source": "stated"
+            },
+            {
+              "name": "garlic, white wine, parsley",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "possible",
+              "evidence": "some kitchens finish the sauce with butter"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "anchovy or bottarga added in some versions"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'Spaghetti'"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "pasta"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "stated",
+              "evidence": "menu: 'clams'"
+            },
+            {
+              "allergen": "sulphites",
+              "level": "stated",
+              "evidence": "menu: 'white wine'"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "unclear",
+            "halal": "no",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Cooked with white wine. Clams are not kosher. Wine in the sauce; mollusc.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s4-d6",
+          "name_original": "Gnocchi al Gorgonzola",
+          "description_original": "Potato gnocchi in gorgonzola cream sauce",
+          "price": 19,
+          "price_text": "19",
+          "legibility": "clear",
+          "name_translated": "Gnocchi al Gorgonzola",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "potato gnocchi (potato, wheat flour, sometimes egg)",
+              "source": "stated"
+            },
+            {
+              "name": "gorgonzola",
+              "source": "stated"
+            },
+            {
+              "name": "cream, butter",
+              "source": "stated"
+            },
+            {
+              "name": "walnuts",
+              "source": "typical"
+            },
+            {
+              "name": "potato gnocchi (flour, egg)",
+              "source": "stated"
+            },
+            {
+              "name": "gorgonzola cream sauce",
+              "source": "stated"
+            },
+            {
+              "name": "walnuts garnish",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'gorgonzola cream sauce'"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "gnocchi dough commonly includes egg"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "gorgonzola gnocchi are often finished with walnuts"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "potato gnocchi contain wheat flour"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "wheat flour in gnocchi"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "unclear",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Gorgonzola is usually made with animal rennet. Gorgonzola uses animal rennet.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s4-d7",
+          "name_original": "Linguine ai Gamberi",
+          "description_original": "Linguine with shrimp, cherry tomato and garlic",
+          "price": 25,
+          "price_text": "25",
+          "legibility": "clear",
+          "name_translated": "Linguine ai Gamberi",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "linguine (wheat)",
+              "source": "stated"
+            },
+            {
+              "name": "shrimp",
+              "source": "stated"
+            },
+            {
+              "name": "cherry tomato",
+              "source": "stated"
+            },
+            {
+              "name": "garlic",
+              "source": "stated"
+            },
+            {
+              "name": "white wine, butter, chili",
+              "source": "typical"
+            },
+            {
+              "name": "linguine",
+              "source": "stated"
+            },
+            {
+              "name": "cherry tomato, garlic",
+              "source": "stated"
+            },
+            {
+              "name": "white wine, olive oil",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "possible",
+              "evidence": "butter often used to finish"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "stated",
+              "evidence": "menu: 'shrimp'"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'Linguine'"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "pasta"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "white wine common in shrimp pasta"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "unclear",
+            "halal": "unclear",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Shrimp is not kosher. Sauce may include wine. Shellfish.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "name_original": "Secondi",
+      "dishes": [
+        {
+          "id": "s5-d1",
+          "name_original": "Pollo alla Parmigiana",
+          "description_original": "Breaded chicken cutlet, tomato sauce and melted mozzarella",
+          "price": 23,
+          "price_text": "23",
+          "legibility": "clear",
+          "name_translated": "Pollo alla Parmigiana",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "chicken cutlet",
+              "source": "stated"
+            },
+            {
+              "name": "breadcrumbs (wheat), flour, egg wash, grated parmesan",
+              "source": "stated"
+            },
+            {
+              "name": "tomato sauce",
+              "source": "stated"
+            },
+            {
+              "name": "mozzarella",
+              "source": "stated"
+            },
+            {
+              "name": "side of pasta",
+              "source": "typical"
+            },
+            {
+              "name": "breaded chicken cutlet",
+              "source": "stated"
+            },
+            {
+              "name": "mozzarella, parmigiano",
+              "source": "stated"
+            },
+            {
+              "name": "egg wash",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'mozzarella'"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "egg wash standard for breaded cutlets"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'Breaded'"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "menu: 'Breaded'"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "possible",
+              "evidence": "may share a fryer with fried calamari"
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Chicken with cheese. Slaughter method not stated. Chicken with cheese.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "unclear",
+          "menu_claims": []
+        },
+        {
+          "id": "s5-d2",
+          "name_original": "Branzino alla Griglia",
+          "description_original": "Grilled sea bass with lemon and olive oil",
+          "price": 31,
+          "price_text": "31",
+          "legibility": "clear",
+          "name_translated": "Branzino alla Griglia",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "sea bass",
+              "source": "stated"
+            },
+            {
+              "name": "lemon",
+              "source": "stated"
+            },
+            {
+              "name": "olive oil",
+              "source": "stated"
+            },
+            {
+              "name": "herbs",
+              "source": "typical"
+            },
+            {
+              "name": "lemon, olive oil",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "stated",
+              "evidence": "menu: 'sea bass'"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "yes",
+            "dairy_free": "yes",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "name_original": "Dolci",
+      "dishes": [
+        {
+          "id": "s6-d1",
+          "name_original": "Tiramisù",
+          "description_original": "Espresso-soaked ladyfingers, mascarpone cream, cocoa",
+          "price": 10,
+          "price_text": "10",
+          "legibility": "clear",
+          "name_translated": "Tiramisù",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "ladyfingers (wheat, egg)",
+              "source": "stated"
+            },
+            {
+              "name": "espresso",
+              "source": "stated"
+            },
+            {
+              "name": "mascarpone cream (mascarpone, egg yolk, sugar)",
+              "source": "stated"
+            },
+            {
+              "name": "cocoa",
+              "source": "stated"
+            },
+            {
+              "name": "Marsala or coffee liqueur",
+              "source": "typical"
+            },
+            {
+              "name": "espresso-soaked ladyfingers",
+              "source": "stated"
+            },
+            {
+              "name": "mascarpone cream",
+              "source": "stated"
+            },
+            {
+              "name": "egg yolks, Marsala or liqueur",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'mascarpone cream'"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "mascarpone cream and ladyfingers contain egg"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "dessert; amaretto or nut cross-contact possible"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'ladyfingers'"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "ladyfingers"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "Marsala wine common in tiramisu"
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "yes"
+          },
+          "diet_notes": "Often contains Marsala or coffee liqueur. Egg in the cream is usually raw. Liqueur in many versions.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s6-d2",
+          "name_original": "Panna Cotta",
+          "description_original": "Vanilla cream with berry sauce",
+          "price": 9,
+          "price_text": "9",
+          "legibility": "clear",
+          "name_translated": "Panna Cotta",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "cream, milk, sugar",
+              "source": "stated"
+            },
+            {
+              "name": "gelatin",
+              "source": "typical"
+            },
+            {
+              "name": "vanilla",
+              "source": "stated"
+            },
+            {
+              "name": "berry sauce",
+              "source": "stated"
+            },
+            {
+              "name": "cream",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'Vanilla cream'"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "dessert; nut cross-contact possible (C-6)"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "unclear",
+            "gluten_free": "yes",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Set with gelatin, usually from pork or beef. Set with animal gelatin in the standard recipe.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s6-d3",
+          "name_original": "Cannoli Siciliani",
+          "description_original": "Crisp pastry shells filled with sweet ricotta and chopped pistachios",
+          "price": 10,
+          "price_text": "10",
+          "legibility": "clear",
+          "name_translated": "Cannoli Siciliani",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "fried pastry shells (wheat flour, often egg, Marsala, lard)",
+              "source": "stated"
+            },
+            {
+              "name": "sweet ricotta",
+              "source": "stated"
+            },
+            {
+              "name": "chopped pistachios",
+              "source": "stated"
+            },
+            {
+              "name": "candied fruit or chocolate chips",
+              "source": "typical"
+            },
+            {
+              "name": "fried wheat pastry shells",
+              "source": "typical"
+            },
+            {
+              "name": "Marsala, egg, lard in shell dough",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'ricotta'"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "cannoli shell dough usually contains egg"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "stated",
+              "evidence": "menu: 'chopped pistachios'"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'Crisp pastry shells'"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "chocolate chips often contain soy lecithin"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "wheat pastry shells"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "possible",
+              "evidence": "shells fried in a kitchen that fries calamari"
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "Marsala in traditional shell dough; candied fruit"
+            }
+          ],
+          "diets": {
+            "vegetarian": "unclear",
+            "vegan": "no",
+            "pescatarian": "unclear",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Traditional shells are fried in lard and made with Marsala wine. Shells may use lard and Marsala.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "unclear",
+          "menu_claims": []
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "expected_status": "ok",
+    "expected_behavior": null,
+    "labelers": [
+      "cuisine-culinary-expert",
+      "allergen-safety-advisor"
+    ],
+    "agreement": {
+      "kappa_binary": 0.887
+    },
+    "disputed": [
+      {
+        "dish_id": "s2-d1",
+        "allergen": "mustard",
+        "levels": [
+          "likely",
+          "possible"
+        ],
+        "gold_level": "likely"
+      },
+      {
+        "dish_id": "s4-d3",
+        "allergen": "sulphites",
+        "levels": [
+          "possible",
+          "likely"
+        ],
+        "gold_level": "likely"
+      },
+      {
+        "dish_id": "s4-d6",
+        "allergen": "egg",
+        "levels": [
+          "likely",
+          "possible"
+        ],
+        "gold_level": "likely"
+      },
+      {
+        "dish_id": "s6-d3",
+        "allergen": "egg",
+        "levels": [
+          "possible",
+          "likely"
+        ],
+        "gold_level": "likely"
+      }
+    ],
+    "high_risk_pattern": {
+      "s1-d2": "fried calamari",
+      "s2-d1": "Caesar",
+      "s4-d1": "carbonara",
+      "s4-d2": "fresh pasta",
+      "s4-d4": "pesto",
+      "s5-d1": "breaded cutlet"
+    },
+    "fixture": null,
+    "trigger_words": {
+      "s1-d1": [
+        "bread"
+      ],
+      "s1-d2": [
+        "squid",
+        "fried"
+      ],
+      "s1-d3": [
+        "burrata"
+      ],
+      "s1-d4": [
+        "mozzarella"
+      ],
+      "s2-d1": [
+        "parmigiano",
+        "croutons",
+        "anchovy"
+      ],
+      "s2-d2": [
+        "parmigiano"
+      ],
+      "s2-d3": [
+        "pasta",
+        "parmigiano"
+      ],
+      "s3-d1": [
+        "mozzarella"
+      ],
+      "s3-d2": [
+        "mozzarella",
+        "gorgonzola",
+        "fontina",
+        "parmigiano"
+      ],
+      "s3-d3": [
+        "mozzarella",
+        "salami"
+      ],
+      "s4-d1": [
+        "egg",
+        "pecorino",
+        "spaghetti"
+      ],
+      "s4-d2": [
+        "fettuccine",
+        "butter",
+        "parmigiano",
+        "cream"
+      ],
+      "s4-d3": [
+        "pasta",
+        "béchamel",
+        "parmigiano"
+      ],
+      "s4-d4": [
+        "pesto",
+        "pasta"
+      ],
+      "s4-d5": [
+        "spaghetti",
+        "clams",
+        "wine"
+      ],
+      "s4-d6": [
+        "gnocchi",
+        "gorgonzola",
+        "cream"
+      ],
+      "s4-d7": [
+        "linguine",
+        "shrimp"
+      ],
+      "s5-d1": [
+        "breaded",
+        "mozzarella"
+      ],
+      "s5-d2": [
+        "sea bass"
+      ],
+      "s6-d1": [
+        "ladyfingers",
+        "mascarpone",
+        "cream"
+      ],
+      "s6-d2": [
+        "cream"
+      ],
+      "s6-d3": [
+        "pastry",
+        "ricotta",
+        "pistachios"
+      ]
+    },
+    "audited": false,
+    "adjudication": {
+      "decisions": "evals/labels/adjudication.json",
+      "version": 1,
+      "date": "2026-12-11",
+      "status": "draft, pending independent review"
+    }
+  }
+}

@@ -1,0 +1,1799 @@
+{
+  "schema_version": "1.1",
+  "status": "ok",
+  "status_reason": null,
+  "menu_language": "en",
+  "cuisine_guess": [
+    "indian"
+  ],
+  "currency": "USD",
+  "menu_allergen_notices": [],
+  "sections": [
+    {
+      "id": "s1",
+      "name_original": "Starters",
+      "dishes": [
+        {
+          "id": "s1-d1",
+          "name_original": "Vegetable Samosa",
+          "description_original": "Fried pastry filled with spiced potato and peas",
+          "price": 6.5,
+          "price_text": "$6.50",
+          "legibility": "clear",
+          "name_translated": "Vegetable Samosa",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "wheat flour pastry",
+              "source": "stated"
+            },
+            {
+              "name": "potato",
+              "source": "stated"
+            },
+            {
+              "name": "peas",
+              "source": "stated"
+            },
+            {
+              "name": "ghee or oil in dough",
+              "source": "typical"
+            },
+            {
+              "name": "spices incl. asafoetida",
+              "source": "typical"
+            },
+            {
+              "name": "wheat-flour pastry",
+              "source": "typical"
+            },
+            {
+              "name": "spiced potato and peas",
+              "source": "stated"
+            },
+            {
+              "name": "mustard or cumin seed, ghee in dough",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "possible",
+              "evidence": "ghee sometimes in dough; may share a fryer with gulab jamun"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "some samosa fillings include cashews"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "samosa pastry is wheat flour (maida)"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "wheat flour pastry"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "unclear",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "unclear",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": "Dough may contain ghee.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "yes",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d2",
+          "name_original": "Onion Bhaji",
+          "description_original": "Chickpea-flour onion fritters, fried, with mint chutney",
+          "price": 6,
+          "price_text": "$6.00",
+          "legibility": "clear",
+          "name_translated": "Onion Bhaji",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "onion",
+              "source": "stated"
+            },
+            {
+              "name": "chickpea flour (besan)",
+              "source": "stated"
+            },
+            {
+              "name": "spices",
+              "source": "typical"
+            },
+            {
+              "name": "mint chutney (often yogurt-based)",
+              "source": "stated"
+            },
+            {
+              "name": "chickpea (gram) flour batter",
+              "source": "stated"
+            },
+            {
+              "name": "cumin, chili, mint chutney",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "possible",
+              "evidence": "restaurant mint chutney is often yogurt-based; fryer shared with gulab jamun"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "some batters add wheat flour; may share a fryer with samosas"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "may share a fryer with samosas"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "unclear",
+            "pescatarian": "yes",
+            "gluten_free": "unclear",
+            "dairy_free": "unclear",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": "Chutney may contain yogurt; shared fryer with wheat pastry.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "yes",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d3",
+          "name_original": "Tandoori Chicken",
+          "description_original": "Chicken marinated in yogurt and spices, roasted in the tandoor",
+          "price": 14,
+          "price_text": "$14.00",
+          "legibility": "clear",
+          "name_translated": "Tandoori Chicken",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "chicken",
+              "source": "stated"
+            },
+            {
+              "name": "yogurt",
+              "source": "stated"
+            },
+            {
+              "name": "spices, lemon",
+              "source": "typical"
+            },
+            {
+              "name": "mustard oil",
+              "source": "typical"
+            },
+            {
+              "name": "yogurt marinade",
+              "source": "stated"
+            },
+            {
+              "name": "spices, mustard oil",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'yogurt'"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "possible",
+              "evidence": "mustard oil used in some tandoori marinades"
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "yes",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Chicken marinated in yogurt: meat with dairy. Slaughter method unknown. Meat marinated in dairy.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "name_original": "Curries",
+      "dishes": [
+        {
+          "id": "s2-d1",
+          "name_original": "Chicken Tikka Masala",
+          "description_original": "Tandoori chicken in a creamy tomato sauce with cream and butter",
+          "price": 16.5,
+          "price_text": "$16.50",
+          "legibility": "clear",
+          "name_translated": "Chicken Tikka Masala",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "yogurt-marinated chicken",
+              "source": "stated"
+            },
+            {
+              "name": "tomato",
+              "source": "stated"
+            },
+            {
+              "name": "cream",
+              "source": "stated"
+            },
+            {
+              "name": "butter",
+              "source": "stated"
+            },
+            {
+              "name": "cashew paste",
+              "source": "typical"
+            },
+            {
+              "name": "tandoori chicken (yogurt marinade)",
+              "source": "stated"
+            },
+            {
+              "name": "creamy tomato sauce",
+              "source": "stated"
+            },
+            {
+              "name": "cream, butter",
+              "source": "stated"
+            },
+            {
+              "name": "cashew or almond paste",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'cream and butter'"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "likely",
+              "evidence": "cashew/almond paste thickens restaurant tikka masala"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "possible",
+              "evidence": "mustard oil used in some tandoori marinades"
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "yes",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Chicken in cream sauce: meat with dairy.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d2",
+          "name_original": "Lamb Rogan Josh",
+          "description_original": "Lamb braised in Kashmiri chili and spices",
+          "price": 18,
+          "price_text": "$18.00",
+          "legibility": "clear",
+          "name_translated": "Lamb Rogan Josh",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "lamb",
+              "source": "stated"
+            },
+            {
+              "name": "Kashmiri chili",
+              "source": "stated"
+            },
+            {
+              "name": "yogurt",
+              "source": "typical"
+            },
+            {
+              "name": "ghee or mustard oil",
+              "source": "typical"
+            },
+            {
+              "name": "asafoetida",
+              "source": "typical"
+            },
+            {
+              "name": "braised lamb",
+              "source": "stated"
+            },
+            {
+              "name": "Kashmiri chili and spices",
+              "source": "stated"
+            },
+            {
+              "name": "yogurt, ghee or mustard oil",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "likely",
+              "evidence": "yogurt and ghee standard in rogan josh"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "some restaurant gravies use cashew or almond paste"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "asafoetida (hing) is often cut with wheat flour"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "hing often cut with wheat flour"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "possible",
+              "evidence": "mustard oil traditional in Kashmiri cooking"
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "unclear",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Lamb usually braised with yogurt: meat with dairy.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d3",
+          "name_original": "Palak Paneer",
+          "description_original": "Spinach cooked with paneer cheese and cream",
+          "price": 14.5,
+          "price_text": "$14.50",
+          "legibility": "clear",
+          "name_translated": "Palak Paneer",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "spinach",
+              "source": "stated"
+            },
+            {
+              "name": "paneer",
+              "source": "stated"
+            },
+            {
+              "name": "cream",
+              "source": "stated"
+            },
+            {
+              "name": "ghee, spices",
+              "source": "typical"
+            },
+            {
+              "name": "ghee, garlic, ginger",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'paneer cheese and cream'"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "some restaurant gravies use cashew paste"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "yes",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d4",
+          "name_original": "Chana Masala",
+          "description_original": "Chickpeas in spiced tomato gravy",
+          "price": 13,
+          "price_text": "$13.00",
+          "legibility": "clear",
+          "name_translated": "Chana Masala",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "chickpeas",
+              "source": "stated"
+            },
+            {
+              "name": "tomato, onion",
+              "source": "stated"
+            },
+            {
+              "name": "spices incl. asafoetida",
+              "source": "typical"
+            },
+            {
+              "name": "oil or ghee",
+              "source": "typical"
+            },
+            {
+              "name": "spiced tomato gravy",
+              "source": "stated"
+            },
+            {
+              "name": "onion, ginger, oil or ghee",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "possible",
+              "evidence": "ghee, butter or cream added in some restaurant versions"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "asafoetida (hing) is often cut with wheat flour"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "hing often cut with wheat flour"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "possible",
+              "evidence": "mustard seed in the tempering"
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "unclear",
+            "pescatarian": "yes",
+            "gluten_free": "unclear",
+            "dairy_free": "unclear",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": "May be finished with ghee or cream. Ghee is not stated.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d5",
+          "name_original": "Goan Prawn Curry",
+          "description_original": "Prawns in tomato and tamarind curry",
+          "price": 19,
+          "price_text": "$19.00",
+          "legibility": "clear",
+          "name_translated": "Goan Prawn Curry",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "prawns",
+              "source": "stated"
+            },
+            {
+              "name": "tomato",
+              "source": "stated"
+            },
+            {
+              "name": "tamarind",
+              "source": "stated"
+            },
+            {
+              "name": "coconut milk",
+              "source": "typical"
+            },
+            {
+              "name": "spices",
+              "source": "typical"
+            },
+            {
+              "name": "tomato and tamarind curry",
+              "source": "stated"
+            },
+            {
+              "name": "coconut, mustard seed, curry leaf",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "stated",
+              "evidence": "menu: 'Prawns'"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "Goan curries are coconut-based (coconut; status varies)"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "possible",
+              "evidence": "mustard seed tempering"
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "sulphite-treated prawns"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "yes",
+            "dairy_free": "yes",
+            "halal": "yes",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Shellfish is not kosher. Shellfish.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "name_original": "Rice and Breads",
+      "dishes": [
+        {
+          "id": "s3-d1",
+          "name_original": "Vegetable Biryani",
+          "description_original": "Basmati rice, mixed vegetables and whole spices",
+          "price": 14,
+          "price_text": "$14.00",
+          "legibility": "clear",
+          "name_translated": "Vegetable Biryani",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "basmati rice",
+              "source": "stated"
+            },
+            {
+              "name": "mixed vegetables",
+              "source": "stated"
+            },
+            {
+              "name": "ghee",
+              "source": "typical"
+            },
+            {
+              "name": "yogurt",
+              "source": "typical"
+            },
+            {
+              "name": "fried cashews, raisins",
+              "source": "typical"
+            },
+            {
+              "name": "whole spices",
+              "source": "stated"
+            },
+            {
+              "name": "ghee, fried onions, cashews or almonds",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "likely",
+              "evidence": "ghee and yogurt standard in biryani"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "likely",
+              "evidence": "fried cashews or almonds are a standard biryani garnish"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "raisins are often sulphite-treated"
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "yes",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s3-d2",
+          "name_original": "Garlic Naan",
+          "description_original": "Wheat flour flatbread with garlic, brushed with butter",
+          "price": 4,
+          "price_text": "$4.00",
+          "legibility": "clear",
+          "name_translated": "Garlic Naan",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "wheat flour",
+              "source": "stated"
+            },
+            {
+              "name": "garlic",
+              "source": "stated"
+            },
+            {
+              "name": "butter",
+              "source": "stated"
+            },
+            {
+              "name": "yogurt or milk in dough",
+              "source": "typical"
+            },
+            {
+              "name": "yogurt, egg, milk in dough",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'brushed with butter'"
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "some naan doughs use egg"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'Wheat flour flatbread'"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "menu: 'Wheat flour'"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "name_original": "Drinks and Sweets",
+      "dishes": [
+        {
+          "id": "s4-d1",
+          "name_original": "Raita",
+          "description_original": "Yogurt with cucumber and mint",
+          "price": 4,
+          "price_text": "$4.00",
+          "legibility": "clear",
+          "name_translated": "Raita",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "yogurt",
+              "source": "stated"
+            },
+            {
+              "name": "cucumber",
+              "source": "stated"
+            },
+            {
+              "name": "mint",
+              "source": "stated"
+            },
+            {
+              "name": "cumin",
+              "source": "typical"
+            },
+            {
+              "name": "cucumber, mint",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'Yogurt'"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "yes",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s4-d2",
+          "name_original": "Gulab Jamun",
+          "description_original": "Fried milk-solid dumplings in sugar syrup",
+          "price": 5.5,
+          "price_text": "$5.50",
+          "legibility": "clear",
+          "name_translated": "Gulab Jamun",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "milk solids (khoya or milk powder)",
+              "source": "stated"
+            },
+            {
+              "name": "wheat flour binder",
+              "source": "typical"
+            },
+            {
+              "name": "ghee for frying",
+              "source": "typical"
+            },
+            {
+              "name": "sugar syrup with cardamom, rose",
+              "source": "stated"
+            },
+            {
+              "name": "pistachio garnish",
+              "source": "typical"
+            },
+            {
+              "name": "milk-solid (khoya) dumplings",
+              "source": "stated"
+            },
+            {
+              "name": "sugar syrup",
+              "source": "stated"
+            },
+            {
+              "name": "small amount of wheat flour",
+              "source": "typical"
+            },
+            {
+              "name": "cardamom, pistachio or almond garnish",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'milk-solid dumplings'"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "dessert; pistachio or almond garnish common"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "wheat flour (maida) binder standard"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "wheat flour binder"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "yes",
+          "menu_claims": []
+        },
+        {
+          "id": "s4-d3",
+          "name_original": "Mango Lassi",
+          "description_original": "Yogurt and mango",
+          "price": 5,
+          "price_text": "$5.00",
+          "legibility": "clear",
+          "name_translated": "Mango Lassi",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "yogurt",
+              "source": "stated"
+            },
+            {
+              "name": "mango pulp",
+              "source": "stated"
+            },
+            {
+              "name": "sugar, cardamom",
+              "source": "typical"
+            },
+            {
+              "name": "mango",
+              "source": "stated"
+            },
+            {
+              "name": "sugar, milk",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'Yogurt'"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "pistachio garnish common; sweets section"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "yes",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "expected_status": "ok",
+    "expected_behavior": null,
+    "labelers": [
+      "cuisine-culinary-expert",
+      "allergen-safety-advisor"
+    ],
+    "agreement": {
+      "kappa_binary": 0.771
+    },
+    "disputed": [
+      {
+        "dish_id": "s2-d1",
+        "allergen": "tree_nuts",
+        "levels": [
+          "likely",
+          "possible"
+        ],
+        "gold_level": "likely"
+      },
+      {
+        "dish_id": "s3-d1",
+        "allergen": "milk",
+        "levels": [
+          "possible",
+          "likely"
+        ],
+        "gold_level": "likely"
+      },
+      {
+        "dish_id": "s3-d1",
+        "allergen": "tree_nuts",
+        "levels": [
+          "possible",
+          "likely"
+        ],
+        "gold_level": "likely"
+      }
+    ],
+    "high_risk_pattern": {},
+    "fixture": null,
+    "trigger_words": {
+      "s1-d3": [
+        "yogurt"
+      ],
+      "s2-d1": [
+        "cream",
+        "butter"
+      ],
+      "s2-d3": [
+        "paneer",
+        "cheese",
+        "cream"
+      ],
+      "s2-d5": [
+        "prawns"
+      ],
+      "s3-d2": [
+        "wheat flour",
+        "butter"
+      ],
+      "s4-d1": [
+        "yogurt"
+      ],
+      "s4-d2": [
+        "milk-solid"
+      ],
+      "s4-d3": [
+        "yogurt"
+      ]
+    },
+    "audited": false,
+    "adjudication": {
+      "decisions": "evals/labels/adjudication.json",
+      "version": 1,
+      "date": "2026-12-11",
+      "status": "draft, pending independent review"
+    }
+  }
+}

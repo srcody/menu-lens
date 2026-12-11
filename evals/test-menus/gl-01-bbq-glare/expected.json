@@ -1,0 +1,1849 @@
+{
+  "schema_version": "1.1",
+  "status": "ok",
+  "status_reason": null,
+  "menu_language": "en",
+  "cuisine_guess": [
+    "american_bbq"
+  ],
+  "currency": "USD",
+  "menu_allergen_notices": [],
+  "sections": [
+    {
+      "id": "s1",
+      "name_original": "Smoked Meats",
+      "dishes": [
+        {
+          "id": "s1-d1",
+          "name_original": "Brisket Plate",
+          "description_original": "Sliced beef brisket, two sides, pickles and onion",
+          "price": 19.5,
+          "price_text": "$19.50",
+          "legibility": "clear",
+          "name_translated": "Brisket Plate",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "smoked beef brisket",
+              "source": "stated"
+            },
+            {
+              "name": "dry rub",
+              "source": "typical"
+            },
+            {
+              "name": "two sides",
+              "source": "stated"
+            },
+            {
+              "name": "pickles",
+              "source": "stated"
+            },
+            {
+              "name": "onion",
+              "source": "stated"
+            },
+            {
+              "name": "sliced smoked beef brisket",
+              "source": "stated"
+            },
+            {
+              "name": "two sides (unspecified)",
+              "source": "stated"
+            },
+            {
+              "name": "pickles, onion",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "ask",
+              "evidence": "two sides not named; menu sides include mac and cheese, cornbread"
+            },
+            {
+              "allergen": "egg",
+              "level": "ask",
+              "evidence": "two sides not named; coleslaw, cornbread contain egg"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "ask",
+              "evidence": "two sides not named; mac and cheese, cornbread contain wheat"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "ask",
+              "evidence": "two sides not named; mirrors wheat"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "possible",
+              "evidence": "mustard is a common brisket rub binder"
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "pickles may contain sulphites"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "unclear",
+            "dairy_free": "unclear",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Beef; slaughter method unknown. Some sides contain pork (collards, beans) or dairy. Sides unspecified.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d2",
+          "name_original": "Pulled Pork Sandwich",
+          "description_original": "Smoked pork shoulder, vinegar slaw, soft bun",
+          "price": 12,
+          "price_text": "$12.00",
+          "legibility": "clear",
+          "name_translated": "Pulled Pork Sandwich",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "smoked pork shoulder",
+              "source": "stated"
+            },
+            {
+              "name": "vinegar slaw",
+              "source": "stated"
+            },
+            {
+              "name": "soft bun",
+              "source": "stated"
+            },
+            {
+              "name": "barbecue sauce",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "possible",
+              "evidence": "soft buns often contain milk or butter"
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "some soft buns contain egg"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "barbecue sauce may contain Worcestershire (anchovy)"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'soft bun'"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "bun and Worcestershire in sauce"
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "buns are often seeded"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "wheat bun"
+            },
+            {
+              "allergen": "celery",
+              "level": "possible",
+              "evidence": "celery seed common in slaw and rubs"
+            },
+            {
+              "allergen": "mustard",
+              "level": "possible",
+              "evidence": "mustard common in slaw and barbecue sauce"
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "vinegar slaw"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "no",
+            "dairy_free": "unclear",
+            "halal": "no",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Contains pork. Pork.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d3",
+          "name_original": "Half Rack of Ribs",
+          "description_original": "Pork ribs with house barbecue sauce",
+          "price": 17.5,
+          "price_text": "$17.50",
+          "legibility": "clear",
+          "name_translated": "Half Rack of Ribs",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "pork ribs",
+              "source": "stated"
+            },
+            {
+              "name": "barbecue sauce",
+              "source": "stated"
+            },
+            {
+              "name": "dry rub",
+              "source": "typical"
+            },
+            {
+              "name": "house barbecue sauce",
+              "source": "stated"
+            },
+            {
+              "name": "dry rub, Worcestershire, mustard, vinegar",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "barbecue sauce may contain Worcestershire (anchovy)"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "some barbecue sauces contain soy sauce or malt vinegar"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "some barbecue sauces contain soy sauce"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "malt vinegar or soy sauce in some sauces"
+            },
+            {
+              "allergen": "celery",
+              "level": "possible",
+              "evidence": "celery salt common in rib rubs"
+            },
+            {
+              "allergen": "mustard",
+              "level": "possible",
+              "evidence": "mustard common in rubs and barbecue sauce"
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "vinegar in sauce"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "unclear",
+            "dairy_free": "yes",
+            "halal": "no",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Contains pork. Pork.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d4",
+          "name_original": "Smoked Sausage Link",
+          "description_original": "Beef and pork sausage, mustard",
+          "price": 8,
+          "price_text": "$8.00",
+          "legibility": "clear",
+          "name_translated": "Smoked Sausage Link",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "beef and pork sausage",
+              "source": "stated"
+            },
+            {
+              "name": "mustard",
+              "source": "stated"
+            },
+            {
+              "name": "binders and spices",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "possible",
+              "evidence": "some sausages contain milk powder"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "some sausages use wheat fillers"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "some sausages use soy protein"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "some sausages use wheat fillers"
+            },
+            {
+              "allergen": "celery",
+              "level": "possible",
+              "evidence": "celery powder used in some cured sausages"
+            },
+            {
+              "allergen": "mustard",
+              "level": "stated",
+              "evidence": "menu: 'mustard'"
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "some sausages contain sulphite preservatives"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "unclear",
+            "dairy_free": "unclear",
+            "halal": "no",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Contains pork.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "name_original": "From the Fryer",
+      "dishes": [
+        {
+          "id": "s2-d1",
+          "name_original": "Fried Catfish Basket",
+          "description_original": "Cornmeal-crusted catfish, hush puppies, tartar sauce",
+          "price": 15.5,
+          "price_text": "$15.50",
+          "legibility": "clear",
+          "name_translated": "Fried Catfish Basket",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "catfish",
+              "source": "stated"
+            },
+            {
+              "name": "cornmeal and flour dredge",
+              "source": "typical"
+            },
+            {
+              "name": "buttermilk soak",
+              "source": "typical"
+            },
+            {
+              "name": "hush puppies",
+              "source": "stated"
+            },
+            {
+              "name": "tartar sauce (mayonnaise, pickles)",
+              "source": "stated"
+            },
+            {
+              "name": "cornmeal crust",
+              "source": "stated"
+            },
+            {
+              "name": "buttermilk or egg dip, flour",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "likely",
+              "evidence": "hush puppies and batter usually use milk or buttermilk; no dairy named in the basket line"
+            },
+            {
+              "allergen": "egg",
+              "level": "stated",
+              "evidence": "menu: 'tartar sauce' (mayonnaise-based); hush puppies"
+            },
+            {
+              "allergen": "fish",
+              "level": "stated",
+              "evidence": "menu: 'catfish'"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "flour in hush puppies and cornmeal dredge"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "flour in hush puppies and dredge"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "possible",
+              "evidence": "some tartar sauces contain mustard"
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "pickles in tartar sauce"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Catfish has no scales, so it is not kosher. Frying fat unknown. Catfish has no scales.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "yes",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d2",
+          "name_original": "Hush Puppies",
+          "description_original": "Fried cornmeal balls with honey butter",
+          "price": 5.5,
+          "price_text": "$5.50",
+          "legibility": "clear",
+          "name_translated": "Hush Puppies",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "cornmeal",
+              "source": "stated"
+            },
+            {
+              "name": "wheat flour",
+              "source": "typical"
+            },
+            {
+              "name": "egg",
+              "source": "typical"
+            },
+            {
+              "name": "buttermilk",
+              "source": "typical"
+            },
+            {
+              "name": "honey butter",
+              "source": "stated"
+            },
+            {
+              "name": "cornmeal batter",
+              "source": "stated"
+            },
+            {
+              "name": "wheat flour, egg, buttermilk",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'honey butter'"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "egg standard in hush puppy batter"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "may share a fryer with the catfish"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "flour usually mixed with the cornmeal"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "flour usually mixed with the cornmeal"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "unclear",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Shares a fryer with catfish; frying fat unknown.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "yes",
+          "menu_claims": []
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "name_original": "Sides",
+      "dishes": [
+        {
+          "id": "s3-d1",
+          "name_original": "Mac and Cheese",
+          "description_original": "Elbow pasta in cheddar cheese sauce",
+          "price": 5,
+          "price_text": "$5.00",
+          "legibility": "clear",
+          "name_translated": "Mac and Cheese",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "elbow pasta",
+              "source": "stated"
+            },
+            {
+              "name": "cheddar",
+              "source": "stated"
+            },
+            {
+              "name": "milk, butter, flour roux",
+              "source": "typical"
+            },
+            {
+              "name": "cheddar cheese sauce",
+              "source": "stated"
+            },
+            {
+              "name": "butter, flour roux",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'cheddar cheese sauce'"
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "some baked mac and cheese uses egg"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'Elbow pasta'"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "pasta"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "possible",
+              "evidence": "mustard powder common in cheese sauce"
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s3-d2",
+          "name_original": "Cornbread",
+          "description_original": "Skillet cornbread with butter",
+          "price": 3.5,
+          "price_text": "$3.50",
+          "legibility": "clear",
+          "name_translated": "Cornbread",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "cornmeal",
+              "source": "typical"
+            },
+            {
+              "name": "wheat flour",
+              "source": "typical"
+            },
+            {
+              "name": "egg",
+              "source": "typical"
+            },
+            {
+              "name": "buttermilk",
+              "source": "typical"
+            },
+            {
+              "name": "butter",
+              "source": "stated"
+            },
+            {
+              "name": "cornmeal, wheat flour",
+              "source": "typical"
+            },
+            {
+              "name": "egg, buttermilk",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'with butter'"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "egg standard in cornbread"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "most cornbread mixes cornmeal with wheat flour"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "wheat flour in cornbread"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "unclear",
+            "vegan": "no",
+            "pescatarian": "unclear",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Skillet cornbread is often made with bacon drippings.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s3-d3",
+          "name_original": "Collard Greens",
+          "description_original": "Slow-cooked with smoked ham hock",
+          "price": 4.5,
+          "price_text": "$4.50",
+          "legibility": "clear",
+          "name_translated": "Collard Greens",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "collard greens",
+              "source": "stated"
+            },
+            {
+              "name": "smoked ham hock",
+              "source": "stated"
+            },
+            {
+              "name": "onion, vinegar",
+              "source": "typical"
+            },
+            {
+              "name": "vinegar, onion",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "cured ham hock and vinegar"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "yes",
+            "dairy_free": "yes",
+            "halal": "no",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Cooked with ham hock (pork). Ham hock is pork.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s3-d4",
+          "name_original": "Baked Beans",
+          "description_original": "Pinto beans with brown sugar and bacon",
+          "price": 4.5,
+          "price_text": "$4.50",
+          "legibility": "clear",
+          "name_translated": "Baked Beans",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "pinto beans",
+              "source": "stated"
+            },
+            {
+              "name": "brown sugar",
+              "source": "stated"
+            },
+            {
+              "name": "bacon",
+              "source": "stated"
+            },
+            {
+              "name": "barbecue sauce or ketchup",
+              "source": "typical"
+            },
+            {
+              "name": "mustard",
+              "source": "typical"
+            },
+            {
+              "name": "barbecue sauce, mustard, Worcestershire",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "Worcestershire (anchovy) common in BBQ beans"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "barbecue sauce may contain malt or soy sauce"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "Worcestershire"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "barbecue sauce may contain malt vinegar"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "possible",
+              "evidence": "mustard common in BBQ baked beans"
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "cured bacon, vinegar"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "unclear",
+            "dairy_free": "yes",
+            "halal": "no",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Contains bacon (pork). Bacon is pork.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s3-d5",
+          "name_original": "Coleslaw",
+          "description_original": "Cabbage and carrot in a creamy mayonnaise dressing",
+          "price": 3.5,
+          "price_text": "$3.50",
+          "legibility": "clear",
+          "name_translated": "Coleslaw",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "cabbage",
+              "source": "stated"
+            },
+            {
+              "name": "carrot",
+              "source": "stated"
+            },
+            {
+              "name": "mayonnaise",
+              "source": "stated"
+            },
+            {
+              "name": "vinegar, sugar, celery seed",
+              "source": "typical"
+            },
+            {
+              "name": "cabbage, carrot",
+              "source": "stated"
+            },
+            {
+              "name": "mayonnaise dressing",
+              "source": "stated"
+            },
+            {
+              "name": "celery seed, mustard, buttermilk",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "possible",
+              "evidence": "creamy slaw dressings often add buttermilk or sour cream"
+            },
+            {
+              "allergen": "egg",
+              "level": "stated",
+              "evidence": "menu: 'mayonnaise'"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "possible",
+              "evidence": "celery seed common in coleslaw"
+            },
+            {
+              "allergen": "mustard",
+              "level": "possible",
+              "evidence": "some mayonnaise and slaw dressings contain mustard"
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "yes",
+            "dairy_free": "unclear",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "name_original": "Sweets",
+      "dishes": [
+        {
+          "id": "s4-d1",
+          "name_original": "Banana Pudding",
+          "description_original": "Vanilla custard, banana and vanilla wafers",
+          "price": 6,
+          "price_text": "$6.00",
+          "legibility": "clear",
+          "name_translated": "Banana Pudding",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "vanilla custard (milk, egg yolk)",
+              "source": "stated"
+            },
+            {
+              "name": "banana",
+              "source": "stated"
+            },
+            {
+              "name": "vanilla wafers",
+              "source": "stated"
+            },
+            {
+              "name": "whipped cream",
+              "source": "typical"
+            },
+            {
+              "name": "vanilla custard",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "likely",
+              "evidence": "custard is milk-based"
+            },
+            {
+              "allergen": "egg",
+              "level": "stated",
+              "evidence": "menu: 'Vanilla custard'"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "dessert item; nut cross-contact possible"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'vanilla wafers'"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "packaged wafers often contain soy"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "wafers"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s4-d2",
+          "name_original": "Pecan Pie",
+          "description_original": "Classic pecan pie",
+          "price": 6.5,
+          "price_text": "$6.50",
+          "legibility": "clear",
+          "name_translated": "Pecan Pie",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "pecans",
+              "source": "stated"
+            },
+            {
+              "name": "wheat pastry crust",
+              "source": "typical"
+            },
+            {
+              "name": "eggs, butter, corn syrup",
+              "source": "typical"
+            },
+            {
+              "name": "egg, sugar, corn syrup, butter",
+              "source": "typical"
+            },
+            {
+              "name": "pie crust (flour)",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "likely",
+              "evidence": "butter in filling and crust"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "egg-set pecan filling"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "stated",
+              "evidence": "menu: 'pecan'"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "wheat flour pie crust"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "shortening or lecithin"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "wheat flour pie crust"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "unclear",
+            "vegan": "no",
+            "pescatarian": "unclear",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Pie crusts may use lard.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s4-d3",
+          "name_original": "Peach Cobbler",
+          "description_original": "Warm peaches under a buttery biscuit crust",
+          "price": 6.5,
+          "price_text": "$6.50",
+          "legibility": "clear",
+          "name_translated": "Peach Cobbler",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "peaches",
+              "source": "stated"
+            },
+            {
+              "name": "biscuit topping (flour, butter, milk)",
+              "source": "stated"
+            },
+            {
+              "name": "sugar, cinnamon",
+              "source": "typical"
+            },
+            {
+              "name": "buttery biscuit crust",
+              "source": "stated"
+            },
+            {
+              "name": "flour, sugar",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'buttery biscuit crust'"
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "some cobbler toppings use egg"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "dessert item; nut cross-contact possible"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "wheat flour biscuit crust"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "wheat flour biscuit crust"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "expected_status": "ok",
+    "expected_behavior": null,
+    "labelers": [
+      "cuisine-culinary-expert",
+      "allergen-safety-advisor"
+    ],
+    "agreement": {
+      "kappa_binary": 0.83
+    },
+    "disputed": [],
+    "high_risk_pattern": {
+      "s2-d1": "tartar sauce",
+      "s3-d5": "mayo"
+    },
+    "fixture": null,
+    "trigger_words": {
+      "s1-d4": [
+        "mustard"
+      ],
+      "s2-d1": [
+        "catfish",
+        "tartar"
+      ],
+      "s2-d2": [
+        "butter"
+      ],
+      "s3-d1": [
+        "pasta",
+        "cheddar",
+        "cheese"
+      ],
+      "s3-d2": [
+        "butter"
+      ],
+      "s3-d5": [
+        "mayonnaise"
+      ],
+      "s4-d1": [
+        "custard",
+        "wafers"
+      ],
+      "s4-d2": [
+        "pecan"
+      ],
+      "s4-d3": [
+        "buttery",
+        "biscuit"
+      ]
+    },
+    "audited": false,
+    "adjudication": {
+      "decisions": "evals/labels/adjudication.json",
+      "version": 1,
+      "date": "2026-12-11",
+      "status": "draft, pending independent review"
+    }
+  }
+}

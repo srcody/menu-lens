@@ -1,0 +1,1922 @@
+{
+  "schema_version": "1.1",
+  "status": "ok",
+  "status_reason": null,
+  "menu_language": "ar",
+  "cuisine_guess": [
+    "levantine"
+  ],
+  "currency": "AED",
+  "menu_allergen_notices": [],
+  "sections": [
+    {
+      "id": "s1",
+      "name_original": "المقبلات",
+      "dishes": [
+        {
+          "id": "s1-d1",
+          "name_original": "حمص",
+          "description_original": "حمص مهروس مع الطحينة وعصير الليمون وزيت الزيتون",
+          "price": 22,
+          "price_text": "22 درهم",
+          "legibility": "clear",
+          "name_translated": "حمص",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "mashed chickpeas",
+              "source": "stated"
+            },
+            {
+              "name": "tahini",
+              "source": "stated"
+            },
+            {
+              "name": "lemon juice",
+              "source": "stated"
+            },
+            {
+              "name": "olive oil",
+              "source": "stated"
+            },
+            {
+              "name": "garlic",
+              "source": "typical"
+            },
+            {
+              "name": "chickpea purée",
+              "source": "stated"
+            },
+            {
+              "name": "lemon juice, olive oil",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "pine nut garnish is common on hummus"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "stated",
+              "evidence": "menu: 'الطحينة' (tahini)"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "yes",
+            "pescatarian": "yes",
+            "gluten_free": "yes",
+            "dairy_free": "yes",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": "Usually served with bread (wheat); ask for it without.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d2",
+          "name_original": "متبل",
+          "description_original": "باذنجان مشوي مع الطحينة والثوم وزيت الزيتون",
+          "price": 24,
+          "price_text": "24 درهم",
+          "legibility": "clear",
+          "name_translated": "متبل",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "grilled eggplant",
+              "source": "stated"
+            },
+            {
+              "name": "tahini",
+              "source": "stated"
+            },
+            {
+              "name": "garlic",
+              "source": "stated"
+            },
+            {
+              "name": "olive oil",
+              "source": "stated"
+            },
+            {
+              "name": "yogurt (some versions)",
+              "source": "typical"
+            },
+            {
+              "name": "garlic, olive oil",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "possible",
+              "evidence": "many mutabbal recipes add yogurt"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "stated",
+              "evidence": "menu: 'الطحينة' (tahini)"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "unclear",
+            "pescatarian": "yes",
+            "gluten_free": "yes",
+            "dairy_free": "unclear",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": "Some versions contain yogurt.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d3",
+          "name_original": "تبولة",
+          "description_original": "بقدونس وبندورة وبرغل وبصل ونعناع وعصير الليمون",
+          "price": 22,
+          "price_text": "22 درهم",
+          "legibility": "clear",
+          "name_translated": "تبولة",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "parsley",
+              "source": "stated"
+            },
+            {
+              "name": "tomato",
+              "source": "stated"
+            },
+            {
+              "name": "bulgur wheat",
+              "source": "stated"
+            },
+            {
+              "name": "onion, mint",
+              "source": "stated"
+            },
+            {
+              "name": "lemon juice, olive oil",
+              "source": "stated"
+            },
+            {
+              "name": "bulgur",
+              "source": "stated"
+            },
+            {
+              "name": "onion, mint, lemon juice",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'برغل' (bulgur wheat)"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "menu: 'برغل' (bulgur wheat)"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "yes",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "yes",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d4",
+          "name_original": "فتوش",
+          "description_original": "خس وخيار وبندورة وفجل وخبز مقرمش وسماق ودبس الرمان",
+          "price": 24,
+          "price_text": "24 درهم",
+          "legibility": "clear",
+          "name_translated": "فتوش",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "lettuce, cucumber, tomato, radish",
+              "source": "stated"
+            },
+            {
+              "name": "crispy bread (toasted or fried pita)",
+              "source": "stated"
+            },
+            {
+              "name": "sumac",
+              "source": "stated"
+            },
+            {
+              "name": "pomegranate molasses",
+              "source": "stated"
+            },
+            {
+              "name": "olive oil, lemon",
+              "source": "typical"
+            },
+            {
+              "name": "crispy bread (fried or toasted pita)",
+              "source": "stated"
+            },
+            {
+              "name": "sumac, pomegranate molasses",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "possible",
+              "evidence": "shared fryer with garlic shrimp"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "shared fryer with kibbeh (pine nuts)"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'خبز مقرمش' (crispy bread)"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "pita chips may be fried in a shared fryer with falafel"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "wheat bread"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "yes",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "yes",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": "Pita chips may be fried in the shared fryer.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "unclear",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d5",
+          "name_original": "ورق عنب",
+          "description_original": "ورق عنب محشي بالأرز والبقدونس وزيت الزيتون",
+          "price": 28,
+          "price_text": "28 درهم",
+          "legibility": "clear",
+          "name_translated": "ورق عنب",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "vine leaves (brined)",
+              "source": "stated"
+            },
+            {
+              "name": "rice",
+              "source": "stated"
+            },
+            {
+              "name": "parsley",
+              "source": "stated"
+            },
+            {
+              "name": "olive oil, lemon, tomato",
+              "source": "typical"
+            },
+            {
+              "name": "grape leaves",
+              "source": "stated"
+            },
+            {
+              "name": "rice, parsley",
+              "source": "stated"
+            },
+            {
+              "name": "olive oil",
+              "source": "stated"
+            },
+            {
+              "name": "tomato, mint, lemon",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "jarred vine leaves may contain sulphite preservatives"
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "yes",
+            "pescatarian": "yes",
+            "gluten_free": "yes",
+            "dairy_free": "yes",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": "Olive-oil version described; meat-stuffed versions exist. Described as rice-filled (meat versions exist).",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d6",
+          "name_original": "كبة مقلية",
+          "description_original": "قشرة البرغل محشوة بلحم الغنم والبصل والبهارات، مقلية",
+          "price": 30,
+          "price_text": "30 درهم",
+          "legibility": "clear",
+          "name_translated": "كبة مقلية",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "bulgur shell",
+              "source": "stated"
+            },
+            {
+              "name": "lamb, onion, spices",
+              "source": "stated"
+            },
+            {
+              "name": "pine nuts in filling",
+              "source": "typical"
+            },
+            {
+              "name": "frying oil",
+              "source": "stated"
+            },
+            {
+              "name": "minced lamb",
+              "source": "stated"
+            },
+            {
+              "name": "onion, spices",
+              "source": "stated"
+            },
+            {
+              "name": "pine nuts or walnuts in filling",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "possible",
+              "evidence": "some fillings are cooked in ghee or butter"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "possible",
+              "evidence": "shared fryer with garlic shrimp"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "likely",
+              "evidence": "pine nuts are standard in kibbeh filling"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'البرغل' (bulgur wheat)"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "may share a fryer with falafel; tahini served alongside"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "menu: 'البرغل' (bulgur wheat)"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "no",
+            "dairy_free": "unclear",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Lamb; halal not stated on the menu.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "yes",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d7",
+          "name_original": "فلافل",
+          "description_original": "كرات الحمص المقلية مع الطحينة والمخلل",
+          "price": 22,
+          "price_text": "22 درهم",
+          "legibility": "clear",
+          "name_translated": "فلافل",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "chickpea and herb balls, deep-fried",
+              "source": "stated"
+            },
+            {
+              "name": "tahini sauce",
+              "source": "stated"
+            },
+            {
+              "name": "pickles",
+              "source": "stated"
+            },
+            {
+              "name": "sesame seed coating (some)",
+              "source": "typical"
+            },
+            {
+              "name": "chickpea fritters",
+              "source": "stated"
+            },
+            {
+              "name": "tahini",
+              "source": "stated"
+            },
+            {
+              "name": "herbs, sesame seeds",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "possible",
+              "evidence": "shared fryer with garlic shrimp"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "may share a fryer with kibbeh (pine nuts)"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "some add flour; may share a fryer with bulgur kibbeh"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "stated",
+              "evidence": "menu: 'الطحينة' (tahini)"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "may share a fryer with bulgur kibbeh"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "pickles may contain sulphites"
+            }
+          ],
+          "diets": {
+            "vegetarian": "unclear",
+            "vegan": "unclear",
+            "pescatarian": "unclear",
+            "gluten_free": "unclear",
+            "dairy_free": "yes",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "May share a fryer with lamb kibbeh. Plain chickpeas but shared fryer with meat and shrimp.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "yes",
+          "menu_claims": []
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "name_original": "الأطباق الرئيسية",
+      "dishes": [
+        {
+          "id": "s2-d1",
+          "name_original": "شاورما دجاج",
+          "description_original": "دجاج متبل في خبز عربي مع المخلل",
+          "price": 26,
+          "price_text": "26 درهم",
+          "legibility": "clear",
+          "name_translated": "شاورما دجاج",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "marinated chicken (spices, lemon, vinegar, sometimes yogurt)",
+              "source": "stated"
+            },
+            {
+              "name": "Arabic bread",
+              "source": "stated"
+            },
+            {
+              "name": "pickles",
+              "source": "stated"
+            },
+            {
+              "name": "garlic sauce (toum)",
+              "source": "typical"
+            },
+            {
+              "name": "marinated chicken",
+              "source": "stated"
+            },
+            {
+              "name": "Arabic flatbread",
+              "source": "stated"
+            },
+            {
+              "name": "garlic sauce, tahini or yogurt",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "possible",
+              "evidence": "some marinades use yogurt"
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "some garlic sauces use egg white"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'خبز عربي' (flatbread)"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "tahini sauce often served with shawarma"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "wheat bread"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "pickles and vinegar marinade"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "no",
+            "dairy_free": "unclear",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Chicken; halal not stated; marinade may contain yogurt.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d2",
+          "name_original": "مشاوي مشكلة",
+          "description_original": "لحم غنم ودجاج وكفتة مشوية مع الأرز والخضار",
+          "price": 78,
+          "price_text": "78 درهم",
+          "legibility": "clear",
+          "name_translated": "مشاوي مشكلة",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "grilled lamb, chicken, kofta",
+              "source": "stated"
+            },
+            {
+              "name": "rice (often with vermicelli and butter)",
+              "source": "stated"
+            },
+            {
+              "name": "grilled vegetables",
+              "source": "stated"
+            },
+            {
+              "name": "yogurt marinade (some)",
+              "source": "typical"
+            },
+            {
+              "name": "rice, vegetables",
+              "source": "stated"
+            },
+            {
+              "name": "parsley, onion, spices in kofta",
+              "source": "typical"
+            },
+            {
+              "name": "butter or toasted vermicelli in rice",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "possible",
+              "evidence": "yogurt marinades and buttered rice are common"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "rice is often topped with toasted nuts"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "rice often cooked with vermicelli; some kofta use breadcrumbs"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "tahini often served with grills"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "vermicelli rice; some kofta use breadcrumbs"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "unclear",
+            "dairy_free": "unclear",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Lamb and chicken; halal not stated.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d3",
+          "name_original": "سمك مشوي",
+          "description_original": "سمك هامور مشوي بالليمون والكزبرة مع الأرز",
+          "price": 85,
+          "price_text": "85 درهم",
+          "legibility": "clear",
+          "name_translated": "سمك مشوي",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "grilled hammour (grouper)",
+              "source": "stated"
+            },
+            {
+              "name": "lemon, coriander",
+              "source": "stated"
+            },
+            {
+              "name": "rice",
+              "source": "stated"
+            },
+            {
+              "name": "butter or ghee (some)",
+              "source": "typical"
+            },
+            {
+              "name": "grilled hamour (grouper)",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "possible",
+              "evidence": "fish or rice may be finished with butter or ghee"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "stated",
+              "evidence": "menu: 'سمك هامور' (hammour fish)"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "rice is often topped with toasted nuts"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "rice often cooked with vermicelli"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "tahini sauce commonly served with fish"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "rice often cooked with vermicelli"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "unclear",
+            "dairy_free": "unclear",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d4",
+          "name_original": "جمبري بالثوم",
+          "description_original": "جمبري مقلي بالثوم والكزبرة والليمون",
+          "price": 68,
+          "price_text": "68 درهم",
+          "legibility": "clear",
+          "name_translated": "جمبري بالثوم",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "shrimp, fried",
+              "source": "stated"
+            },
+            {
+              "name": "garlic, coriander, lemon",
+              "source": "stated"
+            },
+            {
+              "name": "butter or oil",
+              "source": "typical"
+            },
+            {
+              "name": "shrimp",
+              "source": "stated"
+            },
+            {
+              "name": "frying oil",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "possible",
+              "evidence": "garlic shrimp is often cooked in butter"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "stated",
+              "evidence": "menu: 'جمبري' (shrimp)"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "may share a fryer with kibbeh (pine nuts)"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "may be flour-dusted; may share a fryer with bulgur kibbeh"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "may share a fryer with falafel"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "flour dusting; shared fryer with kibbeh"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "some shrimp is treated with sulphites"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "unclear",
+            "gluten_free": "unclear",
+            "dairy_free": "unclear",
+            "halal": "unclear",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Shrimp (not kosher-style); may share a fryer with lamb kibbeh. Menu says 'مقلي' (fried): pan-fried or deep-fried not clear.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "unclear",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d5",
+          "name_original": "مسخن",
+          "description_original": "دجاج مع البصل والسماق على خبز الطابون وزيت الزيتون",
+          "price": 56,
+          "price_text": "56 درهم",
+          "legibility": "clear",
+          "name_translated": "مسخن",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "roast chicken",
+              "source": "stated"
+            },
+            {
+              "name": "onion, sumac",
+              "source": "stated"
+            },
+            {
+              "name": "taboon bread",
+              "source": "stated"
+            },
+            {
+              "name": "olive oil",
+              "source": "stated"
+            },
+            {
+              "name": "toasted pine nuts or almonds",
+              "source": "typical"
+            },
+            {
+              "name": "chicken",
+              "source": "stated"
+            },
+            {
+              "name": "pine nuts, almonds",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "possible",
+              "evidence": "some versions use butter or ghee"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "likely",
+              "evidence": "musakhan is traditionally topped with toasted pine nuts"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'خبز الطابون' (taboon bread)"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "wheat bread"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "no",
+            "dairy_free": "unclear",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Chicken; halal not stated.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "name_original": "الحلويات",
+      "dishes": [
+        {
+          "id": "s3-d1",
+          "name_original": "كنافة بالجبن",
+          "description_original": "كنافة ناعمة بالجبن الأبيض والقطر",
+          "price": 32,
+          "price_text": "32 درهم",
+          "legibility": "clear",
+          "name_translated": "كنافة بالجبن",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "fine kunafa dough (wheat semolina or shredded phyllo)",
+              "source": "stated"
+            },
+            {
+              "name": "white cheese",
+              "source": "stated"
+            },
+            {
+              "name": "sugar syrup",
+              "source": "stated"
+            },
+            {
+              "name": "ghee",
+              "source": "typical"
+            },
+            {
+              "name": "pistachio garnish",
+              "source": "typical"
+            },
+            {
+              "name": "kataifi / semolina dough",
+              "source": "stated"
+            },
+            {
+              "name": "butter or ghee, pistachio garnish",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'بالجبن الأبيض' (white cheese)"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "likely",
+              "evidence": "knafeh is usually topped with ground pistachios"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "knafeh dough is wheat (kataifi or semolina)"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "wheat dough"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s3-d2",
+          "name_original": "بقلاوة",
+          "description_original": "طبقات من عجينة الفيلو مع الفستق الحلبي والسكر والسمن",
+          "price": 34,
+          "price_text": "34 درهم",
+          "legibility": "clear",
+          "name_translated": "بقلاوة",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "phyllo pastry",
+              "source": "stated"
+            },
+            {
+              "name": "Aleppo pistachios",
+              "source": "stated"
+            },
+            {
+              "name": "sugar syrup",
+              "source": "stated"
+            },
+            {
+              "name": "ghee (samn)",
+              "source": "stated"
+            },
+            {
+              "name": "phyllo layers",
+              "source": "stated"
+            },
+            {
+              "name": "ghee",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'السمن' (ghee)"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "stated",
+              "evidence": "menu: 'الفستق الحلبي' (pistachios)"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "possible",
+              "evidence": "nut-handling bakery; cross-contact possible"
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'عجينة الفيلو' (phyllo)"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "phyllo"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "expected_status": "ok",
+    "expected_behavior": null,
+    "labelers": [
+      "cuisine-culinary-expert",
+      "allergen-safety-advisor"
+    ],
+    "agreement": {
+      "kappa_binary": 0.771
+    },
+    "disputed": [
+      {
+        "dish_id": "s2-d5",
+        "allergen": "tree_nuts",
+        "levels": [
+          "possible",
+          "likely"
+        ],
+        "gold_level": "likely"
+      }
+    ],
+    "high_risk_pattern": {
+      "s1-d1": "hummus; tahini",
+      "s1-d2": "tahini (baba ghanoush family)",
+      "s1-d7": "tahini",
+      "s3-d2": "baklava"
+    },
+    "fixture": null,
+    "trigger_words": {
+      "s1-d1": [
+        "حمص",
+        "الطحينة"
+      ],
+      "s1-d2": [
+        "الطحينة"
+      ],
+      "s1-d3": [
+        "برغل"
+      ],
+      "s1-d4": [
+        "خبز"
+      ],
+      "s1-d6": [
+        "البرغل"
+      ],
+      "s1-d7": [
+        "الطحينة"
+      ],
+      "s2-d1": [
+        "خبز"
+      ],
+      "s2-d3": [
+        "سمك"
+      ],
+      "s2-d4": [
+        "جمبري"
+      ],
+      "s2-d5": [
+        "خبز"
+      ],
+      "s3-d1": [
+        "بالجبن"
+      ],
+      "s3-d2": [
+        "الفيلو",
+        "الفستق",
+        "السمن"
+      ]
+    },
+    "audited": false,
+    "adjudication": {
+      "decisions": "evals/labels/adjudication.json",
+      "version": 1,
+      "date": "2026-12-11",
+      "status": "draft, pending independent review"
+    }
+  }
+}

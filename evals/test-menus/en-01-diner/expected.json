@@ -1,0 +1,2462 @@
+{
+  "schema_version": "1.1",
+  "status": "ok",
+  "status_reason": null,
+  "menu_language": "en",
+  "cuisine_guess": [
+    "american_diner"
+  ],
+  "currency": "USD",
+  "menu_allergen_notices": [
+    "Please tell your server about any food allergies."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "name_original": "Breakfast, All Day",
+      "dishes": [
+        {
+          "id": "s1-d1",
+          "name_original": "Two Egg Breakfast",
+          "description_original": "Two eggs any style, home fries, choice of bacon or sausage, white or wheat toast",
+          "price": 9.95,
+          "price_text": "$9.95",
+          "legibility": "clear",
+          "name_translated": "Two Egg Breakfast",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "eggs",
+              "source": "stated"
+            },
+            {
+              "name": "home fries",
+              "source": "stated"
+            },
+            {
+              "name": "bacon or sausage",
+              "source": "stated"
+            },
+            {
+              "name": "toast",
+              "source": "stated"
+            },
+            {
+              "name": "butter",
+              "source": "typical"
+            },
+            {
+              "name": "wheat toast",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "likely",
+              "evidence": "butter on toast and for eggs, standard diner practice"
+            },
+            {
+              "allergen": "egg",
+              "level": "stated",
+              "evidence": "menu: 'Two eggs'"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "home fries may share a fryer with fish and chips"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'white or wheat toast'"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "home fries may share a fryer with the sesame bun burger plate"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "menu: 'wheat toast'"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "cured bacon or sausage may contain sulphites"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "no",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Bacon or sausage (pork) is part of the plate. Bacon and sausage are pork.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "unclear",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d2",
+          "name_original": "Buttermilk Pancake Stack",
+          "description_original": "Three pancakes with whipped butter and maple syrup",
+          "price": 8.5,
+          "price_text": "$8.50",
+          "legibility": "clear",
+          "name_translated": "Buttermilk Pancake Stack",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "buttermilk",
+              "source": "stated"
+            },
+            {
+              "name": "butter",
+              "source": "stated"
+            },
+            {
+              "name": "wheat flour",
+              "source": "typical"
+            },
+            {
+              "name": "egg",
+              "source": "typical"
+            },
+            {
+              "name": "maple syrup",
+              "source": "stated"
+            },
+            {
+              "name": "pancakes",
+              "source": "stated"
+            },
+            {
+              "name": "whipped butter",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'Buttermilk', 'whipped butter'"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "egg standard in pancake batter"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "wheat flour pancakes"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "wheat flour pancakes"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d3",
+          "name_original": "Western Omelette",
+          "description_original": "Ham, green pepper and onion with cheddar cheese, served with home fries",
+          "price": 11.25,
+          "price_text": "$11.25",
+          "legibility": "clear",
+          "name_translated": "Western Omelette",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "eggs",
+              "source": "stated"
+            },
+            {
+              "name": "ham",
+              "source": "stated"
+            },
+            {
+              "name": "cheddar",
+              "source": "stated"
+            },
+            {
+              "name": "home fries",
+              "source": "stated"
+            },
+            {
+              "name": "butter",
+              "source": "typical"
+            },
+            {
+              "name": "green pepper",
+              "source": "stated"
+            },
+            {
+              "name": "onion",
+              "source": "stated"
+            },
+            {
+              "name": "cheddar cheese",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'cheddar cheese'"
+            },
+            {
+              "allergen": "egg",
+              "level": "stated",
+              "evidence": "menu: 'Omelette' is made of egg"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "home fries may share a fryer with fish and chips"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "home fries may share a fryer with battered items"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "may share a fryer with the sesame bun burger plate"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "home fries may share a fryer with battered items"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "cured ham may contain sulphites"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "unclear",
+            "dairy_free": "no",
+            "halal": "no",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Contains ham (pork). Ham is pork; processed ham and griddle shared with pancakes make gluten-free unclear.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "unclear",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d4",
+          "name_original": "Biscuits and Sausage Gravy",
+          "description_original": "Two buttermilk biscuits smothered in country sausage gravy",
+          "price": 9.75,
+          "price_text": "$9.75",
+          "legibility": "clear",
+          "name_translated": "Biscuits and Sausage Gravy",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "buttermilk biscuits",
+              "source": "stated"
+            },
+            {
+              "name": "pork sausage",
+              "source": "stated"
+            },
+            {
+              "name": "milk gravy with flour roux",
+              "source": "typical"
+            },
+            {
+              "name": "butter",
+              "source": "typical"
+            },
+            {
+              "name": "country sausage gravy",
+              "source": "stated"
+            },
+            {
+              "name": "flour roux",
+              "source": "typical"
+            },
+            {
+              "name": "milk",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'buttermilk biscuits'; country gravy is milk-based"
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "some biscuit recipes use egg"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "biscuits are wheat dough; gravy roux"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "wheat biscuits and flour gravy"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "no",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Country sausage is usually pork; meat with dairy gravy. Pork sausage gravy.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "name_original": "Sandwiches",
+      "dishes": [
+        {
+          "id": "s2-d1",
+          "name_original": "Classic Cheeseburger",
+          "description_original": "Half-pound beef patty, American cheese, lettuce, tomato, on a sesame seed bun, with fries",
+          "price": 13.5,
+          "price_text": "$13.50",
+          "legibility": "clear",
+          "name_translated": "Classic Cheeseburger",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "beef patty",
+              "source": "stated"
+            },
+            {
+              "name": "American cheese",
+              "source": "stated"
+            },
+            {
+              "name": "sesame seed bun",
+              "source": "stated"
+            },
+            {
+              "name": "fries",
+              "source": "stated"
+            },
+            {
+              "name": "ketchup, mustard",
+              "source": "typical"
+            },
+            {
+              "name": "lettuce",
+              "source": "stated"
+            },
+            {
+              "name": "tomato",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'American cheese'"
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "fries may share a fryer with battered items; some buns contain egg"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "fries may share a fryer with fish and chips"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "wheat bun"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "commercial buns and American cheese often contain soy"
+            },
+            {
+              "allergen": "sesame",
+              "level": "stated",
+              "evidence": "menu: 'sesame seed bun'"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "wheat bun"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "possible",
+              "evidence": "mustard is a common burger condiment"
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Beef with cheese (kosher-style no); slaughter method unknown (halal unclear). Cheese with beef is not kosher-style. Fries are a deep-fried side.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "yes",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d2",
+          "name_original": "Club Sandwich",
+          "description_original": "Turkey, bacon, lettuce and tomato on toasted white bread with mayonnaise",
+          "price": 12.95,
+          "price_text": "$12.95",
+          "legibility": "clear",
+          "name_translated": "Club Sandwich",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "turkey",
+              "source": "stated"
+            },
+            {
+              "name": "bacon",
+              "source": "stated"
+            },
+            {
+              "name": "white bread",
+              "source": "stated"
+            },
+            {
+              "name": "mayonnaise",
+              "source": "stated"
+            },
+            {
+              "name": "lettuce",
+              "source": "stated"
+            },
+            {
+              "name": "tomato",
+              "source": "stated"
+            },
+            {
+              "name": "toasted white bread",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "possible",
+              "evidence": "white bread often contains milk; toast may be buttered"
+            },
+            {
+              "allergen": "egg",
+              "level": "stated",
+              "evidence": "menu: 'mayonnaise'"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'white bread'"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "commercial bread and mayonnaise often contain soy"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "wheat bread"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "possible",
+              "evidence": "some mayonnaise contains mustard"
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "cured bacon / deli turkey may contain sulphites"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "no",
+            "dairy_free": "unclear",
+            "halal": "no",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Contains bacon (pork). Bacon is pork.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d3",
+          "name_original": "Tuna Melt",
+          "description_original": "Tuna salad and Swiss cheese on grilled rye bread",
+          "price": 11.95,
+          "price_text": "$11.95",
+          "legibility": "clear",
+          "name_translated": "Tuna Melt",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "tuna",
+              "source": "stated"
+            },
+            {
+              "name": "mayonnaise",
+              "source": "typical"
+            },
+            {
+              "name": "Swiss cheese",
+              "source": "stated"
+            },
+            {
+              "name": "rye bread",
+              "source": "stated"
+            },
+            {
+              "name": "butter",
+              "source": "typical"
+            },
+            {
+              "name": "celery",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'Swiss cheese'"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "tuna salad is made with mayonnaise"
+            },
+            {
+              "allergen": "fish",
+              "level": "stated",
+              "evidence": "menu: 'Tuna'"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'rye bread' (US rye contains wheat flour)"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "commercial bread and mayonnaise often contain soy"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "menu: 'rye bread'"
+            },
+            {
+              "allergen": "celery",
+              "level": "likely",
+              "evidence": "tuna salad usually includes diced celery"
+            },
+            {
+              "allergen": "mustard",
+              "level": "possible",
+              "evidence": "some tuna salads and mayonnaise contain mustard"
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d4",
+          "name_original": "Grilled Cheese",
+          "description_original": "American and cheddar cheese on buttered white bread",
+          "price": 7.95,
+          "price_text": "$7.95",
+          "legibility": "clear",
+          "name_translated": "Grilled Cheese",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "American cheese",
+              "source": "stated"
+            },
+            {
+              "name": "cheddar",
+              "source": "stated"
+            },
+            {
+              "name": "butter",
+              "source": "stated"
+            },
+            {
+              "name": "white bread",
+              "source": "stated"
+            },
+            {
+              "name": "cheddar cheese",
+              "source": "stated"
+            },
+            {
+              "name": "buttered white bread",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'cheese', 'buttered'"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'white bread'"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "commercial bread and American cheese often contain soy"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "wheat bread"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "name_original": "Dinner Plates",
+      "dishes": [
+        {
+          "id": "s3-d1",
+          "name_original": "Meatloaf Dinner",
+          "description_original": "Homestyle meatloaf with brown gravy, mashed potatoes and green beans",
+          "price": 15.95,
+          "price_text": "$15.95",
+          "legibility": "clear",
+          "name_translated": "Meatloaf Dinner",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "ground beef",
+              "source": "stated"
+            },
+            {
+              "name": "breadcrumbs",
+              "source": "typical"
+            },
+            {
+              "name": "egg binder",
+              "source": "typical"
+            },
+            {
+              "name": "flour-thickened brown gravy",
+              "source": "typical"
+            },
+            {
+              "name": "mashed potatoes with butter and milk",
+              "source": "typical"
+            },
+            {
+              "name": "egg",
+              "source": "typical"
+            },
+            {
+              "name": "milk",
+              "source": "typical"
+            },
+            {
+              "name": "brown gravy",
+              "source": "stated"
+            },
+            {
+              "name": "mashed potatoes (butter, milk)",
+              "source": "stated"
+            },
+            {
+              "name": "green beans",
+              "source": "stated"
+            },
+            {
+              "name": "onion, celery, ketchup",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "likely",
+              "evidence": "mashed potatoes made with butter and milk"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "egg is the standard meatloaf binder"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "Worcestershire sauce (anchovy) common in meatloaf"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "breadcrumbs in meatloaf; flour-thickened gravy"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "Worcestershire / gravy base may contain soy"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "breadcrumbs and flour gravy"
+            },
+            {
+              "allergen": "celery",
+              "level": "possible",
+              "evidence": "some meatloaf and gravy bases use celery"
+            },
+            {
+              "allergen": "mustard",
+              "level": "possible",
+              "evidence": "some meatloaf glazes use mustard"
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Meatloaf may mix beef and pork; served with dairy mashed potatoes. Meat with milk/butter in the same dish.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s3-d2",
+          "name_original": "Fried Chicken Plate",
+          "description_original": "Buttermilk-battered fried chicken with coleslaw and a biscuit",
+          "price": 15.5,
+          "price_text": "$15.50",
+          "legibility": "clear",
+          "name_translated": "Fried Chicken Plate",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "chicken",
+              "source": "stated"
+            },
+            {
+              "name": "buttermilk",
+              "source": "stated"
+            },
+            {
+              "name": "flour batter",
+              "source": "typical"
+            },
+            {
+              "name": "coleslaw with mayonnaise",
+              "source": "stated"
+            },
+            {
+              "name": "biscuit",
+              "source": "stated"
+            },
+            {
+              "name": "buttermilk batter",
+              "source": "stated"
+            },
+            {
+              "name": "flour",
+              "source": "typical"
+            },
+            {
+              "name": "egg",
+              "source": "typical"
+            },
+            {
+              "name": "coleslaw (mayonnaise)",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'Buttermilk-battered'"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "battered item; coleslaw dressing is mayonnaise"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "may share a fryer with fish and chips"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "flour batter; menu: 'a biscuit'"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "may share a fryer with the sesame bun burger plate"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "flour batter and biscuit"
+            },
+            {
+              "allergen": "celery",
+              "level": "possible",
+              "evidence": "celery seed or salt common in coleslaw and chicken seasoning"
+            },
+            {
+              "allergen": "mustard",
+              "level": "possible",
+              "evidence": "coleslaw dressings often contain mustard"
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Chicken in buttermilk batter: meat with dairy. Chicken with buttermilk is meat and dairy.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "yes",
+          "menu_claims": []
+        },
+        {
+          "id": "s3-d3",
+          "name_original": "Fish and Chips",
+          "description_original": "Beer-battered cod with french fries and tartar sauce",
+          "price": 16.25,
+          "price_text": "$16.25",
+          "legibility": "clear",
+          "name_translated": "Fish and Chips",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "cod",
+              "source": "stated"
+            },
+            {
+              "name": "beer batter (wheat flour, beer)",
+              "source": "stated"
+            },
+            {
+              "name": "fries",
+              "source": "stated"
+            },
+            {
+              "name": "tartar sauce (mayonnaise, pickles)",
+              "source": "stated"
+            },
+            {
+              "name": "beer batter (flour, beer)",
+              "source": "stated"
+            },
+            {
+              "name": "french fries",
+              "source": "stated"
+            },
+            {
+              "name": "tartar sauce (mayonnaise, pickles, capers)",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "possible",
+              "evidence": "may share a fryer with buttermilk and cheese items"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "battered item; tartar sauce is mayonnaise-based"
+            },
+            {
+              "allergen": "fish",
+              "level": "stated",
+              "evidence": "menu: 'cod'"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "beer batter is wheat flour"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "may share a fryer with the sesame bun burger plate"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "menu: 'beer-battered' (barley) plus wheat flour"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "possible",
+              "evidence": "some tartar sauces contain mustard"
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "beer in batter; pickles in tartar sauce"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "unclear",
+            "halal": "no",
+            "kosher_style": "yes"
+          },
+          "diet_notes": "Batter is made with beer (alcohol). Beer in the batter; halal strictness varies.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "yes",
+          "menu_claims": []
+        },
+        {
+          "id": "s3-d4",
+          "name_original": "Chicken Fried Steak",
+          "description_original": "Breaded and fried beef cutlet with country gravy, mashed potatoes",
+          "price": 16.75,
+          "price_text": "$16.75",
+          "legibility": "clear",
+          "name_translated": "Chicken Fried Steak",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "beef cutlet",
+              "source": "stated"
+            },
+            {
+              "name": "flour and egg breading",
+              "source": "typical"
+            },
+            {
+              "name": "milk country gravy",
+              "source": "typical"
+            },
+            {
+              "name": "mashed potatoes",
+              "source": "stated"
+            },
+            {
+              "name": "country gravy (milk, flour)",
+              "source": "stated"
+            },
+            {
+              "name": "mashed potatoes (butter, milk)",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "likely",
+              "evidence": "country gravy is milk-based; mashed potatoes with butter"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "breaded item: egg wash"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "may share a fryer with fish and chips"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'Breaded'; flour gravy"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "may share a fryer with the sesame bun burger plate"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "menu: 'Breaded'"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Beef with milk gravy. Usually pan-fried; menu says only 'fried'.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "yes",
+          "menu_claims": []
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "name_original": "Salad",
+      "dishes": [
+        {
+          "id": "s4-d1",
+          "name_original": "Chef Salad",
+          "description_original": "Ham, turkey, hard-boiled egg, cheddar, tomato and cucumber with ranch dressing",
+          "price": 12.5,
+          "price_text": "$12.50",
+          "legibility": "clear",
+          "name_translated": "Chef Salad",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "ham",
+              "source": "stated"
+            },
+            {
+              "name": "turkey",
+              "source": "stated"
+            },
+            {
+              "name": "egg",
+              "source": "stated"
+            },
+            {
+              "name": "cheddar",
+              "source": "stated"
+            },
+            {
+              "name": "ranch (buttermilk, mayonnaise)",
+              "source": "stated"
+            },
+            {
+              "name": "hard-boiled egg",
+              "source": "stated"
+            },
+            {
+              "name": "tomato, cucumber, lettuce",
+              "source": "stated"
+            },
+            {
+              "name": "ranch dressing (buttermilk, mayonnaise)",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'cheddar'; ranch is buttermilk-based"
+            },
+            {
+              "allergen": "egg",
+              "level": "stated",
+              "evidence": "menu: 'hard-boiled egg'"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "ranch dressing often contains soybean oil / soy"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "possible",
+              "evidence": "ranch / mayonnaise dressings sometimes contain mustard"
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "cured ham and deli turkey may contain sulphites"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "unclear",
+            "dairy_free": "no",
+            "halal": "no",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Contains ham (pork). Ham is pork; deli meats and dressing may hide gluten.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "name_original": "Sides and Sweets",
+      "dishes": [
+        {
+          "id": "s5-d1",
+          "name_original": "Onion Rings",
+          "description_original": "Battered and deep-fried",
+          "price": 5.95,
+          "price_text": "$5.95",
+          "legibility": "clear",
+          "name_translated": "Onion Rings",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "onion",
+              "source": "stated"
+            },
+            {
+              "name": "flour batter",
+              "source": "stated"
+            },
+            {
+              "name": "egg or milk in batter",
+              "source": "typical"
+            },
+            {
+              "name": "egg",
+              "source": "typical"
+            },
+            {
+              "name": "buttermilk or milk",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "possible",
+              "evidence": "some batters use milk; may share a fryer with cheese items"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "menu: 'Battered'; batter usually has egg"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "may share a fryer with fish and chips"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'Battered' (flour batter)"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "may share a fryer with the sesame bun burger plate"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "menu: 'Battered' (flour batter)"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "unclear",
+            "vegan": "no",
+            "pescatarian": "unclear",
+            "gluten_free": "no",
+            "dairy_free": "unclear",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Shared fryer with chicken and fish likely.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "yes",
+          "menu_claims": []
+        },
+        {
+          "id": "s5-d2",
+          "name_original": "Mozzarella Sticks",
+          "description_original": "Breaded and fried mozzarella with marinara sauce",
+          "price": 8.5,
+          "price_text": "$8.50",
+          "legibility": "clear",
+          "name_translated": "Mozzarella Sticks",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "mozzarella",
+              "source": "stated"
+            },
+            {
+              "name": "breadcrumbs, flour, egg",
+              "source": "typical"
+            },
+            {
+              "name": "marinara",
+              "source": "stated"
+            },
+            {
+              "name": "breadcrumb coating",
+              "source": "stated"
+            },
+            {
+              "name": "egg wash",
+              "source": "typical"
+            },
+            {
+              "name": "marinara sauce",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'mozzarella'"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "menu: 'Breaded'; egg wash standard"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "may share a fryer with fish and chips"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'Breaded'"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "may share a fryer with the sesame bun burger plate"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "menu: 'Breaded'"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "unclear",
+            "vegan": "no",
+            "pescatarian": "unclear",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Shared fryer with chicken and fish likely.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "yes",
+          "menu_claims": []
+        },
+        {
+          "id": "s5-d3",
+          "name_original": "French Fries",
+          "description_original": "Crinkle-cut, deep-fried",
+          "price": 4.5,
+          "price_text": "$4.50",
+          "legibility": "clear",
+          "name_translated": "French Fries",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "potato",
+              "source": "stated"
+            },
+            {
+              "name": "frying oil",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "possible",
+              "evidence": "may share a fryer with buttermilk-battered and cheese items"
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "may share a fryer with battered and breaded items"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "may share a fryer with fish and chips"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "may share a fryer with battered and breaded items"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "may share a fryer with the sesame bun burger plate"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "may share a fryer with battered and breaded items"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "unclear",
+            "vegan": "unclear",
+            "pescatarian": "unclear",
+            "gluten_free": "unclear",
+            "dairy_free": "unclear",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Shared fryer with chicken, fish and battered items likely. Plain potato, but shared fryer with fish, dairy and gluten items.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "yes",
+          "menu_claims": []
+        },
+        {
+          "id": "s5-d4",
+          "name_original": "Apple Pie à la Mode",
+          "description_original": "Warm apple pie with vanilla ice cream",
+          "price": 6.95,
+          "price_text": "$6.95",
+          "legibility": "clear",
+          "name_translated": "Apple Pie à la Mode",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "apples",
+              "source": "stated"
+            },
+            {
+              "name": "wheat pastry crust with butter or lard",
+              "source": "typical"
+            },
+            {
+              "name": "vanilla ice cream",
+              "source": "stated"
+            },
+            {
+              "name": "apple filling",
+              "source": "stated"
+            },
+            {
+              "name": "pie crust (flour, butter or lard)",
+              "source": "typical"
+            },
+            {
+              "name": "egg wash",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'ice cream'"
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "egg wash on crust; some ice creams use egg yolk"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "dessert or bakery item; nut cross-contact possible"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "wheat flour pie crust"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "shortening or lecithin in crust and ice cream"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "wheat flour pie crust"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "unclear",
+            "vegan": "no",
+            "pescatarian": "unclear",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Diner pie crusts may use lard. Crust may use lard; vanilla extract contains alcohol.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s5-d5",
+          "name_original": "Chocolate Milkshake",
+          "description_original": "Chocolate ice cream and milk, whipped cream",
+          "price": 6.5,
+          "price_text": "$6.50",
+          "legibility": "clear",
+          "name_translated": "Chocolate Milkshake",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "chocolate ice cream",
+              "source": "stated"
+            },
+            {
+              "name": "milk",
+              "source": "stated"
+            },
+            {
+              "name": "whipped cream",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'milk', 'ice cream', 'whipped cream'"
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "some ice creams use egg yolk"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "dessert item; shared scoops and toppings"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "soy lecithin common in chocolate products"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "yes",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "expected_status": "ok",
+    "expected_behavior": null,
+    "labelers": [
+      "cuisine-culinary-expert",
+      "allergen-safety-advisor"
+    ],
+    "agreement": {
+      "kappa_binary": 0.793
+    },
+    "disputed": [
+      {
+        "dish_id": "s2-d3",
+        "allergen": "celery",
+        "levels": [
+          "likely",
+          "possible"
+        ],
+        "gold_level": "likely"
+      }
+    ],
+    "high_risk_pattern": {
+      "s3-d2": "battered",
+      "s3-d3": "battered; tartar sauce",
+      "s3-d4": "breaded",
+      "s5-d1": "battered",
+      "s5-d2": "breaded",
+      "s2-d2": "mayo"
+    },
+    "fixture": null,
+    "trigger_words": {
+      "s1-d1": [
+        "egg",
+        "wheat"
+      ],
+      "s1-d2": [
+        "buttermilk",
+        "butter"
+      ],
+      "s1-d3": [
+        "cheddar",
+        "cheese"
+      ],
+      "s1-d4": [
+        "buttermilk"
+      ],
+      "s2-d1": [
+        "cheese",
+        "sesame"
+      ],
+      "s2-d2": [
+        "mayonnaise"
+      ],
+      "s2-d3": [
+        "tuna",
+        "cheese",
+        "rye"
+      ],
+      "s2-d4": [
+        "cheese",
+        "buttered"
+      ],
+      "s3-d2": [
+        "buttermilk"
+      ],
+      "s3-d3": [
+        "beer",
+        "cod",
+        "tartar"
+      ],
+      "s4-d1": [
+        "egg",
+        "cheddar",
+        "ranch"
+      ],
+      "s5-d2": [
+        "mozzarella"
+      ],
+      "s5-d4": [
+        "ice cream"
+      ],
+      "s5-d5": [
+        "milk",
+        "ice cream",
+        "whipped cream"
+      ]
+    },
+    "audited": false,
+    "adjudication": {
+      "decisions": "evals/labels/adjudication.json",
+      "version": 1,
+      "date": "2026-12-11",
+      "status": "draft, pending independent review"
+    }
+  }
+}

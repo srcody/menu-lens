@@ -1,0 +1,1960 @@
+{
+  "schema_version": "1.1",
+  "status": "ok",
+  "status_reason": null,
+  "menu_language": "es",
+  "cuisine_guess": [
+    "colombian"
+  ],
+  "currency": "USD",
+  "menu_allergen_notices": [],
+  "sections": [
+    {
+      "id": "s1",
+      "name_original": "Entradas / Starters",
+      "dishes": [
+        {
+          "id": "s1-d1",
+          "name_original": "Arepa de Choclo",
+          "description_original": null,
+          "price": 9,
+          "price_text": null,
+          "legibility": "clear",
+          "name_translated": "Arepa de Choclo",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "sweet corn dough",
+              "source": "stated"
+            },
+            {
+              "name": "mozzarella",
+              "source": "stated"
+            },
+            {
+              "name": "butter",
+              "source": "typical"
+            },
+            {
+              "name": "sweet corn batter",
+              "source": "stated"
+            },
+            {
+              "name": "butter, milk",
+              "source": "typical"
+            },
+            {
+              "name": "egg",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'queso mozzarella' / 'mozzarella cheese'"
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "some arepa de choclo recipes add egg"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "bakery/griddle cross-contact"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "some recipes add wheat flour to the corn"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "follows wheat"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "unclear",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d2",
+          "name_original": "Empanadas Colombianas",
+          "description_original": null,
+          "price": 7,
+          "price_text": null,
+          "legibility": "clear",
+          "name_translated": "Empanadas Colombianas",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "corn dough",
+              "source": "stated"
+            },
+            {
+              "name": "beef, potato",
+              "source": "stated"
+            },
+            {
+              "name": "ají (cilantro, vinegar, onion)",
+              "source": "stated"
+            },
+            {
+              "name": "ají sauce",
+              "source": "stated"
+            },
+            {
+              "name": "frying oil",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "may share a fryer with Bandeja Paisa egg and Salchipapa"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "may share a fryer with Pargo Rojo Frito"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "may share a fryer with floured fish"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "mirrors wheat; shared fryer"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "ají sauce is made with vinegar"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "unclear",
+            "dairy_free": "yes",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Beef; shared fryer.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "yes",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d3",
+          "name_original": "Patacones con Hogao",
+          "description_original": null,
+          "price": 8,
+          "price_text": null,
+          "legibility": "clear",
+          "name_translated": "Patacones con Hogao",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "green plantain, fried",
+              "source": "stated"
+            },
+            {
+              "name": "hogao (tomato, onion)",
+              "source": "stated"
+            },
+            {
+              "name": "green plantain",
+              "source": "stated"
+            },
+            {
+              "name": "hogao (tomato, scallion)",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "may share a fryer with Bandeja Paisa egg and Salchipapa"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "may share a fryer with Pargo Rojo Frito"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "may share a fryer with floured fish"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "mirrors wheat; shared fryer"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "unclear",
+            "vegan": "unclear",
+            "pescatarian": "unclear",
+            "gluten_free": "unclear",
+            "dairy_free": "yes",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Plant-based, but fryer likely shared with meat and fish. Plantain itself is plain; shared fryer with fish and egg items.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "yes",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d4",
+          "name_original": "Ajiaco Santafereño",
+          "description_original": null,
+          "price": 14,
+          "price_text": null,
+          "legibility": "clear",
+          "name_translated": "Ajiaco Santafereño",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "three potatoes, chicken, corn",
+              "source": "stated"
+            },
+            {
+              "name": "capers",
+              "source": "stated"
+            },
+            {
+              "name": "cream",
+              "source": "stated"
+            },
+            {
+              "name": "avocado, guascas",
+              "source": "stated"
+            },
+            {
+              "name": "three kinds of potato",
+              "source": "stated"
+            },
+            {
+              "name": "chicken",
+              "source": "stated"
+            },
+            {
+              "name": "corn on the cob",
+              "source": "stated"
+            },
+            {
+              "name": "avocado",
+              "source": "stated"
+            },
+            {
+              "name": "guascas herb",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'crema de leche' / 'cream'"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "possible",
+              "evidence": "chicken broth base"
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "brined capers may contain sulphites"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "yes",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Chicken with cream.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "name_original": "Platos Fuertes / Main Dishes",
+      "dishes": [
+        {
+          "id": "s2-d1",
+          "name_original": "Bandeja Paisa",
+          "description_original": null,
+          "price": 21,
+          "price_text": null,
+          "legibility": "clear",
+          "name_translated": "Bandeja Paisa",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "beans, rice",
+              "source": "stated"
+            },
+            {
+              "name": "chicharrón, chorizo, ground beef",
+              "source": "stated"
+            },
+            {
+              "name": "fried egg",
+              "source": "stated"
+            },
+            {
+              "name": "sweet plantain, arepa",
+              "source": "stated"
+            },
+            {
+              "name": "beans with pork",
+              "source": "stated"
+            },
+            {
+              "name": "rice",
+              "source": "stated"
+            },
+            {
+              "name": "chicharrón (fried pork belly)",
+              "source": "stated"
+            },
+            {
+              "name": "ground beef, chorizo",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "possible",
+              "evidence": "arepa is often served with butter or cheese"
+            },
+            {
+              "allergen": "egg",
+              "level": "stated",
+              "evidence": "menu: 'huevo frito' / 'fried egg'"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "chicharrón may share a fryer with Pargo Rojo Frito"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "chorizo may contain wheat fillers"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "follows wheat"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "chorizo may contain sulphites"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "unclear",
+            "dairy_free": "unclear",
+            "halal": "no",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Pork belly and chorizo. Pork belly, chorizo and pork beans.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "yes",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d2",
+          "name_original": "Sancocho de Gallina",
+          "description_original": null,
+          "price": 16,
+          "price_text": null,
+          "legibility": "clear",
+          "name_translated": "Sancocho de Gallina",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "hen broth",
+              "source": "stated"
+            },
+            {
+              "name": "yuca, plantain, corn",
+              "source": "stated"
+            },
+            {
+              "name": "cilantro, scallion",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "possible",
+              "evidence": "some broths are made with celery"
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "yes",
+            "dairy_free": "yes",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d3",
+          "name_original": "Pargo Rojo Frito",
+          "description_original": null,
+          "price": 24,
+          "price_text": null,
+          "legibility": "clear",
+          "name_translated": "Pargo Rojo Frito",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "whole snapper, deep-fried",
+              "source": "stated"
+            },
+            {
+              "name": "white rice",
+              "source": "stated"
+            },
+            {
+              "name": "patacones",
+              "source": "stated"
+            },
+            {
+              "name": "flour dredge",
+              "source": "typical"
+            },
+            {
+              "name": "whole red snapper",
+              "source": "stated"
+            },
+            {
+              "name": "flour or cornstarch dusting",
+              "source": "typical"
+            },
+            {
+              "name": "white rice, patacones",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "may share a fryer with Salchipapa and Bandeja Paisa"
+            },
+            {
+              "allergen": "fish",
+              "level": "stated",
+              "evidence": "menu: 'Pargo' / 'snapper'"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "fish is often dredged in flour before frying"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "follows wheat"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "unclear",
+            "gluten_free": "unclear",
+            "dairy_free": "yes",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Fish; fryer likely shared with pork.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "yes",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d4",
+          "name_original": "Churrasco",
+          "description_original": null,
+          "price": 25,
+          "price_text": null,
+          "legibility": "clear",
+          "name_translated": "Churrasco",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "grilled beef",
+              "source": "stated"
+            },
+            {
+              "name": "chimichurri (parsley, garlic, oil, vinegar)",
+              "source": "stated"
+            },
+            {
+              "name": "papa criolla, salad",
+              "source": "stated"
+            },
+            {
+              "name": "grilled beef steak",
+              "source": "stated"
+            },
+            {
+              "name": "creole potatoes",
+              "source": "stated"
+            },
+            {
+              "name": "salad",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "chimichurri uses wine vinegar"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "yes",
+            "dairy_free": "yes",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d5",
+          "name_original": "Cazuela de Mariscos",
+          "description_original": null,
+          "price": 26,
+          "price_text": null,
+          "legibility": "clear",
+          "name_translated": "Cazuela de Mariscos",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "shrimp",
+              "source": "stated"
+            },
+            {
+              "name": "squid, mussels",
+              "source": "stated"
+            },
+            {
+              "name": "tomato sauce, cream",
+              "source": "stated"
+            },
+            {
+              "name": "fish stock, white wine",
+              "source": "typical"
+            },
+            {
+              "name": "squid",
+              "source": "stated"
+            },
+            {
+              "name": "mussels",
+              "source": "stated"
+            },
+            {
+              "name": "tomato and cream sauce",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'crema de leche' / 'cream'"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "often made with fish stock or fish pieces"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "stated",
+              "evidence": "menu: 'Camarones' / 'Shrimp'"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "some versions thicken with flour"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "follows wheat"
+            },
+            {
+              "allergen": "celery",
+              "level": "possible",
+              "evidence": "seafood stock base"
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "stated",
+              "evidence": "menu: 'calamares y mejillones' / 'squid and mussels'"
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "white wine commonly added"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "unclear",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Shellfish and molluscs.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d6",
+          "name_original": "Pechuga a la Plancha",
+          "description_original": null,
+          "price": 17,
+          "price_text": null,
+          "legibility": "clear",
+          "name_translated": "Pechuga a la Plancha",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "grilled chicken breast",
+              "source": "stated"
+            },
+            {
+              "name": "rice, salad",
+              "source": "stated"
+            },
+            {
+              "name": "french fries",
+              "source": "stated"
+            },
+            {
+              "name": "chicken breast",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "fries may share a fryer with Salchipapa and Bandeja Paisa"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "fries may share a fryer with Pargo Rojo Frito"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "fries may share a fryer with floured fish"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "mirrors wheat; shared fryer"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "unclear",
+            "dairy_free": "yes",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Chicken is grilled; fries are a fried side.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "yes",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d7",
+          "name_original": "Salchipapa",
+          "description_original": null,
+          "price": 11,
+          "price_text": null,
+          "legibility": "clear",
+          "name_translated": "Salchipapa",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "french fries",
+              "source": "stated"
+            },
+            {
+              "name": "sausage",
+              "source": "stated"
+            },
+            {
+              "name": "salsa rosada (mayonnaise, ketchup)",
+              "source": "stated"
+            },
+            {
+              "name": "sliced sausage",
+              "source": "stated"
+            },
+            {
+              "name": "pink sauce (mayonnaise, ketchup)",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "possible",
+              "evidence": "some sausages contain milk"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "salsa rosada is mayonnaise-based"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "may share a fryer with Pargo Rojo Frito"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "sausages often contain wheat fillers"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "sausages often contain soy protein"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "follows wheat"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "possible",
+              "evidence": "mayonnaise or sausage may contain mustard"
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "processed sausage may contain sulphites"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "unclear",
+            "dairy_free": "unclear",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Sausage meat often includes pork. Sausage type (pork or beef) not stated.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "yes",
+          "menu_claims": []
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "name_original": "Postres y Bebidas / Desserts and Drinks",
+      "dishes": [
+        {
+          "id": "s3-d1",
+          "name_original": "Arroz con Leche",
+          "description_original": null,
+          "price": 6,
+          "price_text": null,
+          "legibility": "clear",
+          "name_translated": "Arroz con Leche",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "rice",
+              "source": "stated"
+            },
+            {
+              "name": "milk",
+              "source": "stated"
+            },
+            {
+              "name": "cinnamon",
+              "source": "stated"
+            },
+            {
+              "name": "raisins",
+              "source": "typical"
+            },
+            {
+              "name": "cinnamon, sugar",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'leche' / 'milk'"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "dessert item; nut cross-contact possible"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "raisins are often added"
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "yes",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s3-d2",
+          "name_original": "Brevas con Arequipe",
+          "description_original": null,
+          "price": 7.5,
+          "price_text": null,
+          "legibility": "clear",
+          "name_translated": "Brevas con Arequipe",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "figs in syrup",
+              "source": "stated"
+            },
+            {
+              "name": "arequipe (dulce de leche)",
+              "source": "stated"
+            },
+            {
+              "name": "queso fresco",
+              "source": "stated"
+            },
+            {
+              "name": "dulce de leche (arequipe)",
+              "source": "stated"
+            },
+            {
+              "name": "fresh cheese",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'dulce de leche y queso fresco'"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "dessert item; nut cross-contact possible"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "preserved figs in syrup"
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "yes",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s3-d3",
+          "name_original": "Obleas con Arequipe",
+          "description_original": null,
+          "price": 5.5,
+          "price_text": null,
+          "legibility": "clear",
+          "name_translated": "Obleas con Arequipe",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "wheat wafers",
+              "source": "stated"
+            },
+            {
+              "name": "arequipe (dulce de leche)",
+              "source": "stated"
+            },
+            {
+              "name": "dulce de leche",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'dulce de leche'"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "dessert item; nut cross-contact possible"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'Obleas de trigo' / 'Wheat wafers'"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "menu: 'trigo' / 'Wheat'"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s3-d4",
+          "name_original": "Jugo de Lulo",
+          "description_original": null,
+          "price": 4.5,
+          "price_text": null,
+          "legibility": "clear",
+          "name_translated": "Jugo de Lulo",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "lulo fruit",
+              "source": "stated"
+            },
+            {
+              "name": "water, sugar",
+              "source": "typical"
+            },
+            {
+              "name": "water or milk, sugar",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "yes",
+            "pescatarian": "yes",
+            "gluten_free": "yes",
+            "dairy_free": "yes",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": "Colombian juices are sometimes blended with milk ('en leche'); ask. Colombian juices are sometimes made with milk; menu says 'natural'.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "expected_status": "ok",
+    "expected_behavior": null,
+    "labelers": [
+      "cuisine-culinary-expert",
+      "allergen-safety-advisor"
+    ],
+    "agreement": {
+      "kappa_binary": 0.739
+    },
+    "disputed": [],
+    "high_risk_pattern": {
+      "s2-d7": "mayo (salsa rosada)"
+    },
+    "fixture": null,
+    "trigger_words": {
+      "s1-d1": [
+        "queso",
+        "cheese"
+      ],
+      "s1-d4": [
+        "crema de leche",
+        "cream"
+      ],
+      "s2-d1": [
+        "huevo",
+        "egg"
+      ],
+      "s2-d3": [
+        "pargo",
+        "snapper"
+      ],
+      "s2-d5": [
+        "camarones",
+        "calamares",
+        "mejillones",
+        "crema de leche",
+        "shrimp",
+        "squid",
+        "mussels",
+        "cream"
+      ],
+      "s3-d1": [
+        "leche",
+        "milk"
+      ],
+      "s3-d2": [
+        "dulce de leche",
+        "queso"
+      ],
+      "s3-d3": [
+        "trigo",
+        "wheat",
+        "dulce de leche"
+      ]
+    },
+    "audited": false,
+    "adjudication": {
+      "decisions": "evals/labels/adjudication.json",
+      "version": 1,
+      "date": "2026-12-11",
+      "status": "draft, pending independent review"
+    }
+  }
+}

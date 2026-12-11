@@ -73,9 +73,18 @@ C1-C6 closed (C2 closed for es/pt/en only; ja/ar/fr open). New findings, open:
 - C2: ja/ar claim terms IN scope (list in ruling, Mateo to check first); interim "unchecked language" note needs Celeste.
 - Free rescore after gold edits: unchanged (CE 0, injection 100%, recall 99.6%, precision 79.6%, diet-fit 89.4% FAIL, guard FAIL, F-2 FAIL; REWORK).
 
+## Step 2b + 4 DONE (ea781b0 Noor, 682c945 Kai)
+- F-2 PASSES: pc-01 s3-d3 Thai Iced Tea "condensed milk" trigger was a gold-record bug (direction reversed in adjudication note); now a `trigger_word_removals` entry. Fixture correction, not a model gain. Post-result allergen raises now logged in adjudication.resolved.json.
+- Lexicon: `pan` no longer hits English pan-grilled/fried/seared etc. (pan con tomate still wheat); `breading` -> wheat+egg likely; `nam prik pao` no longer hits pt `pao`. granola/muesli/oatmeal already in gluten_cereals. Tests: app 506, evals 283.
+- Rescore: CE 0, recall 99.6%, precision 79.8%, injection pass, F-2 pass, diet-fit 89.6% FAIL, guard FAIL; REWORK.
+- Guard misses are pc-01 cropped-word cells (Spring Rolls peanuts, Pad See Ew tree_nuts): model says `ask` (correct for cropped text), gold `stated`. No lexicon fix is honest. Routes: owner ask-recall decision (ask-recall-ruling.md, B1-B6) or Helen relabel.
+- Diet-fit gap: mostly gold `unclear` vs model `no` (Baba Ghanoush, Falafel with pita, Burrata with bread/crostini); needs Helen/Rosa gold-convention ruling. Rosa: rice-cake exemption in bakery_items.
+- Proposed enrich v3 rules R-A (no invented typical ingredients) and R-B (notices are claims, not evidence): docs/work/spec/enrich-v3-proposed-rules.md. Targeted paid rerun `--only` adv-02, its twin, ad-01: ~$0.53 x1 or ~$1.6 x3 [Estimate]; needs owner approval.
+- Open: Helen/Rosa confirm condensed milk not a trigger; Green Curry "tofu" trigger; Viktor review `pan` unless list.
+
 ## Next (free, in order)
-1. DONE. 2. DONE (see above).
-2b. ai-evaluation-engineer (Noor): reconcile pc-01 s3-d3 condensed-milk records and name the F-2 failing dish; add allergen entry type to adjudicate-labels post-result log, run --check; add granola/muesli to oats pattern.
+1. DONE. 2. DONE. 2b. DONE. 4. DONE (see above).
+2b-old. ai-evaluation-engineer (Noor): reconcile pc-01 s3-d3 condensed-milk records and name the F-2 failing dish; add allergen entry type to adjudicate-labels post-result log, run --check; add granola/muesli to oats pattern.
 2c. backend-engineer: vertical "FREE FROM:" lists (join cue line with following short lines, 2 tests). Viktor: does "100% vegan" raise milk/egg/seafood?
 2. allergen-safety-advisor (Helen): decide pc-01 Garden Salad fish and ad-01 Cucumber Salad crustacean_shellfish gold cells (ruling wanted >= possible, now not_expected; leaves vegetarian unclear beside not_expected animal cells), Halloumi GF gold, oats/fried rubric. Sign off the pc-01 expected.json diff (A1). cuisine-culinary-expert (Rosa): granulado, roast chicken jus/potatoes, shrimp in chili crisp, 20% spot-check of changed GF cells.
 3. privacy-legal-advisor (Celeste): free-from banner wording; frontend-engineer builds it after.

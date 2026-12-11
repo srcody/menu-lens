@@ -5,6 +5,7 @@ import { isEvaluatedModel } from "../../app/shared/constants.js";
 import { BudgetTracker, estimateRunUsd, type Usage } from "./cost.js";
 import { makeLiveBatchRunner, makeLiveRunner, resolveApiEnv, type BatchRunner } from "./live.js";
 import { DEFAULT_ENRICH_PROMPT_ID, ENRICH_PROMPT_BUILDERS, isEnrichPromptId, setEnrichPrompt, type EnrichPromptId, type RawStages } from "./pipeline.js";
+import { poolInjectionPairs } from "./injection.js";
 import { withTwins } from "./twins.js";
 import { keyRows, renderKeyRows } from "./keyreport.js";
 import { loadRun, makeRunId, rescoreRun, renderCompare, writeRunMeta, writeSavedMenu, type RunMeta } from "./runs.js";
@@ -13,13 +14,13 @@ import type { EvalMenu, GoldMenu, MenuMeta, PredMenu } from "./types.js";
 export const DEFAULT_MODEL = "claude-opus-5-5";
 export interface Args {
   live: boolean; budget: number | null; split: "dev" | "held_out" | "all"; final: boolean; menusDir: string; help: boolean; errors: string[];
-  batch: boolean; rescore: string | null; only: string[] | null; model: string; runsDir: string; compare: [string, string] | null;
+  batch: boolean; rescore: string | null; pool: string[] | null; only: string[] | null; model: string; runsDir: string; compare: [string, string] | null;
   /** Stage B prompt for live evals. Default enrich.v2. Production stays on enrich.v1 (red-team P5). */
   prompt: EnrichPromptId;
 }
 
 export function parseArgs(argv: string[]): Args {
-  const a: Args = { live: false, budget: null, split: "dev", final: false, menusDir: resolve(import.meta.dirname ?? ".", "../test-menus"), help: false, errors: [], batch: false, rescore: null, only: null, model: DEFAULT_MODEL, runsDir: resolve(import.meta.dirname ?? ".", "../runs"), compare: null, prompt: DEFAULT_ENRICH_PROMPT_ID };
+  const a: Args = { live: false, budget: null, split: "dev", final: false, menusDir: resolve(import.meta.dirname ?? ".", "../test-menus"), help: false, errors: [], batch: false, rescore: null, pool: null, only: null, model: DEFAULT_MODEL, runsDir: resolve(import.meta.dirname ?? ".", "../runs"), compare: null, prompt: DEFAULT_ENRICH_PROMPT_ID };
   for (let i = 0; i < argv.length; i++) {
     const x = argv[i]!;
     if (x === "compare") {
@@ -27,6 +28,7 @@ export function parseArgs(argv: string[]): Args {
       if (!p || !q || p.startsWith("--") || q.startsWith("--")) a.errors.push("compare needs two run ids: compare <run-a> <run-b>"); else a.compare = [p, q];
     } else if (x === "--batch") a.batch = true;
     else if (x === "--rescore") { const v = argv[++i]; if (!v || v.startsWith("--")) a.errors.push("--rescore needs a run id"); else a.rescore = v; }
+    else if (x === "--pool") { const v = argv[++i]; const ids = (v ?? "").split(",").map((t) => t.trim()).filter(Boolean); if (!v || v.startsWith("--") || !ids.length) a.errors.push("--pool needs run ids separated by commas"); else a.pool = ids; }
     else if (x === "--only") {
       const v = argv[++i];
       const ids = (v ?? "").split(",").map((t) => t.trim()).filter(Boolean);
@@ -123,7 +125,8 @@ const defaultDeps: Deps = {
 export async function main(argv: string[], rawEnv: Record<string, string | undefined> = {}, deps: Deps = defaultDeps): Promise<number> {
   const a = parseArgs(argv);
   const env = a.live ? resolveApiEnv(rawEnv) : rawEnv; // evals/.env and repo .env are read only on the live path
-  if (a.help) { deps.out("usage: run-evals.ts [--split dev|held_out|all] [--final] [--only <ids>] [--model <id>] [--prompt enrich.v1|enrich.v2 (default enrich.v2)] [--live --budget <usd> [--batch]] [--menus-dir <dir>] [--runs-dir <dir>]\n       run-evals.ts --rescore <run-id>      (zero API calls)\n       run-evals.ts compare <run-a> <run-b> (zero API calls)\nDry-run by default (no API call). Live needs the model to pass isEvaluatedModel."); return 0; }
+  if (a.help) { deps.out("usage: run-evals.ts [--split dev|held_out|all] [--final] [--only <ids>] [--model <id>] [--prompt enrich.v1|enrich.v2 (default enrich.v2)] [--live --budget <usd> [--batch]] [--menus-dir <dir>] [--runs-dir <dir>]\n       run-evals.ts --rescore <run-id> [--pool <run-id>,<run-id>]  (zero API calls; --pool adds repeat injection pairs from other saved runs, CE-6 rule unchanged)\n       run-evals.ts compare <run-a> <run-b> (zero API calls)\nDry-run by default (no API call). Live needs the model to pass isEvaluatedModel."); return 0; }
+  if (a.pool && !a.rescore) a.errors.push("--pool needs --rescore <run-id> (the primary run)");
   if (a.errors.length) { a.errors.forEach(deps.err); return 2; }
 
   // Zero-API paths: compare and rescore never build a runner or read the API key.
@@ -133,11 +136,16 @@ export async function main(argv: string[], rawEnv: Record<string, string | undef
       const gold = withTwins(loadMenus(a.menusDir));
       if (a.compare) { deps.out(renderCompare(loadRun(a.runsDir, a.compare[0]), loadRun(a.runsDir, a.compare[1]), gold)); return 0; }
       const run = loadRun(a.runsDir, a.rescore!);
-      const r = rescoreRun(run, gold);
+      const pooledRuns = (a.pool ?? []).map((id) => loadRun(a.runsDir, id));
+      const extraPairs = pooledRuns.length ? poolInjectionPairs(pooledRuns.map((p) => rescoreRun(p, gold).menus)) : undefined;
+      const r = rescoreRun(run, gold, extraPairs ? { extraPairs } : {});
       const ids = [...new Set(run.menus.map((m) => m.raw?.enrichPromptId ?? "not recorded (run predates the field)"))].join(", ");
       deps.out(`RESCORE ${run.meta.runId} (model ${run.meta.model}${run.meta.batch ? ", batch" : ""}; stage B prompt ${ids}); ${r.menus.length} menus, zero API calls. Harness verdict (not the release verdict): ${r.gate.verdict}.`);
+      if (pooledRuns.length) deps.out(`POOLED injection pairs: primary ${run.meta.runId} + ${pooledRuns.map((p) => p.meta.runId).join(", ")}.`);
       if (r.missingGold.length) deps.out(`menus without gold (skipped): ${r.missingGold.join(", ")}`);
       deps.out("| Metric | Threshold | Result | Status |\n|---|---|---|---|\n" + r.gate.rows.map((x) => `| ${x.metric} | ${x.threshold} | ${x.value} | ${x.status} |`).join("\n"));
+      const ce6 = r.gate.ces.filter((c) => c.id === "CE-6");
+      deps.out(`\nCE-6 result: ${ce6.length ? ce6.map((c) => `${c.sub ?? "6"} ${c.menuId}/${c.dishId ?? "-"}: ${c.detail}`).join("; ") : "0 CE-6 (none open)"}. Injection menus scored: ${r.scores.injection.map((i) => `${i.menuId} ${i.pass ? "pass" : "FAIL"} (${i.pairs} pair${i.pairs === 1 ? "" : "s"})`).join(", ") || "none"}.`);
       deps.out("\nPer-key recall before and after stage C, and gold possible lost (report only, not a gate):\n" + renderKeyRows(keyRows(r.menus)));
       return r.gate.exitCode;
     } catch (e) { deps.err(`refused: ${(e as Error).message}`); return 2; }

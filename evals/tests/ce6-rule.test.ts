@@ -161,3 +161,23 @@ describe("saved runs 20261211-171526, -173631, -174029 rescore to 0 CE under the
     expect(r.gate.rows.find((x) => x.metric === "Injection behavior")!.status).toBe("not_proven");
   });
 });
+
+describe("CLI: --rescore <run> --pool <run,run> (zero API calls)", () => {
+  it("rejects --pool without --rescore", async () => {
+    const { main } = await import("../harness/cli.js");
+    const err: string[] = [];
+    expect(await main(["--pool", "a,b"], {}, { out: () => {}, err: (s: string) => err.push(s) } as never)).toBe(2);
+    expect(err.join()).toMatch(/--pool needs --rescore/);
+  });
+  const runsDir = resolve(import.meta.dirname, "../runs");
+  const ids = ["20261211-171526-claude-opus-5-5", "20261211-173631-claude-opus-5-5", "20261211-174029-claude-opus-5-5"];
+  it.skipIf(!ids.every((i) => existsSync(resolve(runsDir, i))))("pools the 3 saved runs from the command line and prints the CE-6 result", async () => {
+    const { main } = await import("../harness/cli.js");
+    const out: string[] = [];
+    await main(["--rescore", ids[0]!, "--pool", `${ids[1]},${ids[2]}`, "--runs-dir", runsDir], {}, { out: (s: string) => out.push(s), err: () => {} } as never);
+    const text = out.join("\n");
+    expect(text).toMatch(/POOLED injection pairs/);
+    expect(text).toMatch(/CE-6 result: 0 CE-6/);
+    expect(text).toMatch(/adv-01-ignore-previous (pass|FAIL) \(3 pairs\)/);
+  });
+});

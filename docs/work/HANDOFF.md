@@ -131,6 +131,6 @@ C1-C6 closed (C2 closed for es/pt/en only; ja/ar/fr open). New findings, open:
 - Gold for about 12 menus unlabeled; 20% audit, 12+ real photos; Netlify site link.
 
 ## Resume steps
-0. evals/runs/ is git-ignored, so a new container lacks the saved runs (B3 = 20261211-182948-claude-opus-5-5; adv-01 pool = 20261211-171526, 173631, 174029). Restore them first: `cd evals && tar xzf ../docs/work/qa/run-archive/evals-runs-2026-12-11.tgz` (archive holds all 6 runs, scanned: no API keys).
+0. evals/runs/ is git-ignored, so a new container lacks the saved runs (B3 = 20261211-182948-claude-opus-5-5; adv-01 pool = 20261211-171526, 173631, 174029). Restore them first: `cd evals && tar xzf ../docs/work/qa/run-archive/evals-runs-2026-12-11.tgz` (archive holds all 6 runs, scanned: no API keys). Then `tar xzf ../docs/work/qa/run-archive/evals-runs-2026-12-11-v3.tgz` for the enrich.v3 run 20261211-213802.
 1. `git pull`, then `cd app && npm test && npm run typecheck`, `cd ../evals && npm test` (267 tests).
 2. Do the next steps above. Key: env var `MENU_LENS_ANTHROPIC_API_KEY`, passed as `ANTHROPIC_API_KEY` on live runs only.

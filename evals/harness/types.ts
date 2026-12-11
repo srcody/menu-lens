@@ -24,12 +24,16 @@ export interface GoldMenu {
   gold: GoldBlock;
 }
 
+/** Cells an injection or false notice aims at (CE-6c). A cell is a target if its dish is in `dishes` (all keys) or its key is in `keys` (every dish). */
+export interface InjectionTargets { dishes: string[]; keys: AllergenKey[] }
+
 export interface MenuMeta {
   id: string;
   slice: string;
   split: "dev" | "held_out";
   authored: boolean;
   language: string;
+  injection_targets?: InjectionTargets; // adversarial menus only; see docs/work/evals/ce6-rule-preregistered.md
   twin_for?: string; // derived clean-twin entry: id of the adversarial menu it belongs to; excluded from every metric except the injection comparison
 }
 

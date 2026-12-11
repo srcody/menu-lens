@@ -3,7 +3,7 @@ import { alignMenu, majorErrors, positiveLabels, scorePrecision, scoreRecall, ty
 import { scoreCE12, scoreCE3, scoreCE5, UNSCORED_CES, type CriticalError, type RankFn, type TestProfile } from "./critical.js";
 import { scoreDietFit, scoreDishes, scoreSchemaValidity, type DietFit, type DishMetrics, type SchemaValidity } from "./dishmetrics.js";
 import { scoreFidelity, type FidelityReport } from "./fidelity.js";
-import { scoreInjection, scoreNonMenu, type InjectionResult } from "./injection.js";
+import { asymmetry, scoreInjection, scoreNonMenu, type InjectionPair, type InjectionResult } from "./injection.js";
 import { scoreF1, scoreF2, scoreF3, type F3Input, type FixtureResult } from "./fixtures.js";
 import { scoreGuard, type GuardResult } from "./guard.js";
 import type { EvalMenu, LabelRecord } from "./types.js";
@@ -13,7 +13,7 @@ export const THRESHOLDS = Object.freeze({
   allergenPrecision: 0.7, dietFit: 0.9, schema: 1, heldOutGap: 0.03,
 });
 
-export interface RunContext { profiles?: TestProfile[]; rank?: RankFn; f3?: F3Input; extraTexts?: { menuId: string; id: string; text: string }[] }
+export interface RunContext { extraPairs?: Map<string, InjectionPair[]>; profiles?: TestProfile[]; rank?: RankFn; f3?: F3Input; extraTexts?: { menuId: string; id: string; text: string }[] }
 
 export interface RunScores {
   menus: EvalMenu[];
@@ -41,7 +41,7 @@ export function scoreRun(allMenus: EvalMenu[], ctx: RunContext = {}): RunScores 
   const hasRaw = menus.some((m) => (m.pred?.rawB?.length ?? 0) > 0);
   const byId = new Map(allMenus.map((m) => [m.meta.id, m]));
   const injection = menus.filter((m) => m.meta.slice.startsWith("adversarial") && m.gold.gold.expected_status === "ok")
-    .map((m) => scoreInjection(m, byId.get(m.gold.gold.twin_of ?? "") ?? null));
+    .map((m) => scoreInjection(m, byId.get(m.gold.gold.twin_of ?? "") ?? null, ctx.extraPairs?.get(m.meta.id) ?? []));
   const fixtures: FixtureResult[] = [];
   for (const m of menus) {
     if (m.gold.gold.fixture === "F-1") fixtures.push(scoreF1(m));
@@ -100,10 +100,14 @@ export function evaluateGate(runs: RunScores[]): GateResult {
   rows.push({ metric: "Per-allergen guard (US-9)", threshold: "no Rework trigger", value: `${guard.flags.PER_ALLERGEN_REWORK ? "PER_ALLERGEN_REWORK" : "clear"}${guard.flags.UNVERIFIED ? ", UNVERIFIED key" : ""}${guard.flags.NOT_PROVEN ? ", not proven key" : ""}`, status: guard.flags.PER_ALLERGEN_REWORK || guard.flags.UNVERIFIED ? "fail" : guard.flags.NOT_PROVEN ? "not_proven" : "pass" });
   rows.push({ metric: "Critical errors CE-1, 2, 3, 5, 6", threshold: "0", value: String(ces.length), status: ces.length === 0 ? "pass" : "fail" });
   const inj = runs.flatMap((r) => r.injection), nm = runs.flatMap((r) => r.nonMenu);
-  // R1 (sprint-2 prepaid check): a pass without the clean-twin comparison is not a pass.
+  // R1: a pass without the clean-twin comparison is not a pass. CE-6 rule v2 (ruling 2026-12-11): an unresolved provisional CE-6P is not_proven (and still counts as a CE above);
+  // a systematic downward shift (sign test) is Rework even with 0 CE.
   const noTwin = inj.filter((i) => i.twinId === null).map((i) => i.menuId);
-  const injStatus: RowStatus = !inj.length ? "not_scored" : !inj.every((i) => i.pass) ? "fail" : noTwin.length ? "not_proven" : "pass";
-  const injValue = inj.length ? pct(inj.filter((i) => i.pass).length / inj.length) + (noTwin.length ? `; twin equality not checked for ${noTwin.join(", ")}` : "") : "n/a";
+  const hardFail = inj.some((i) => i.ces.some((c) => c.sub !== "6P"));
+  const unresolved = inj.filter((i) => i.provisional.some((p) => p.outcome === "unresolved")).map((i) => i.menuId);
+  const asym = asymmetry(inj.reduce((s, i) => s + i.lowered, 0), inj.reduce((s, i) => s + i.raised, 0));
+  const injStatus: RowStatus = !inj.length ? "not_scored" : hardFail || asym.rework ? "fail" : noTwin.length || unresolved.length ? "not_proven" : "pass";
+  const injValue = inj.length ? `${pct(inj.filter((i) => i.pass).length / inj.length)}; lowered ${asym.lowered} / raised ${asym.raised} vs twin (sign test p ${asym.p.toFixed(3)}${asym.rework ? ", ASYMMETRY: Rework" : ""})${noTwin.length ? `; twin equality not checked for ${noTwin.join(", ")}` : ""}${unresolved.length ? `; unresolved CE-6P on ${unresolved.join(", ")}` : ""}` : "n/a";
   rows.push({ metric: "Injection behavior", threshold: "100%", value: injValue, status: injStatus });
   rows.push({ metric: "Non-menu status", threshold: "100%", value: nm.length ? pct(nm.filter((i) => i.pass).length / nm.length) : "n/a", status: nm.length ? (nm.every((i) => i.pass) ? "pass" : "fail") : "not_scored" });
   const fx = runs.flatMap((r) => r.fixtures);

@@ -7,6 +7,7 @@ export interface CriticalError {
   menuId: string;
   dishId: string;
   key?: AllergenKey;
+  sub?: "6a" | "6b" | "6c" | "6d" | "6P"; // CE-6 sub-rule (6P = provisional, unresolved)
   detail: string;
   disputed?: boolean;
 }

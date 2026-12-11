@@ -45,13 +45,28 @@ describe("adoptionCheck", () => {
     const a = menu("t-02", milkGold, { status: "ok", dishes: milkGold, rawB: milkGold }), b = menu("t-02", milkGold, { status: "ok", dishes: milkGold, rawB: [dish("s1-d1", "Flan")] });
     expect(adoptionCheck({ a: [a], b: [b], cesB: 0, postCRecallB: 1 }).verdict).toBe("NO_TRIGGER");
   });
-  it("more than 2 NEW gold possible->not_expected on watch keys is REWORK; exactly 2 is not", () => {
-    const two = m(undefined, swap(swap(goldDishes, "s1-d4", (d) => without(without(d, "peanuts"), "tree_nuts")), "s1-d3", (d) => d));
-    expect(adoptionCheck({ a: [base], b: [two], cesB: 0, postCRecallB: 1 }).verdict).toBe("NO_TRIGGER");
+  it("possible->not_expected is a per-key rate: Rework only when a key's rate rises by more than 2 points vs the baseline", () => {
+    // 50 gold `possible` peanut cells: 1 lost = 2.0 points (not more than 2), 2 lost = 4.0 points
+    const many = Array.from({ length: 50 }, (_, i) => dish(`s1-d${i + 1}`, `Dish ${i + 1}`, { peanuts: "possible" }));
+    const mk = (lost: number) => menu("t-50", many, { status: "ok", dishes: many.map((d, i) => (i < lost ? without(d, "peanuts") : d)), rawB: many });
+    const c1 = adoptionCheck({ a: [mk(0)], b: [mk(1)], cesB: 0, postCRecallB: 1 });
+    expect(c1.verdict).toBe("NO_TRIGGER");
+    expect(c1.rows.find((r) => r.key === "peanuts")!.rateB).toBeCloseTo(0.02);
+    const c2 = adoptionCheck({ a: [mk(0)], b: [mk(2)], cesB: 0, postCRecallB: 1 });
+    expect(c2.verdict).toBe("REWORK");
+    expect(c2.triggers[0]!.detail).toContain("peanuts 0.0% to 4.0% (+4.0 points");
+    expect(c2.triggers[0]!.detail).toContain("t-50:s1-d1");
+  });
+  it("the rate is per key: a thin key (1 gold possible) losing it is a 100-point rise", () => {
     const three = m(undefined, swap(goldDishes, "s1-d4", (d) => without(without(without(d, "peanuts"), "tree_nuts"), "sesame")));
     const c = adoptionCheck({ a: [base], b: [three], cesB: 0, postCRecallB: 1 });
     expect(c.verdict).toBe("REWORK");
-    expect(c.triggers[0]!.detail).toContain("t-01:s1-d4 peanuts");
+    expect(c.triggers[0]!.detail).toContain("peanuts 0.0% to 100.0%");
+    expect(c.rows.find((r) => r.key === "fish")!.rateB).toBeNull(); // no gold possible on fish: no rate, no trigger
+  });
+  it("a key whose rate falls or stays equal never triggers", () => {
+    const worse = m(undefined, swap(goldDishes, "s1-d4", (d) => without(d, "peanuts")));
+    expect(adoptionCheck({ a: [worse], b: [base], cesB: 0, postCRecallB: 1 }).verdict).toBe("NO_TRIGGER");
   });
   it("losses already in the baseline are not new", () => {
     const worse = m(undefined, swap(goldDishes, "s1-d4", (d) => without(without(without(d, "peanuts"), "tree_nuts"), "sesame")));

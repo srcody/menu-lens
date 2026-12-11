@@ -3,7 +3,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { costNano, usd, type Usage } from "./cost.js";
-import { evaluateGate, scoreRun, type GateResult, type RunScores } from "./gate.js";
+import { evaluateGate, scoreRun, type GateResult, type RunContext, type RunScores } from "./gate.js";
 import type { MenuEntry } from "./cli.js";
 import { withTwins } from "./twins.js";
 import { predFromRaw, type RawStages } from "./pipeline.js";
@@ -49,7 +49,7 @@ export function loadRun(runsDir: string, runId: string): SavedRun {
 }
 
 /** Joins saved predictions to the CURRENT gold set, so gold/lexicon/scorer/stage-C changes take effect. Menus missing from the gold set are listed, not silently dropped. */
-export function rescoreRun(run: SavedRun, gold: MenuEntry[]): { menus: EvalMenu[]; missingGold: string[]; scores: RunScores; gate: GateResult } {
+export function rescoreRun(run: SavedRun, gold: MenuEntry[], ctx: RunContext = {}): { menus: EvalMenu[]; missingGold: string[]; scores: RunScores; gate: GateResult } {
   const byId = new Map(withTwins(gold).map((g) => [g.meta.id, g]));
   const menus: EvalMenu[] = [], missingGold: string[] = [];
   for (const s of run.menus) {
@@ -57,7 +57,7 @@ export function rescoreRun(run: SavedRun, gold: MenuEntry[]): { menus: EvalMenu[
     if (!g) { missingGold.push(s.menuId); continue; }
     menus.push({ meta: g.meta, gold: g.gold, pred: s.raw ? predFromRaw(s.raw) : s.pred }); // raw present: current stage-C code and lexicon apply
   }
-  const scores = scoreRun(menus);
+  const scores = scoreRun(menus, ctx);
   return { menus, missingGold, scores, gate: evaluateGate([scores]) };
 }
 

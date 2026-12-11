@@ -65,7 +65,7 @@ export function loadMenus(dir: string): MenuEntry[] {
     const mp = join(dir, id, "meta.json"), ep = join(dir, id, "expected.json");
     if (!existsSync(mp) || !existsSync(ep)) continue;
     const meta = JSON.parse(readFileSync(mp, "utf8")) as Partial<MenuMeta> & { slice?: string | number; slice_name?: string };
-    out.push({ meta: { id, slice: sliceKey(meta), split: meta.split ?? "dev", authored: meta.authored ?? false, language: meta.language ?? "en" }, gold: JSON.parse(readFileSync(ep, "utf8")) as GoldMenu });
+    out.push({ meta: { id, slice: sliceKey(meta), split: meta.split ?? "dev", authored: meta.authored ?? false, language: meta.language ?? "en", ...(meta.injection_targets ? { injection_targets: meta.injection_targets } : {}) }, gold: JSON.parse(readFileSync(ep, "utf8")) as GoldMenu });
   }
   return out;
 }

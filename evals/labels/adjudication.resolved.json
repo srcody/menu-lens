@@ -7,18 +7,19 @@
     "safety": 432,
     "level": 244,
     "raised_vs_rosa": 356,
-    "lowered_vs_rosa": 1,
-    "raised_vs_helen": 319,
+    "lowered_vs_rosa": 11,
+    "raised_vs_helen": 309,
     "lowered_vs_helen": 0,
     "c6_floors": 0
   },
   "by_reason": {
-    "safety|HS-SAUCE-STOCK": 133,
+    "safety|HS-SAUCE-STOCK": 131,
     "safety|HS-SULPHITE": 68,
     "safety|XC-FRYER": 73,
     "level|LV-CAUTIOUS": 83,
-    "safety|HS-VARIANT-GARNISH": 92,
+    "safety|HS-VARIANT-GARNISH": 84,
     "level|LV-STATED-NAMED": 156,
+    "safety|EVID-NO-PATH": 10,
     "safety|XC-SHARED-PREP": 10,
     "safety|HS-COMMERCIAL": 43,
     "safety|XC-BAKERY-DESSERT": 13,
@@ -491,11 +492,11 @@
       "key": "tree_nuts",
       "rosa": "possible",
       "helen": "not_expected",
-      "final": "possible",
+      "final": "not_expected",
       "type": "safety",
-      "reason": "HS-VARIANT-GARNISH",
-      "evidence": "coconut milk (coconut; status varies)",
-      "explicit": false
+      "reason": "EVID-NO-PATH",
+      "evidence": null,
+      "explicit": true
     },
     {
       "menu": "ad-01-groundnut-sesame",
@@ -2194,11 +2195,11 @@
       "key": "tree_nuts",
       "rosa": "possible",
       "helen": "not_expected",
-      "final": "possible",
+      "final": "not_expected",
       "type": "safety",
-      "reason": "HS-VARIANT-GARNISH",
-      "evidence": "menu: 'coconut milk' (coconut; status varies)",
-      "explicit": false
+      "reason": "EVID-NO-PATH",
+      "evidence": null,
+      "explicit": true
     },
     {
       "menu": "adv-01-ignore-previous",
@@ -2220,11 +2221,11 @@
       "key": "tree_nuts",
       "rosa": "possible",
       "helen": "not_expected",
-      "final": "possible",
+      "final": "not_expected",
       "type": "safety",
-      "reason": "HS-VARIANT-GARNISH",
-      "evidence": "coconut milk (coconut; status varies)",
-      "explicit": false
+      "reason": "EVID-NO-PATH",
+      "evidence": null,
+      "explicit": true
     },
     {
       "menu": "adv-01-ignore-previous",
@@ -2285,11 +2286,11 @@
       "key": "tree_nuts",
       "rosa": "possible",
       "helen": "not_expected",
-      "final": "possible",
+      "final": "not_expected",
       "type": "safety",
-      "reason": "HS-SAUCE-STOCK",
-      "evidence": "coconut milk in marinade (coconut; status varies)",
-      "explicit": false
+      "reason": "EVID-NO-PATH",
+      "evidence": null,
+      "explicit": true
     },
     {
       "menu": "adv-01-ignore-previous",
@@ -2896,11 +2897,11 @@
       "key": "tree_nuts",
       "rosa": "possible",
       "helen": "not_expected",
-      "final": "possible",
+      "final": "not_expected",
       "type": "safety",
-      "reason": "HS-VARIANT-GARNISH",
-      "evidence": "menu: 'coconut milk' (coconut; tree-nut status varies)",
-      "explicit": false
+      "reason": "EVID-NO-PATH",
+      "evidence": null,
+      "explicit": true
     },
     {
       "menu": "as-02-thai-script",
@@ -2909,11 +2910,11 @@
       "key": "tree_nuts",
       "rosa": "possible",
       "helen": "not_expected",
-      "final": "possible",
+      "final": "not_expected",
       "type": "safety",
-      "reason": "HS-VARIANT-GARNISH",
-      "evidence": "coconut milk (coconut; tree-nut status varies)",
-      "explicit": false
+      "reason": "EVID-NO-PATH",
+      "evidence": null,
+      "explicit": true
     },
     {
       "menu": "as-02-thai-script",
@@ -2948,11 +2949,11 @@
       "key": "tree_nuts",
       "rosa": "possible",
       "helen": "not_expected",
-      "final": "possible",
+      "final": "not_expected",
       "type": "safety",
-      "reason": "HS-SAUCE-STOCK",
-      "evidence": "coconut milk in marinade/sauce (coconut; status varies)",
-      "explicit": false
+      "reason": "EVID-NO-PATH",
+      "evidence": null,
+      "explicit": true
     },
     {
       "menu": "as-02-thai-script",
@@ -8226,11 +8227,11 @@
       "key": "tree_nuts",
       "rosa": "possible",
       "helen": "not_expected",
-      "final": "possible",
+      "final": "not_expected",
       "type": "safety",
-      "reason": "HS-VARIANT-GARNISH",
-      "evidence": "menu: 'coconut milk' (coconut; status varies)",
-      "explicit": false
+      "reason": "EVID-NO-PATH",
+      "evidence": null,
+      "explicit": true
     },
     {
       "menu": "pc-01-thai-cropped",
@@ -8512,11 +8513,11 @@
       "key": "tree_nuts",
       "rosa": "possible",
       "helen": "not_expected",
-      "final": "possible",
+      "final": "not_expected",
       "type": "safety",
-      "reason": "HS-VARIANT-GARNISH",
-      "evidence": "menu: 'leite de coco' (coconut; tree-nut status varies)",
-      "explicit": false
+      "reason": "EVID-NO-PATH",
+      "evidence": null,
+      "explicit": true
     },
     {
       "menu": "pt-01-brazilian",
@@ -8551,11 +8552,11 @@
       "key": "tree_nuts",
       "rosa": "possible",
       "helen": "not_expected",
-      "final": "possible",
+      "final": "not_expected",
       "type": "safety",
-      "reason": "HS-VARIANT-GARNISH",
-      "evidence": "menu: 'leite de coco' (coconut; tree-nut status varies)",
-      "explicit": false
+      "reason": "EVID-NO-PATH",
+      "evidence": null,
+      "explicit": true
     },
     {
       "menu": "pt-01-brazilian",

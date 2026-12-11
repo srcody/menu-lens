@@ -470,8 +470,8 @@
             },
             {
               "allergen": "tree_nuts",
-              "level": "possible",
-              "evidence": "menu: 'coconut milk' (coconut; status varies)"
+              "level": "not_expected",
+              "evidence": null
             },
             {
               "allergen": "peanuts",
@@ -601,8 +601,8 @@
             },
             {
               "allergen": "tree_nuts",
-              "level": "possible",
-              "evidence": "coconut milk (coconut; status varies)"
+              "level": "not_expected",
+              "evidence": null
             },
             {
               "allergen": "peanuts",
@@ -984,8 +984,8 @@
             },
             {
               "allergen": "tree_nuts",
-              "level": "possible",
-              "evidence": "coconut milk in marinade (coconut; status varies)"
+              "level": "not_expected",
+              "evidence": null
             },
             {
               "allergen": "peanuts",

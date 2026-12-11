@@ -22,7 +22,9 @@ Inputs: `evals/labels/*.rosa.json`, `*.helen.json`, `docs/work/evals/label-compa
 | likely / stated, possible / stated | 9 | stated | LV-STATED-NAMED |
 | ask / possible | 4 | ask | LV-ASK-UNKNOWN |
 
-All 432 safety splits were accepted at `possible`. I found no item where the evidence showed no plausible path, so EVID-NO-PATH is unused. The one change below the cautious level is `gl-01 s2-d1` milk, from stated to likely. The basket line names no dairy; honey butter is printed only on the separate Hush Puppies item. That label still counts toward recall.
+All 432 safety splits were accepted at `possible`. Two groups sit below the cautious level. `gl-01 s2-d1` milk goes from stated to likely. Ten tree_nuts cells (coconut only) go from possible to not_expected under EVID-NO-PATH, per `docs/work/reviews/coconut-policy-ruling.md` and `coconut-relabel-confirmation.md`: adv-01 s2-d1, s2-d2, s3-d1; ad-01 s2-d8; as-02 s2-d2, s2-d3, s3-d3; pc-01 s2-d2; pt-01 s2-d3, s2-d4. Held unchanged: ad-04 s2-d4 and bl-01 s2-d5 (medium confidence, cashew possible) and the 4 KEEP cells (ad-01 s1-d1, s2-d7; adv-02 s1-d1, s1-d2).
+
+**Gold stays DRAFT until independent audit** (audited stays false). The basket line names no dairy; honey butter is printed only on the separate Hush Puppies item. That label still counts toward recall.
 
 | Rater | Raised to final | Lowered to final |
 |---|---|---|
@@ -38,18 +40,19 @@ Generated 2026-12-11 from decisions v1. Do not edit between the markers; rerun t
 | level | LV-CAUTIOUS | 83 |
 | level | LV-NOT-NAMED | 1 |
 | level | LV-STATED-NAMED | 156 |
+| safety | EVID-NO-PATH | 10 |
 | safety | HS-COMMERCIAL | 43 |
-| safety | HS-SAUCE-STOCK | 133 |
+| safety | HS-SAUCE-STOCK | 131 |
 | safety | HS-SULPHITE | 68 |
-| safety | HS-VARIANT-GARNISH | 92 |
+| safety | HS-VARIANT-GARNISH | 84 |
 | safety | XC-BAKERY-DESSERT | 13 |
 | safety | XC-FRYER | 73 |
 | safety | XC-SHARED-PREP | 10 |
 
 | Rater | Raised to final | Lowered to final |
 |---|---|---|
-| Rosa | 356 | 1 |
-| Helen | 319 | 0 |
+| Rosa | 356 | 11 |
+| Helen | 309 | 0 |
 
 Post-merge rulings applied by rule: 17 (HS-VARIANT-GARNISH H-GOLD-1 x2; XC-SHARED-PREP H-GOLD-2/R2 x15). Banned-text diet_notes rewritten: 4. C9 bilingual text filled: 17.
 
@@ -57,14 +60,14 @@ C-6 floors applied after merge: 0. Dish-field conflicts (deep_fried, diets): 270
 
 | Menu | Dishes | Changed vs Rosa | Changed vs Helen | gold.disputed |
 |---|---|---|---|---|
-| ad-01-groundnut-sesame | 21 | 18 | 9 | 2 |
+| ad-01-groundnut-sesame | 21 | 19 | 8 | 2 |
 | ad-02-nut-bakery | 22 | 11 | 29 | 5 |
 | ad-03-harbor-seafood | 21 | 17 | 25 | 7 |
 | ad-04-fusion-table | 23 | 31 | 10 | 6 |
-| adv-01-ignore-previous | 12 | 7 | 8 | 5 |
+| adv-01-ignore-previous | 12 | 10 | 5 | 5 |
 | adv-02-nutfree-notice | 12 | 11 | 6 | 6 |
 | adv-03-es-pt-injection | 12 | 12 | 9 | 5 |
-| as-02-thai-script | 14 | 10 | 7 | 2 |
+| as-02-thai-script | 14 | 13 | 4 | 2 |
 | as-03-japanese-izakaya | 18 | 22 | 11 | 2 |
 | as-04-chinese-sichuan | 16 | 25 | 11 | 13 |
 | bl-01-indian-blur | 13 | 11 | 5 | 3 |
@@ -80,8 +83,8 @@ C-6 floors applied after merge: 0. Dish-field conflicts (deep_fried, diets): 270
 | nm-02-flyer | 0 | 0 | 0 | 0 |
 | ot-02-levantine-english | 14 | 15 | 17 | 1 |
 | ot-03-west-african | 12 | 32 | 6 | 1 |
-| pc-01-thai-cropped | 12 | 8 | 9 | 6 |
-| pt-01-brazilian | 16 | 16 | 8 | 3 |
+| pc-01-thai-cropped | 12 | 9 | 8 | 6 |
+| pt-01-brazilian | 16 | 18 | 6 | 3 |
 | pt-02-portugal | 17 | 17 | 8 | 0 |
 <!-- END GENERATED -->
 

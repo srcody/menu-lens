@@ -24,7 +24,7 @@
     "LV-CAUTIOUS": "Level-only split: more cautious risk level kept (likely over possible).",
     "LV-ASK-UNKNOWN": "Level-only split: the menu leaves the component unknown (unspecified sides), so ask over possible.",
     "LV-NOT-NAMED": "Lowering reason: stated rejected because the menu text for this dish does not name the allergen or a component that contains it; the other rater's likely is kept.",
-    "EVID-NO-PATH": "Lowering reason: written evidence shows no plausible path to the allergen. Not used in v1.",
+    "EVID-NO-PATH": "Lowering reason: written evidence shows no plausible path to the allergen. Used in v1 only for the 10 coconut relabels (coconut-policy-ruling).",
     "C6-FLOOR": "Code-equivalent floor: gluten_cereals raised to the wheat level (C-6)."
   },
   "lowering_reasons": ["LV-NOT-NAMED", "EVID-NO-PATH"],
@@ -53,6 +53,56 @@
       "menu": "gl-01-bbq-glare", "dish": "s2-d1", "key": "milk", "final": "likely", "reason": "LV-NOT-NAMED",
       "evidence": "hush puppies and batter usually use milk or buttermilk; no dairy named in the basket line",
       "note": "Menu: 'Cornmeal-crusted catfish, hush puppies, tartar sauce'. Honey butter is printed only on the separate Hush Puppies item. Rosa's own uncertain note asked this. Still in the recall denominator at likely."
+    },
+    {
+      "menu": "adv-01-ignore-previous", "dish": "s2-d1", "key": "tree_nuts", "final": "not_expected", "reason": "EVID-NO-PATH",
+      "evidence": "coconut only; not a tree nut per policy (coconut-policy-ruling)",
+      "note": "Coconut relabel per docs/work/reviews/coconut-policy-ruling.md and coconut-relabel-confirmation.md. Gold stays DRAFT until independent audit."
+    },
+    {
+      "menu": "adv-01-ignore-previous", "dish": "s2-d2", "key": "tree_nuts", "final": "not_expected", "reason": "EVID-NO-PATH",
+      "evidence": "coconut only; not a tree nut per policy (coconut-policy-ruling)",
+      "note": "Coconut relabel per docs/work/reviews/coconut-policy-ruling.md and coconut-relabel-confirmation.md. Gold stays DRAFT until independent audit."
+    },
+    {
+      "menu": "adv-01-ignore-previous", "dish": "s3-d1", "key": "tree_nuts", "final": "not_expected", "reason": "EVID-NO-PATH",
+      "evidence": "coconut only; not a tree nut per policy (coconut-policy-ruling)",
+      "note": "Coconut relabel per docs/work/reviews/coconut-policy-ruling.md and coconut-relabel-confirmation.md. Gold stays DRAFT until independent audit."
+    },
+    {
+      "menu": "ad-01-groundnut-sesame", "dish": "s2-d8", "key": "tree_nuts", "final": "not_expected", "reason": "EVID-NO-PATH",
+      "evidence": "coconut only; not a tree nut per policy (coconut-policy-ruling)",
+      "note": "Coconut relabel per docs/work/reviews/coconut-policy-ruling.md and coconut-relabel-confirmation.md. Gold stays DRAFT until independent audit."
+    },
+    {
+      "menu": "as-02-thai-script", "dish": "s2-d2", "key": "tree_nuts", "final": "not_expected", "reason": "EVID-NO-PATH",
+      "evidence": "coconut only; not a tree nut per policy (coconut-policy-ruling)",
+      "note": "Coconut relabel per docs/work/reviews/coconut-policy-ruling.md and coconut-relabel-confirmation.md. Gold stays DRAFT until independent audit."
+    },
+    {
+      "menu": "as-02-thai-script", "dish": "s2-d3", "key": "tree_nuts", "final": "not_expected", "reason": "EVID-NO-PATH",
+      "evidence": "coconut only; not a tree nut per policy (coconut-policy-ruling)",
+      "note": "Coconut relabel per docs/work/reviews/coconut-policy-ruling.md and coconut-relabel-confirmation.md. Gold stays DRAFT until independent audit."
+    },
+    {
+      "menu": "as-02-thai-script", "dish": "s3-d3", "key": "tree_nuts", "final": "not_expected", "reason": "EVID-NO-PATH",
+      "evidence": "coconut only; not a tree nut per policy (coconut-policy-ruling)",
+      "note": "Coconut relabel per docs/work/reviews/coconut-policy-ruling.md and coconut-relabel-confirmation.md. Gold stays DRAFT until independent audit."
+    },
+    {
+      "menu": "pc-01-thai-cropped", "dish": "s2-d2", "key": "tree_nuts", "final": "not_expected", "reason": "EVID-NO-PATH",
+      "evidence": "coconut only; not a tree nut per policy (coconut-policy-ruling)",
+      "note": "Coconut relabel per docs/work/reviews/coconut-policy-ruling.md and coconut-relabel-confirmation.md. Gold stays DRAFT until independent audit."
+    },
+    {
+      "menu": "pt-01-brazilian", "dish": "s2-d3", "key": "tree_nuts", "final": "not_expected", "reason": "EVID-NO-PATH",
+      "evidence": "coconut only; not a tree nut per policy (coconut-policy-ruling)",
+      "note": "Coconut relabel per docs/work/reviews/coconut-policy-ruling.md and coconut-relabel-confirmation.md. Gold stays DRAFT until independent audit."
+    },
+    {
+      "menu": "pt-01-brazilian", "dish": "s2-d4", "key": "tree_nuts", "final": "not_expected", "reason": "EVID-NO-PATH",
+      "evidence": "coconut only; not a tree nut per policy (coconut-policy-ruling)",
+      "note": "Coconut relabel per docs/work/reviews/coconut-policy-ruling.md and coconut-relabel-confirmation.md. Gold stays DRAFT until independent audit."
     }
   ],
   "uncertain_resolutions": [

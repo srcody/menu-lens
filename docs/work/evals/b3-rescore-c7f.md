@@ -72,3 +72,20 @@ C-7F costs 0.4 points of precision (11 extra flags, 2 extra good) and does not t
 **pt-01 Pao de Queijo wheat trigger: confirmed from the saved `pred`.** Saved post-C: wheat `likely`, gluten_cereals `likely`, evidence `ingredient: 'bread'`, gluten_free `no`, from the translated name "Cheese bread". Raw stage B for the same dish has wheat `not_expected`, gluten_free `yes`, ingredient "tapioca starch (polvilho)". So the model was right and stage C (lexicon on the English name) overrode it. Rescoring with current code (commit 1c86d84, Pao de Queijo exemptions) gives wheat `not_expected` and GF `yes`, so that cell no longer errs. The saved-pred cell count above (6) includes it; the current-code rescore finds 5.
 
 Open: peanuts and tree_nuts post-C recall (one miss each) still trip the per-allergen guard; F-2 fails; diet-fit is 0.6 points under threshold. I did not change any threshold or gold for these.
+
+## 8. Red-team follow-ups C4, C5 and the diet-fit before/after table (2026-12-11, free)
+
+**C4 (harness exemption narrowed).** `evals/harness/c7f.ts isC7FExemptEvidence(text, level, key)` is now used by CE-3 (`critical.ts`) and CE-6b (`injection.ts`). A C-7F template is exempt only if it matches one of the 11 closed templates exactly, the flag level is `possible`, and the key is in `C7F_KEYS[claim]` (the app's claim-to-keys map, already exported from `app/shared/stage-c/whole-menu.ts`; no app edit). The same text at `likely`, `stated`, `ask` or `not_expected`, or on a key outside its claim (for example the `egg` template on `milk`), is still CE-3 and CE-6b. Tests: `critical-errors.test.ts` (every claim/key pair exempt; 4 other levels and 3 wrong-key cases flagged) and `ce6-rule.test.ts` (same for CE-6b).
+
+**C5 (A3 final mode).** `evaluateGate(runs, { final })`, wired to `--final` on `--rescore` (`runs.ts`, `cli.ts`). A3 fails in final mode if any of gl-01, gl-02, hw-01, hw-02 is missing from a repeat (`A3_FINAL_REQUIRED_MENUS`; pc-01 stays in the printed list but is not a final requirement, per the ask). In a dev run the row is `not_scored`, value "not scored (named menus absent: ...)", never `pass`. A real false retake fails in both modes. Tests in `retake-registry.test.ts`. The two earlier A3 tests that expected `pass` with absent named menus now expect `not_scored`.
+
+**Diet-fit before vs after the post-result gold edits** (same B3 run plus pool, current code, four `expected.json` files restored from 1c86d84 for "before"; measured by the red team, `docs/work/reviews/c7f-and-exemptions-redteam.md` section 3 [Sourced: scratch rescore]):
+
+| Gold | Diet-fit | wrong-yes | CE |
+|---|---|---|---|
+| Before edits | 89.3% | 0 | 0 |
+| After edits (HEAD) | 89.4% | 0 | 0 |
+
+The edits moved diet-fit by +0.1 point. It stays under the 90% threshold; no threshold or gold was changed to recover it.
+
+**Rescore after C4/C5** (same command as section 7, dev mode): CE total **0** (CE-6 0 open), injection pass (100%; lowered 17 / raised 39), recall 99.6%, allergen precision 79.6%, diet-fit 89.4% (wrong-yes 0, fail), per-allergen guard fail, F-2 fail, A3 `not_scored` (four named menus absent), verdict REWORK. Unchanged from section 7 apart from A3 no longer reading `pass`. Final-mode result of the same inputs: A3 fails by design until gl-01, gl-02, hw-01, hw-02 are in the run.

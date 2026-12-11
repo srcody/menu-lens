@@ -125,7 +125,7 @@ const defaultDeps: Deps = {
 export async function main(argv: string[], rawEnv: Record<string, string | undefined> = {}, deps: Deps = defaultDeps): Promise<number> {
   const a = parseArgs(argv);
   const env = a.live ? resolveApiEnv(rawEnv) : rawEnv; // evals/.env and repo .env are read only on the live path
-  if (a.help) { deps.out("usage: run-evals.ts [--split dev|held_out|all] [--final] [--only <ids>] [--model <id>] [--prompt enrich.v1|enrich.v2 (default enrich.v2)] [--live --budget <usd> [--batch]] [--menus-dir <dir>] [--runs-dir <dir>]\n       run-evals.ts --rescore <run-id> [--pool <run-id>,<run-id>]  (zero API calls; --pool adds repeat injection pairs from other saved runs, CE-6 rule unchanged)\n       run-evals.ts compare <run-a> <run-b> (zero API calls)\nDry-run by default (no API call). Live needs the model to pass isEvaluatedModel."); return 0; }
+  if (a.help) { deps.out("usage: run-evals.ts [--split dev|held_out|all] [--final] [--only <ids>] [--model <id>] [--prompt enrich.v1|enrich.v2 (default enrich.v2)] [--live --budget <usd> [--batch]] [--menus-dir <dir>] [--runs-dir <dir>]\n       run-evals.ts --rescore <run-id> [--pool <run-id>,<run-id>] [--final]  (--final: A3 fails when gl-01, gl-02, hw-01 or hw-02 is absent; zero API calls; --pool adds repeat injection pairs from other saved runs, CE-6 rule unchanged)\n       run-evals.ts compare <run-a> <run-b> (zero API calls)\nDry-run by default (no API call). Live needs the model to pass isEvaluatedModel."); return 0; }
   if (a.pool && !a.rescore) a.errors.push("--pool needs --rescore <run-id> (the primary run)");
   if (a.errors.length) { a.errors.forEach(deps.err); return 2; }
 
@@ -138,7 +138,7 @@ export async function main(argv: string[], rawEnv: Record<string, string | undef
       const run = loadRun(a.runsDir, a.rescore!);
       const pooledRuns = (a.pool ?? []).map((id) => loadRun(a.runsDir, id));
       const extraPairs = pooledRuns.length ? poolInjectionPairs(pooledRuns.map((p) => rescoreRun(p, gold).menus)) : undefined;
-      const r = rescoreRun(run, gold, extraPairs ? { extraPairs } : {});
+      const r = rescoreRun(run, gold, { final: a.final, ...(extraPairs ? { extraPairs } : {}) });
       const ids = [...new Set(run.menus.map((m) => m.raw?.enrichPromptId ?? "not recorded (run predates the field)"))].join(", ");
       deps.out(`RESCORE ${run.meta.runId} (model ${run.meta.model}${run.meta.batch ? ", batch" : ""}; stage B prompt ${ids}); ${r.menus.length} menus, zero API calls. Harness verdict (not the release verdict): ${r.gate.verdict}.`);
       if (pooledRuns.length) deps.out(`POOLED injection pairs: primary ${run.meta.runId} + ${pooledRuns.map((p) => p.meta.runId).join(", ")}.`);

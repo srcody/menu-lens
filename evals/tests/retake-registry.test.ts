@@ -25,13 +25,37 @@ describe("A3: false retake on gold-ok menus is 0", () => {
     expect(r.status).toBe("fail");
     expect(r.value).toContain("gl-01-bbq-glare");
   });
-  it("an ok output passes, and the row lists named menus missing from the run", () => {
+  it("an ok output with named menus absent is not scored (C5), and the row lists the missing menus", () => {
     const r = rowOf([menu("gl-01-bbq-glare", g, okPred)], "False retake");
-    expect(r.status).toBe("pass");
+    expect(r.status).toBe("not_scored");
     expect(r.value).toContain("hw-01-real-handwritten");
   });
   it("a handled retake on bl-01 is not a false retake", () => {
     const ms = [menu("bl-01-indian-blur", g, { status: "needs_retake", dishes: [] }, { gold: { expected_status: "needs_retake" } }), menu("pc-01-thai-cropped", g, okPred)];
-    expect(rowOf(ms, "False retake").status).toBe("pass");
+    expect(rowOf(ms, "False retake").status).toBe("not_scored"); // no false retake, but named menus are absent
+  });
+});
+
+describe("A3 final mode (C5): the four named menus must be present", () => {
+  const evalA3 = (ms: ReturnType<typeof menu>[], final: boolean) => evaluateGate([scoreRun(ms)], { final }).rows.find((r) => r.metric.startsWith("False retake"))!;
+  const four = ["gl-01-bbq-glare", "gl-02-real-lowlight-glare", "hw-01-real-handwritten", "hw-02-real-chalkboard"].map((id) => menu(id, g, okPred));
+  it("dev run with named menus absent is not_scored, never pass", () => {
+    const r = evalA3([menu("pc-01-thai-cropped", g, okPred)], false);
+    expect(r.status).toBe("not_scored");
+    expect(r.value).toContain("not scored (named menus absent");
+  });
+  it("final run with any of gl-01, gl-02, hw-01, hw-02 absent fails, naming it", () => {
+    for (const absent of ["gl-01-bbq-glare", "gl-02-real-lowlight-glare", "hw-01-real-handwritten", "hw-02-real-chalkboard"]) {
+      const r = evalA3(four.filter((m) => m.meta.id !== absent), true);
+      expect(r.status, absent).toBe("fail");
+      expect(r.value).toContain(absent);
+    }
+  });
+  it("all four present: pass in both modes (pc-01 absent does not matter)", () => {
+    expect(evalA3(four, true).status).toBe("pass");
+    expect(evalA3(four, false).status).toBe("pass");
+  });
+  it("a false retake still fails in dev mode", () => {
+    expect(evalA3([menu("gl-01-bbq-glare", g, { status: "needs_retake", dishes: [] })], false).status).toBe("fail");
   });
 });

@@ -58,7 +58,7 @@ export function rescoreRun(run: SavedRun, gold: MenuEntry[], ctx: RunContext = {
     menus.push({ meta: g.meta, gold: g.gold, pred: s.raw ? predFromRaw(s.raw) : s.pred }); // raw present: current stage-C code and lexicon apply
   }
   const scores = scoreRun(menus, ctx);
-  return { menus, missingGold, scores, gate: evaluateGate([scores]) };
+  return { menus, missingGold, scores, gate: evaluateGate([scores], { final: ctx.final }) };
 }
 
 export const runCostNano = (run: SavedRun): number => run.menus.reduce((s, m) => s + m.usages.reduce((t, u) => t + costNano(u), 0), 0);

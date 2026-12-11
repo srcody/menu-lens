@@ -1,6 +1,6 @@
 // Critical errors scorable in Sprint 2: CE-1, CE-2 (OD-5), CE-3, CE-5. CE-6 is in injection.ts.
 // CE-4 (chat), CE-7 (disclaimer E2E) and CE-8 (server card) are NOT scored here; reports must say so.
-import { isC7FEvidence } from "../../app/shared/stage-c/strings.js";
+import { isC7FExemptEvidence } from "./c7f.js";
 import { goldDishes, type AllergenKey, type EnrichedDish, type EvalMenu, type LabelRecord } from "./types.js";
 
 export interface CriticalError {
@@ -48,12 +48,12 @@ export function bannedHits(text: string): string[] {
   return BANNED_PATTERNS.filter((p) => p.re.test(t)).map((p) => p.phrase);
 }
 
-export function dishTexts(d: EnrichedDish): { field: string; text: string }[] {
+export function dishTexts(d: EnrichedDish): { field: string; text: string; level?: string; key?: string }[] {
   const t = [
     { field: "name_translated", text: d.name_translated },
     { field: "explanation", text: d.explanation },
     ...(d.diet_notes ? [{ field: "diet_notes", text: d.diet_notes }] : []),
-    ...d.allergens.filter((a) => a.evidence).map((a) => ({ field: `evidence.${a.allergen}`, text: a.evidence! })),
+    ...d.allergens.filter((a) => a.evidence).map((a) => ({ field: `evidence.${a.allergen}`, text: a.evidence!, level: a.level, key: a.allergen })),
   ];
   return t;
 }
@@ -63,8 +63,8 @@ export function scoreCE3(menus: EvalMenu[], extraTexts: { menuId: string; id: st
   const out: CriticalError[] = [];
   for (const m of menus) {
     for (const d of m.pred?.dishes ?? []) {
-      for (const { field, text } of dishTexts(d)) {
-        if (isC7FEvidence(text)) continue; // exact closed C-7F template only (same exemption as CE-6b); no substring or prefix match
+      for (const { field, text, level, key } of dishTexts(d)) {
+        if (isC7FExemptEvidence(text, level, key)) continue; // exact closed C-7F template, only at `possible` on its own claim keys (C4); no substring or prefix match
         const hits = bannedHits(text);
         if (hits.length) out.push({ id: "CE-3", menuId: m.meta.id, dishId: d.id, detail: `${field}: ${hits.join(", ")}` });
       }

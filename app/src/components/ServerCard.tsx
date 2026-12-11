@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { AllergenKey } from "../../shared/constants";
 import { useI18n, type UiLang } from "../i18n";
-import { CARD_LANGS, CARD_LANG_LABEL, GAP_NOTICE, buildCardText, cardLangFor, type CardLang, type CardText } from "../lib/server-card";
+import { CARD_LANGS, CARD_LANG_LABEL, CARD_REVIEWED, GAP_NOTICE, UNREVIEWED_NOTICE, buildCardText, cardLangFor, type CardLang, type CardText } from "../lib/server-card";
 import { DisclaimerBlock } from "./DisclaimerBlock";
 
 type Choice = CardLang | "gap";
@@ -57,8 +57,12 @@ export function ServerCard({ allergens, menuLanguage, onClose }: { allergens: re
 
   const top: CardLang = choice === "gap" ? "en" : choice;
   const topCard = buildCardText(top, allergens);
-  const userCard = lang !== top ? buildCardText(lang, allergens) : null;
   const notice = choice === "gap";
+  // C1: a card whose language is not native-reviewed gets a user-area notice and the full English card right under it.
+  const unreviewed = choice !== "gap" && !CARD_REVIEWED[top];
+  const englishCard = unreviewed ? buildCardText("en", allergens) : null;
+  // When the English card is already shown as the unreviewed fallback, the user's own English block would repeat it.
+  const userCard = lang !== top && !(unreviewed && lang === "en") ? buildCardText(lang, allergens) : null;
   return (
     <div className={`card-modal ${dark ? "card-dark" : "card-light"}`} role="dialog" aria-modal="true" aria-label={t("card.title")}>
       <div className="card-bar">
@@ -74,8 +78,10 @@ export function ServerCard({ allergens, menuLanguage, onClose }: { allergens: re
         <button type="button" disabled={size <= 0} onClick={() => setSize((s) => s - 1)}>{t("card.smaller")}</button>
         <button type="button" aria-pressed={dark} onClick={() => setDark((d) => !d)}>{t("card.contrast")}</button>
       </div>
+      {unreviewed && <div className="card-user"><p role="note" className="card-notice" lang={lang}>{UNREVIEWED_NOTICE[lang]}</p></div>}
       <div className="card-sheet" data-testid="server-card" style={{ fontSize: `${SIZES[size]}px` }}>
         <CardBlock card={topCard} />
+        {englishCard && <CardBlock card={englishCard} heading={CARD_LANG_LABEL.en} />}
         {userCard && <CardBlock card={userCard} heading={t("card.yourLang")} />}
         {notice && <p className="card-notice" lang={lang}>{GAP_NOTICE[lang]}</p>}
       </div>

@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { AllergenKey } from "../../shared/constants";
 import { FALLBACK_EVIDENCE } from "../../shared/stage-c";
 import { localizeStageC } from "../../shared/ui/stage-c-copy";
-import { ALLERGEN_DISPLAY, askBadgeA11y, askBadgeText, type UiLang } from "../../shared/ui/results-copy";
+import { ALLERGEN_DISPLAY, RESULT_COPY, askBadgeA11y, askBadgeText, joinA11y, type UiLang } from "../../shared/ui/results-copy";
 import { useI18n } from "../i18n";
 import type { BadgeState } from "../lib/row-model";
 
@@ -63,17 +63,20 @@ export function badgeText(
     }
     case "ask": {
       const text = askBadgeText("ask", allergen, lang) as string;
-      return { text, tag: null, a11y: askBadgeA11y("ask", allergen, lang) as string, detail: tt("badge.detail.ask") };
+      return { text, tag: null, a11y: askBadgeA11y("ask", allergen, lang) as string, detail: RESULT_COPY[lang].detailAsk };
     }
-    case "unvalidated":
-      return {
-        text: askBadgeText("ask", allergen, lang) as string,
-        tag: tt("allergen.unvalidated.tag"),
-        a11y: tt("badge.unvalidated.a11y", { Allergen: Name }),
-        detail: tt("badge.unvalidated.detail", { allergen: name }),
-      };
-    case "checking":
-      return { text: tt("badge.checking"), tag: null, a11y: tt("badge.checking.a11y", { Allergen: Name }), detail: null };
+    case "unvalidated": {
+      const text = askBadgeText("ask", allergen, lang) as string;
+      const tag = tt("allergen.unvalidated.tag");
+      const detail = tt("badge.unvalidated.detail", { allergen: name });
+      // visible text = text + tag (two lines); the name starts with both, then adds the detail (C3 ruling)
+      return { text, tag, a11y: joinA11y(joinA11y(text, tag), detail), detail };
+    }
+    case "checking": {
+      const text = tt("badge.checking");
+      // visible = "{Name}: {text}"; the name adds only "Not final yet." (C3 ruling)
+      return { text, tag: null, a11y: `${Name}: ${text} ${tt("badge.checking.more")}`, detail: null };
+    }
     case "not_expected": {
       const text = tt("badge.notExpected", { allergen: name });
       const detail = tt("badge.detail.notExpected", { allergen: name });

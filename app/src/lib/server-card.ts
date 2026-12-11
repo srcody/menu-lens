@@ -140,6 +140,17 @@ export const GAP_NOTICE: Readonly<Record<CardLang, string>> = {
   "pt-BR": "Ainda não há um cartão revisado no idioma deste cardápio, então este cartão está em inglês. Confira se a equipe consegue lê-lo. Se não conseguir, não confie neste cartão.",
 };
 
+/**
+ * FINAL notice (allergen-safety-advisor ruling 2026-12-11-sprint3-conditions-ruling.md, C1) for a card whose language has
+ * `CARD_REVIEWED === false`. Shown to the user in their UI language, with the full English card underneath. es/pt-BR
+ * wording pending a style check by translation-localization-specialist (meaning fixed). Do not reword.
+ */
+export const UNREVIEWED_NOTICE: Readonly<Record<CardLang, string>> = {
+  en: "No native speaker has checked this translation yet. The English card is shown below it. Show the staff both. If they don't seem to understand, don't rely on the card.",
+  es: "Ningún hablante nativo ha revisado todavía esta traducción. La tarjeta en inglés aparece debajo. Muestra las dos al personal. Si no parece entenderlas, no confíes en la tarjeta.",
+  "pt-BR": "Nenhum falante nativo revisou esta tradução ainda. O cartão em inglês aparece logo abaixo. Mostre os dois à equipe. Se a equipe não parecer entender, não confie no cartão.",
+};
+
 /** Menu language (BCP-47 from stage A) -> reviewed card language, or null for a gap language. */
 export function cardLangFor(menuLanguage: string | null | undefined): CardLang | null {
   const l = (menuLanguage ?? "").toLowerCase();

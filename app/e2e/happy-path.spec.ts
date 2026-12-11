@@ -5,6 +5,14 @@ import { expect, test, type Page } from "@playwright/test";
 import { ALLERGEN_KEYS } from "../shared/constants";
 import { askBadgeText, disclaimerText } from "../shared/ui/results-copy";
 
+/** Axe on the current screen: log every violation, fail on serious/critical (Sprint 3 gate, C3 label-in-name included). */
+async function axeGate(page: Page, screen: string) {
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  console.log(`axe ${screen}:`, JSON.stringify(violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.map((n) => n.html.slice(0, 200)) }))));
+  const blocking = violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(blocking.map((v) => `${v.id} (${v.impact})`), `axe serious/critical on ${screen}`).toEqual([]);
+}
+
 const nd = (...lines: unknown[]) => lines.map((l) => JSON.stringify(l)).join("\n") + "\n";
 const dish = (id: string, name: string, desc: string | null) => ({
   id, name_original: name, description_original: desc, price: 10, price_text: "$10", legibility: "clear",
@@ -68,12 +76,12 @@ test("happy path: onboarding to server card", async ({ page }) => {
   await expect(page.getByTestId("disclaimer").first()).toHaveText(disclaimer);
   await expect(page.getByText(askBadgeText("ask", "peanuts", "en") as string).first()).toBeVisible(); // exact C5 string
   await expect(page.getByRole("button", { name: /Ask your server first/ })).toBeVisible();
-  const results = await new AxeBuilder({ page }).analyze();
-  console.log("axe results screen:", JSON.stringify(results.violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.map((n) => n.html.slice(0, 200)) }))));
+  await axeGate(page, "S7 results");
 
   await page.getByRole("button", { name: "Pad Thai" }).first().click();
   await expect(page.getByRole("heading", { level: 1, name: "Pad Thai" })).toBeVisible();
   await expect(page.getByTestId("disclaimer").first()).toHaveText(disclaimer);
+  await axeGate(page, "S8 dish detail");
   await page.getByRole("button", { name: "Back" }).click();
 
   await page.getByRole("button", { name: /Show server card/ }).first().click();
@@ -82,6 +90,7 @@ test("happy path: onboarding to server card", async ({ page }) => {
   await expect(card.getByText("peanuts", { exact: false }).first()).toBeVisible();
   await expect(card.getByText("Please also tell me if food is cooked in shared fryers, pans or on shared surfaces.")).toBeVisible();
   await expect(card.getByTestId("disclaimer")).toHaveText(disclaimer);
+  await axeGate(page, "S11 server card");
   await card.getByRole("button", { name: "Close" }).click();
   await expect(card).toBeHidden();
   expect(await page.locator("body").innerText()).not.toMatch(/\bsafe\b/i);

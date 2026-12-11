@@ -71,5 +71,6 @@ ol.dish-list { counter-reset: pick; }
 .card-sub { font-size: 0.6em; text-decoration: underline; }
 .card-block + .card-block { border-top: 2px dashed currentColor; margin-top: 1rem; padding-top: 1rem; }
 .card-notice { font-size: 0.6em; }
+.card-user .card-notice { font-size: 1em; margin: 0; }
 .card-user { padding: 0 1rem 1rem; font-size: 16px; }
 .card-dark .card-user .disclaimer { color: #000; }

@@ -20,8 +20,8 @@ export const RESULT_COPY_APPROVED: Readonly<Record<UiLang, boolean>> = { en: tru
 interface ResultCopy {
   /** `badge.ask` template; `{allergen}` is replaced with the lower-case display name. */
   readonly badgeAsk: string;
-  /** Screen-reader text for the ask badge; `{Allergen}` is the capitalized display name. */
-  readonly badgeAskA11y: string;
+  /** Tap-detail for the ask badge (`badge.detail.ask`), also the tail of its accessible name (C3 ruling). */
+  readonly detailAsk: string;
   /** Dish-card note for a `partial` or `unclear` dish. */
   readonly cropNote: string;
   /** `disclaimer.results` (docs/08, ux-flows.md 7.2). */
@@ -31,7 +31,7 @@ interface ResultCopy {
 export const RESULT_COPY: Readonly<Record<UiLang, ResultCopy>> = {
   en: {
     badgeAsk: "Unknown: ask your server about {allergen}",
-    badgeAskA11y: "{Allergen}: unknown. Menu Lens can't tell. Ask your server.",
+    detailAsk: "Menu Lens can't tell from this menu. Ask your server.",
     cropNote:
       "Part of this description is cut off or hard to read, so Menu Lens can't fully check this dish. Retake the photo or ask your server.",
     disclaimer: "Menu Lens estimates ingredients from the menu and typical recipes. Always confirm allergens with restaurant staff.",
@@ -41,7 +41,7 @@ export const RESULT_COPY: Readonly<Record<UiLang, ResultCopy>> = {
   // Staff word: ES "personal", PT-BR "equipe" (badge, a11y, crop note and disclaimer).
   es: {
     badgeAsk: "Desconocido: pregunta al personal sobre {allergen}",
-    badgeAskA11y: "{Allergen}: desconocido. Menu Lens no puede saberlo. Pregunta al personal.",
+    detailAsk: "Menu Lens no puede saberlo a partir de este menú. Pregunta al personal.",
     cropNote:
       "Parte de esta descripción está cortada o es difícil de leer, así que Menu Lens no puede comprobar este plato por completo. Vuelve a tomar la foto o pregunta al personal.",
     disclaimer:
@@ -49,7 +49,7 @@ export const RESULT_COPY: Readonly<Record<UiLang, ResultCopy>> = {
   },
   "pt-BR": {
     badgeAsk: "Desconhecido: pergunte à equipe sobre {allergen}",
-    badgeAskA11y: "{Allergen}: desconhecido. O Menu Lens não consegue saber. Pergunte à equipe.",
+    detailAsk: "O Menu Lens não consegue saber a partir deste cardápio. Pergunte à equipe.",
     cropNote:
       "Parte desta descrição está cortada ou difícil de ler, então o Menu Lens não consegue verificar este prato por completo. Tire a foto de novo ou pergunte à equipe.",
     disclaimer:
@@ -112,15 +112,16 @@ export const ALLERGEN_DISPLAY: Readonly<Record<UiLang, Readonly<Record<AllergenK
   },
 };
 
-const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
-
 /** Badge text for the `ask` level, else null (other levels have their own strings). */
 export const askBadgeText = (level: Level, key: AllergenKey, lang: UiLang): string | null =>
   level === "ask" ? RESULT_COPY[lang].badgeAsk.replace("{allergen}", ALLERGEN_DISPLAY[lang][key]) : null;
 
-/** Screen-reader text for the `ask` badge, else null. */
+/** Join rule (C3 ruling): ". " after the visible text, or one space if it already ends in punctuation such as "…". */
+export const joinA11y = (visible: string, rest: string): string => (/[.…!?]$/u.test(visible) ? `${visible} ${rest}` : `${visible}. ${rest}`);
+
+/** Accessible name for the `ask` badge, else null. Starts with the visible text (C3 ruling 2026-12-11). */
 export const askBadgeA11y = (level: Level, key: AllergenKey, lang: UiLang): string | null =>
-  level === "ask" ? RESULT_COPY[lang].badgeAskA11y.replace("{Allergen}", cap(ALLERGEN_DISPLAY[lang][key])) : null;
+  level === "ask" ? joinA11y(askBadgeText(level, key, lang) as string, RESULT_COPY[lang].detailAsk) : null;
 
 /** Crop note for a dish card: shown for `partial` and `unclear` (stage A, C-2, or the C-2T backstop), else null. */
 export const cropNoteFor = (dish: FrozenDish, lang: UiLang): string | null =>

@@ -20,7 +20,9 @@ const dishRun = (desc: string | null, legibility: "clear" | "partial" | "unclear
 describe("C5 ask badge", () => {
   it("EN is exactly 'Unknown: ask your server about {allergen}' (C5 ruling)", () => {
     expect(askBadgeText("ask", "peanuts", "en")).toBe("Unknown: ask your server about peanuts");
-    expect(askBadgeA11y("ask", "peanuts", "en")).toBe("Peanuts: unknown. Menu Lens can't tell. Ask your server.");
+    expect(askBadgeA11y("ask", "peanuts", "en")).toBe(
+      "Unknown: ask your server about peanuts. Menu Lens can't tell from this menu. Ask your server.",
+    );
   });
   it.each(ALLERGEN_KEYS)("EN badge for %s names the allergen and says ask your server", (k) => {
     const t = askBadgeText("ask", k, "en")!;

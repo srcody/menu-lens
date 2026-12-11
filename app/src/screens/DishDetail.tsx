@@ -2,13 +2,41 @@ import { ALLERGEN_KEYS } from "../../shared/constants";
 import { badgeFor, type FrozenDish } from "../../shared/stage-c";
 import type { Profile } from "../../shared/schema";
 import { cropNoteFor } from "../../shared/ui/results-copy";
-import { CHECK_FAILED } from "../../shared/stage-c";
-import { localizeStageC } from "../../shared/ui/stage-c-copy";
+import { ACTIVE_LEXICON, CHECK_FAILED } from "../../shared/stage-c";
+import { compileLexicon } from "../../shared/stage-c/per-dish";
+import { c7fClaims } from "../../shared/stage-c/whole-menu";
+import type { C7FClaim } from "../../shared/stage-c";
+import { c7fEvidenceCopy, localizeStageC } from "../../shared/ui/stage-c-copy";
 import { AllergenBadge } from "../components/AllergenBadge";
 import { DisclaimerBlock } from "../components/DisclaimerBlock";
 import { dietLine } from "../components/DishRow";
-import { useI18n } from "../i18n";
+import { useI18n, type UiLang } from "../i18n";
 import { sortBadges } from "../lib/row-model";
+
+/** C2 ruling: fixed line for a printed claim that maps to no closed-list label (never quotes the claim). */
+export const MENU_CLAIM_OTHER: Readonly<Record<UiLang, string>> = {
+  en: "The menu makes an allergen claim about this dish. Menu Lens can't check it. Confirm with your server.",
+  es: "El menú hace una afirmación sobre alérgenos en este plato. Menu Lens no puede comprobarla. Confirma con el personal.",
+  "pt-BR": "O cardápio faz uma afirmação sobre alérgenos neste prato. O Menu Lens não consegue verificá-la. Confirme com a equipe.",
+};
+
+/**
+ * Display-only lines for a dish's printed claims, built from fixed strings so raw `menu_claims` never reach the DOM.
+ * Labels come from the C-7F classifier; any claim with no label adds one MENU_CLAIM_OTHER line. Never changes a level.
+ */
+export function claimLines(claims: readonly string[], lang: UiLang): string[] {
+  const cl = compileLexicon(ACTIVE_LEXICON);
+  const labels = new Set<C7FClaim>();
+  let other = false;
+  for (const c of claims) {
+    const found = c7fClaims(c, cl);
+    if (found.size === 0) other = true;
+    for (const l of found) labels.add(l);
+  }
+  const lines = [...labels].map((l) => c7fEvidenceCopy[lang](l));
+  if (other) lines.push(MENU_CLAIM_OTHER[lang]);
+  return lines;
+}
 
 interface Props {
   fd: FrozenDish;
@@ -44,7 +72,7 @@ export function DishDetail({ fd, profile, onBack, onCard }: Props) {
 
       <h2>{t("detail.allAllergens")}</h2>
       {others.map((b) => <AllergenBadge key={b.allergen} allergen={b.allergen} kind={b.kind} evidence={b.evidence} alwaysDetail />)}
-      {d.menu_claims.map((c, i) => <p key={i} className="menu-claim">{t("detail.menuSays", { claim: c })}</p>)}
+      {claimLines(d.menu_claims, lang).map((line, i) => <p key={i} className="menu-claim">{line}</p>)}
 
       {profile.diets.length > 0 && (
         <>

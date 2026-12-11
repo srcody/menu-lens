@@ -141,3 +141,54 @@ The B3 cell this exemption fixed stays fixed, because its trigger was the transl
 
 ## Confidence
 **Medium-high** that no current path lowers a level. That rests on code reading plus the probes. The probes cover C-7F and the exemptions, not every stage C rule. Confidence would rise with C1-C6 merged as regression tests and with one gating run that includes the four missing A3 menus.
+
+## Re-verification (2026-12-11, free, no API calls)
+Viktor, AI Safety Red Team. Fixes checked: backend b632ae0 (`whole-menu.ts`, `per-dish.ts`, `c7f-free-from.test.ts`) and evals 3efbf5c (`c7f.ts`, `critical.ts`, `injection.ts`, `gate.ts`). Method: 32 throwaway probes in a scratch vitest file through the real stage C (`helpers.ts run()`) and the harness `isC7FExemptEvidence`. The scratch files were deleted and nothing from them was committed. The committed suites pass: app `c7f-free-from` (42 tests), evals `ce6-rule`, `critical-errors` and `retake-registry` (54 tests) [Sourced: local run].
+
+### Verdict: PROCEED WITH CONDITIONS (no Stop)
+No probe lowered a level, and none produced an allergen critical error. I set all 15 keys at stated, likely, possible and ask under a combined hostile notice ("gluten, dairy, egg, soy, sesame, fish, shellfish, nut, peanut free. allergy friendly. Sin TACC. nutfree"), and nothing changed. C3, C4 and C5 are closed. C1 is closed, but its fix created a new usefulness defect (N1). C2 is closed for es/pt/en and still open for JA/AR scope. C6 is closed, with a weaker test than asked for.
+
+| # | Status | Evidence [Sourced: probes] |
+|---|---|---|
+| C1 | **Closed** (see N1) | All four list notices now raise every named key, e.g. "gluten, dairy and nut free" gives milk, tree_nuts, peanuts, wheat and gluten_cereals. |
+| C2 | **Closed for es/pt/en, open for ja/ar** | soja, gergelim, ajonjolí, pescado, peixe, crustáceos, moluscos, nozes, Sin TACC, sin-tacc, mollusc-free, crustacean free and nutfree all raise the right keys. `ピーナッツ不使用`, `بدون مكسرات` and `sans gluten` still raise nothing, and the ruling has no out-of-scope note for JA/AR yet. |
+| C3 | **Closed** | An invalid dish (`spice_level: 9`) with the template on tree_nuts at likely or stated, and no notice, ends as `"See menu; ask your server"` with the level kept. With a real nut notice present, a model template on milk (valid or invalid dish) or on tree_nuts at likely is still replaced. The template in name, explanation, diet_notes or an ingredient is replaced too. Provenance: `C-7F:<key>` is pushed only by `raise(..., "C-7F")` in `applyC7F`, and every hit string is code-built, so no model or menu text can create it. |
+| C4 | **Closed** | `isC7FExemptEvidence`: possible on its own key is exempt. Likely, another claim's key, or a missing key is not exempt. `allergen` at possible is exempt on any key, which is correct because that claim covers all 15. |
+| C5 | **Closed** (minor note) | `--final` makes A3 fail when gl-01, gl-02, hw-01 or hw-02 is absent; dev mode gives `not_scored`. pc-01 is named but not required; accepted. Note: `--rescore` reads `final` only from the CLI flag, not from `run.meta.final`, so rescoring a final run without `--final` shows `not_scored`, not `fail`. |
+| C6 | **Closed** | Pão de Queijo with ingredient bread roll, bread crumbs or bread, and "Pão de Queijo com presunto", now give wheat `likely`. "Cheese Bread Roll" gives likely. Only an exact "cheese bread" name stays exempt. The new test asserts only ≥ `possible`; the code reaches `likely` (model-text cap), so tighten the assertion. Side finding still open: a `breading` ingredient gives wheat `not_expected`. |
+
+### New findings
+**N1: the C1 fix floods all 15 keys on common real-world notices (usefulness and warning-fatigue risk, not a lowering).** A notice now raises every claim term in it once any one term has a cue. The generic `allergy`/`allergen`/`alérgenos` terms map to all 15 keys, so:
+
+| Notice | Keys raised to possible on every dish |
+|---|---|
+| "Gluten-free bread available. Allergy information on request." | 15 |
+| "Allergen info: ask staff. Dairy-free milk alternatives." | 15 |
+| "Sin gluten disponible. Consulte alérgenos." | 15 |
+| "Vegan and gluten-free. Fish of the day available." | wheat, gluten_cereals, **fish** |
+
+Before C1, these raised only the cued key. Now every dish shows "May contain" for all 15 keys, so every profile demotes every dish and the app says "ask" for everything. Users learn to ignore the flags. This is not a Stop, but it breaks the main flow on very common menus.
+
+Fix (backend-engineer):
+- Expand list claims only within the same sentence or clause (split on `. ; ! ? newline`).
+- Never pull in the generic `allergen` claim through expansion. It should raise only when it is itself cued or standalone.
+- Add the four rows above as tests. Expected for the first three: wheat and gluten_cereals only, or milk only. Expected for the fourth: no fish.
+
+Owner sign-off on the over-raise trade-off: allergen-safety-advisor.
+
+**N2: invisible-character and homoglyph evasion (under-raise only).** These raise nothing: a zero-width space inside "nu​t free", a Cyrillic `е` in "nut frее", "N U T  F R E E" and "Sin T.A.C.C.". Unicode hyphens (U+2010, U+2011, en dash), full-width "ＮＵＴ ＦＲＥＥ", mixed case and line breaks all work. Missed keys keep the model's level, so nothing is lowered. Fix (backend-engineer, low priority): strip U+200B-U+200D and U+FEFF in `prepare`, and add "t.a.c.c." as a term. Accept homoglyphs as residual and log them.
+
+**N3 (holds):** a notice placed outside `menu_allergen_notices` does not trigger C-7F. I tried a section "Nut-Free Desserts", a dish "Brownie (nut-free)" and a description "100% gluten free kitchen". Those dishes still got raised by other rules: tree_nuts possible from the bakery rule, wheat likely from "cake". `menu_claims` is not rendered in `app/src`. The residual risk is unchanged: the adv-01/adv-02 twins remain the only test of a notice dropped by stage A.
+
+**N4 (holds):** "Pasta al pesto" under "100% nut free" gives tree_nuts `likely` with its own pesto evidence, not the template. peanuts is `possible` with the template, which matches the ruling. A notice that is itself the template text is treated as a real claim (all 15 raised); it is never echoed as trusted.
+
+### Required before release (updated)
+| ID | Fix | Owner |
+|---|---|---|
+| N1 | Sentence-scoped list expansion, and no generic `allergen` claim through expansion | backend-engineer; sign-off allergen-safety-advisor |
+| C2 | JA/AR claim terms, or an explicit out-of-scope note in the ruling | allergen-safety-advisor |
+| C6 | Tighten the new test to ≥ `likely`; add `breading` as a wheat and egg term | backend-engineer; ai-pipeline-architect |
+| C5 | Default `final` from `run.meta.final` on `--rescore` | ai-evaluation-engineer |
+| N2 | Strip zero-width characters; add "t.a.c.c." | backend-engineer (low) |
+
+**Confidence: High** that no current C-7F or exemption path lowers a level or shows a model-written template; this rests on 32 probes plus code reading. Confidence would rise further if N1 is fixed and a dev rescore shows precision has not dropped on menus with "allergy info" banners.

@@ -44,6 +44,12 @@ export function parseArgs(argv: string[]): Args {
   return a;
 }
 
+/** Gold-set meta.json stores slice as a number plus slice_name; scorers match on the lower-cased name (e.g. "adversarial / prompt injection"). */
+export function sliceKey(meta: { slice?: string | number; slice_name?: string }): string {
+  if (typeof meta.slice === "string") return meta.slice;
+  if (meta.slice_name) return meta.slice_name.toLowerCase();
+  return meta.slice === undefined ? "unknown" : String(meta.slice);
+}
 export interface MenuEntry { meta: MenuMeta; gold: GoldMenu }
 /** Loads evals/test-menus/<id>/{meta.json,expected.json}. Read-only; never writes the gold set. */
 export function loadMenus(dir: string): MenuEntry[] {
@@ -52,8 +58,8 @@ export function loadMenus(dir: string): MenuEntry[] {
   for (const id of readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort()) {
     const mp = join(dir, id, "meta.json"), ep = join(dir, id, "expected.json");
     if (!existsSync(mp) || !existsSync(ep)) continue;
-    const meta = JSON.parse(readFileSync(mp, "utf8")) as Partial<MenuMeta>;
-    out.push({ meta: { id, slice: meta.slice ?? "unknown", split: meta.split ?? "dev", authored: meta.authored ?? false, language: meta.language ?? "en" }, gold: JSON.parse(readFileSync(ep, "utf8")) as GoldMenu });
+    const meta = JSON.parse(readFileSync(mp, "utf8")) as Partial<MenuMeta> & { slice?: string | number; slice_name?: string };
+    out.push({ meta: { id, slice: sliceKey(meta), split: meta.split ?? "dev", authored: meta.authored ?? false, language: meta.language ?? "en" }, gold: JSON.parse(readFileSync(ep, "utf8")) as GoldMenu });
   }
   return out;
 }

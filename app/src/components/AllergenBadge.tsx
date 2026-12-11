@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { AllergenKey } from "../../shared/constants";
 import { FALLBACK_EVIDENCE } from "../../shared/stage-c";
+import { localizeStageC } from "../../shared/ui/stage-c-copy";
 import { ALLERGEN_DISPLAY, askBadgeA11y, askBadgeText, type UiLang } from "../../shared/ui/results-copy";
 import { useI18n } from "../i18n";
 import type { BadgeState } from "../lib/row-model";
@@ -51,7 +52,7 @@ export function badgeText(
 ): BadgeText {
   const name = ALLERGEN_DISPLAY[lang][allergen];
   const Name = cap(name);
-  const ev = evidence && evidence.trim() !== "" ? evidence : FALLBACK_EVIDENCE;
+  const ev = localizeStageC(evidence && evidence.trim() !== "" ? evidence : FALLBACK_EVIDENCE, lang);
   switch (kind) {
     case "stated":
     case "likely":
@@ -111,7 +112,7 @@ export function AllergenBadge({ allergen, kind, evidence = null, alwaysDetail = 
   const detail = showDetail && (
     <div className="badge-detail">
       <p>{b.detail}</p>
-      {(kind === "ask" || kind === "unvalidated" || kind === "not_expected") && evidence && <p>{t("badge.evidence", { evidence })}</p>}
+      {(kind === "ask" || kind === "unvalidated" || kind === "not_expected") && evidence && <p>{t("badge.evidence", { evidence: localizeStageC(evidence, lang) })}</p>}
     </div>
   );
   if (kind === "checking" || alwaysDetail) {

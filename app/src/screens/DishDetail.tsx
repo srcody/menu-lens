@@ -3,6 +3,7 @@ import { badgeFor, type FrozenDish } from "../../shared/stage-c";
 import type { Profile } from "../../shared/schema";
 import { cropNoteFor } from "../../shared/ui/results-copy";
 import { CHECK_FAILED } from "../../shared/stage-c";
+import { localizeStageC } from "../../shared/ui/stage-c-copy";
 import { AllergenBadge } from "../components/AllergenBadge";
 import { DisclaimerBlock } from "../components/DisclaimerBlock";
 import { dietLine } from "../components/DishRow";
@@ -34,7 +35,7 @@ export function DishDetail({ fd, profile, onBack, onCard }: Props) {
       <h1>{failed ? d.name_original : d.name_translated}</h1>
       {!failed && d.name_translated !== d.name_original && <p className="dish-original">{t("detail.original", { name: d.name_original })}</p>}
       {(d.price_text ?? d.price) !== null && <p className="price">{d.price_text ?? String(d.price)}</p>}
-      <p className="dish-explanation">{failed ? CHECK_FAILED : d.explanation}</p>
+      <p className="dish-explanation">{localizeStageC(failed ? CHECK_FAILED : d.explanation, lang)}</p>
       {crop && <p className="crop-note">{crop}</p>}
 
       <h2>{t("detail.yourAllergens")}</h2>
@@ -49,7 +50,7 @@ export function DishDetail({ fd, profile, onBack, onCard }: Props) {
         <>
           <h2>{t("detail.diets")}</h2>
           <ul className="diet-chips">{profile.diets.map((diet) => <li key={diet} className={`diet diet-${d.diets[diet]}`}>{dietLine(t, { diet, fit: d.diets[diet] })}</li>)}</ul>
-          {d.diet_notes && <p>{d.diet_notes}</p>}
+          {d.diet_notes && <p>{localizeStageC(d.diet_notes, lang)}</p>}
         </>
       )}
 

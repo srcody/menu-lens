@@ -1,6 +1,7 @@
 import { createElement, useState } from "react";
 import { ALLERGEN_DISPLAY } from "../../shared/ui/results-copy";
 import { CHECK_FAILED } from "../../shared/stage-c";
+import { localizeStageC } from "../../shared/ui/stage-c-copy";
 import { useI18n } from "../i18n";
 import type { BadgeModel, DietModel, RowModel } from "../lib/row-model";
 import { AllergenBadge } from "./AllergenBadge";
@@ -42,7 +43,7 @@ export function dietLine(t: ReturnType<typeof useI18n>["t"], d: DietModel): stri
 }
 
 export function DishRow({ row, level = 3, onOpen, reason }: { row: RowModel; level?: 3 | 4; onOpen?: (id: string) => void; reason?: string }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const title = row.nameTranslated ?? row.nameOriginal;
   const heading = createElement(
     `h${level}`,
@@ -56,10 +57,10 @@ export function DishRow({ row, level = 3, onOpen, reason }: { row: RowModel; lev
         {row.priceText && <span className="price">{row.priceText}</span>}
       </div>
       {row.nameTranslated && row.nameTranslated !== row.nameOriginal && <p className="dish-original">{row.nameOriginal}</p>}
-      {row.explanation && <p className="dish-explanation">{row.explanation}</p>}
-      {reason && <p className="why">{t("picks.why", { reason })}</p>}
+      {row.explanation && <p className="dish-explanation">{localizeStageC(row.explanation, lang)}</p>}
+      {reason && <p className="why">{t("picks.why", { reason: localizeStageC(reason, lang) })}</p>}
       {row.awaitingText && <p className="dish-checking">{t("dish.checkingIngredients")}</p>}
-      {row.failed && <p className="dish-failed">{CHECK_FAILED}</p>}
+      {row.failed && <p className="dish-failed">{localizeStageC(CHECK_FAILED, lang)}</p>}
       {row.cropNote && <p className="crop-note">{row.cropNote}</p>}
       {row.badges.length > 0 && <BadgeList badges={row.badges} />}
       {row.diets.length > 0 && (

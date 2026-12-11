@@ -2,6 +2,7 @@
 // All levels, groups and picks come from the shared stage C code (StageCSession, rank). This file only renders them.
 import { useCallback, useId, useMemo, useState, type ReactNode } from "react";
 import { rank, templateReason, type FrozenMenu, type Group } from "../../shared/stage-c";
+import { localizeStageC } from "../../shared/ui/stage-c-copy";
 import { DisclaimerBlock } from "../components/DisclaimerBlock";
 import { DishRow } from "../components/DishRow";
 import { ErrorState } from "../components/ErrorState";
@@ -171,8 +172,8 @@ export function ResultsScreen({ pages, onBack, onOpenProfile }: { pages: Page[];
 
           {frozen && frozen.banner.kind === "banner" && (
             <div className="failed-banner" role="status">
-              <p>{frozen.banner.text}</p>
-              {frozen.banner.fryer_text && <p>{frozen.banner.fryer_text}</p>}
+              <p>{localizeStageC(frozen.banner.text, lang)}</p>
+              {frozen.banner.fryer_text && <p>{localizeStageC(frozen.banner.fryer_text, lang)}</p>}
             </div>
           )}
 
@@ -194,7 +195,7 @@ export function ResultsScreen({ pages, onBack, onOpenProfile }: { pages: Page[];
             <section className="picks" aria-labelledby="picks-h">
               <h2 id="picks-h">{t("picks.title")}</h2>
               <p>{t("picks.sub")}</p>
-              {ranked.pick_state === "empty" && <p className="picks-empty">{ranked.empty_text}</p>}
+              {ranked.pick_state === "empty" && <p className="picks-empty">{ranked.empty_text && localizeStageC(ranked.empty_text, lang)}</p>}
               {ranked.pick_state === "short" && <p>{t("picks.few", { n: ranked.top_picks.length })}</p>}
               {ranked.top_picks.length > 0 && (
                 <ol className="dish-list">

@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { AllergenKey } from "../../shared/constants";
 import type { EnrichedDishWire, Menu } from "../../shared/schema";
 import { BANNER_FAILED_ONE, CHECK_FAILED, EMPTY_STATE } from "../../shared/stage-c";
+import { BANNER_FAILED_ONE_COPY, CHECK_FAILED_COPY } from "../../shared/ui/stage-c-copy";
 import { RESULT_COPY, askBadgeA11y, askBadgeText, disclaimerText } from "../../shared/ui/results-copy";
 import { allergens as mkAllergens, menuOf, wire } from "../../tests/stage-c/helpers";
 import { ApiError } from "../lib/api";
@@ -137,6 +138,16 @@ describe("S7 results, post-freeze", () => {
     await screen.findByText(BANNER_FAILED_ONE);
     expect(screen.getAllByText(CHECK_FAILED).length).toBeGreaterThan(0);
     expect(screen.getByRole("button", { name: /Ask your server first/ })).toBeTruthy();
+  });
+
+  it("es profile with a failed batch shows the Spanish banner and row text", async () => {
+    setProfile(["peanuts"], { language: "es" });
+    mockApi(bigMenu(), { wires: bigWires(), fail: 1 });
+    renderResults();
+    await screen.findByText(BANNER_FAILED_ONE_COPY.es);
+    expect(screen.getAllByText(CHECK_FAILED_COPY.es).length).toBeGreaterThan(0);
+    expect(screen.queryByText(BANNER_FAILED_ONE)).toBeNull();
+    expect(screen.queryByText(CHECK_FAILED)).toBeNull();
   });
 
   it("uses the Spanish ask string from results-copy for an es profile", async () => {

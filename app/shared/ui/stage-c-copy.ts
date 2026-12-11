@@ -177,3 +177,42 @@ export const c7fEvidenceCopy: L<(claim: C7FClaim) => string> = {
   es: (claim) => `El menú afirma que no contiene ${C7F_CLAIM_LABELS_COPY.es[claim]}. No verificado. Confirma con el personal.`,
   "pt-BR": (claim) => `O cardápio afirma que não contém ${C7F_CLAIM_LABELS_COPY["pt-BR"][claim]}. Não verificado. Confirme com a equipe.`,
 };
+
+const EXACT_PAIRS: readonly (readonly [string, L<string>])[] = [
+  [CHECK_FAILED, CHECK_FAILED_COPY],
+  [C5F_EVIDENCE, C5F_EVIDENCE_COPY],
+  [C5F_DIET_NOTE, C5F_DIET_NOTE_COPY],
+  [BANNER_FAILED_ONE, BANNER_FAILED_ONE_COPY],
+  [BANNER_FRYER_ONE, BANNER_FRYER_ONE_COPY],
+  [BANNER_FRYER_MANY, BANNER_FRYER_MANY_COPY],
+  [EMPTY_STATE, EMPTY_STATE_COPY],
+  [C2_EVIDENCE, C2_EVIDENCE_COPY],
+  [C1_MISSING_EVIDENCE, C1_MISSING_EVIDENCE_COPY],
+  [C6_BAKERY_EVIDENCE, C6_BAKERY_EVIDENCE_COPY],
+  [FALLBACK_EVIDENCE, FALLBACK_EVIDENCE_COPY],
+  [FALLBACK_EXPLANATION, FALLBACK_EXPLANATION_COPY],
+  [FALLBACK_DIET_NOTES, FALLBACK_DIET_NOTES_COPY],
+  [FALLBACK_REASON, FALLBACK_REASON_COPY],
+  [FALLBACK_CHAT, FALLBACK_CHAT_COPY],
+];
+const EXACT = new Map(EXACT_PAIRS);
+const [MANY_HEAD = "", MANY_TAIL = ""] = BANNER_FAILED_MANY.split("{n}");
+
+/**
+ * Display-time localizer for English stage C text (banners, evidence, fallbacks, reasons). Exact constants and the
+ * templated ones map to `*_COPY[lang]`; any other string (model text, dish names) is returned unchanged. Render-only:
+ * the result must never go back through `filterC8` (C-8 runs on the English text before display).
+ */
+export function localizeStageC(s: string, lang: UiLang): string {
+  if (lang === "en") return s;
+  const hit = EXACT.get(s);
+  if (hit) return hit[lang];
+  if (s.startsWith(MANY_HEAD) && s.endsWith(MANY_TAIL) && s.length > MANY_HEAD.length + MANY_TAIL.length) {
+    const n = s.slice(MANY_HEAD.length, s.length - MANY_TAIL.length);
+    if (/^\d+$/.test(n)) return BANNER_FAILED_MANY_COPY[lang].replace("{n}", n);
+  }
+  for (const c of C7F_CLAIM_LABELS) if (s === c7fEvidence(c)) return c7fEvidenceCopy[lang](c);
+  if (s.startsWith(C5_EVIDENCE_PREFIX) && s.length > C5_EVIDENCE_PREFIX.length) return C5_EVIDENCE_PREFIX_COPY[lang] + s.slice(C5_EVIDENCE_PREFIX.length);
+  if (s.startsWith(REASON_MATCHES_PREFIX) && s.length > REASON_MATCHES_PREFIX.length) return REASON_MATCHES_PREFIX_COPY[lang] + s.slice(REASON_MATCHES_PREFIX.length);
+  return s;
+}

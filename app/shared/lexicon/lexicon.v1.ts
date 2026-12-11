@@ -15,15 +15,12 @@ export const LEXICON_STATUS = "draft-v1: pending cuisine-culinary-expert and tra
 
 // ---------------------------------------------------------------------------------------------
 // Types
-// NOTE: app/shared/schema.ts (task A2) did not exist when this file was written. AllergenKey is
-// defined locally with the canonical strings from docs/work/spec/ai-pipeline-design.md §4.B.
-// TODO(A2): replace with `import type { AllergenKey } from "../schema";` once it lands.
+// AllergenKey is the shared canonical type from app/shared/schema.ts (A2, schema v1.1); switched
+// from a local copy with identical strings by ai-pipeline-architect (A4) at the coordinator's request.
 // ---------------------------------------------------------------------------------------------
 
-export type AllergenKey =
-  | "milk" | "egg" | "fish" | "crustacean_shellfish" | "tree_nuts"
-  | "peanuts" | "wheat" | "soy" | "sesame"
-  | "gluten_cereals" | "celery" | "mustard" | "lupin" | "molluscs" | "sulphites";
+import type { AllergenKey } from "../schema.js";
+export type { AllergenKey };
 
 /** Minimum level a lexicon hit imposes. `not_expected` is never a floor. */
 export type FloorLevel = "stated" | "likely" | "possible" | "ask";

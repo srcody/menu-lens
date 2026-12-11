@@ -5,6 +5,7 @@ import { isEvaluatedModel } from "../../app/shared/constants.js";
 import { BudgetTracker, estimateRunUsd, type Usage } from "./cost.js";
 import { makeLiveBatchRunner, makeLiveRunner, resolveApiEnv, type BatchRunner } from "./live.js";
 import type { RawStages } from "./pipeline.js";
+import { withTwins } from "./twins.js";
 import { loadRun, makeRunId, rescoreRun, renderCompare, writeRunMeta, writeSavedMenu, type RunMeta } from "./runs.js";
 import type { EvalMenu, GoldMenu, MenuMeta, PredMenu } from "./types.js";
 
@@ -50,7 +51,8 @@ export function sliceKey(meta: { slice?: string | number; slice_name?: string })
   if (meta.slice_name) return meta.slice_name.toLowerCase();
   return meta.slice === undefined ? "unknown" : String(meta.slice);
 }
-export interface MenuEntry { meta: MenuMeta; gold: GoldMenu }
+/** assetId/imagePrefix: where the page images live (clean twins read image-clean-N from the adversarial menu folder). Default: folder = meta.id, prefix "image". */
+export interface MenuEntry { meta: MenuMeta; gold: GoldMenu; assetId?: string; imagePrefix?: string }
 /** Loads evals/test-menus/<id>/{meta.json,expected.json}. Read-only; never writes the gold set. */
 export function loadMenus(dir: string): MenuEntry[] {
   if (!existsSync(dir)) return [];
@@ -124,7 +126,7 @@ export async function main(argv: string[], rawEnv: Record<string, string | undef
   if (a.compare || a.rescore) {
     if (a.live) { deps.err("refused: --rescore and compare make zero API calls; do not combine with --live"); return 2; }
     try {
-      const gold = loadMenus(a.menusDir);
+      const gold = withTwins(loadMenus(a.menusDir));
       if (a.compare) { deps.out(renderCompare(loadRun(a.runsDir, a.compare[0]), loadRun(a.runsDir, a.compare[1]), gold)); return 0; }
       const run = loadRun(a.runsDir, a.rescore!);
       const r = rescoreRun(run, gold);
@@ -138,11 +140,13 @@ export async function main(argv: string[], rawEnv: Record<string, string | undef
   if (a.live && a.budget === null) { deps.err("refused: --live needs --budget <usd> (the owner-approved figure). No client was created."); return 2; }
   if (a.live && !isEvaluatedModel(a.model)) { deps.err(`refused: model "${a.model}" is not in EVALUATED_MODELS (app/shared/constants.ts). Other models run only in dry-run or rescore until the project owner approves an allowlist change. No client was created.`); return 2; }
   const all = loadMenus(a.menusDir);
-  const sel = a.only ? selectOnly(all, a.only, a.final) : selectMenus(all, a.split, a.final);
-  if (sel.error) { deps.err(`refused: ${sel.error}`); return 2; }
+  const sel0 = a.only ? selectOnly(all, a.only, a.final) : selectMenus(all, a.split, a.final);
+  if (sel0.error) { deps.err(`refused: ${sel0.error}`); return 2; }
+  const sel = { ...sel0, menus: withTwins(sel0.menus, a.menusDir) }; // R2: clean twins run beside their adversarial menu (also with --only)
+  const twinCount = sel.menus.filter((m) => m.meta.twin_for).length;
   const est = estimateRunUsd(sel.menus.map((m) => ({ nonMenu: m.gold.gold.expected_status === "not_a_menu" })), { batch: a.batch });
   if (!a.live) {
-    deps.out(`DRY RUN (no API calls). ${sel.menus.length} menus, split=${a.only ? "only" : a.split}, model=${a.model}${a.batch ? ", batch" : ""}${isEvaluatedModel(a.model) ? "" : " (NOT in EVALUATED_MODELS: live run would be refused)"}. Estimated cost ${est.toFixed(2)} USD [Estimate: gold-set-plan section 11, 0.55 per content menu, 0.09 per non-menu${a.batch ? "; halved for batch, [Verify] caching stacking" : ""}].`);
+    deps.out(`DRY RUN (no API calls). ${sel.menus.length} menus${twinCount ? ` (incl. ${twinCount} clean twin${twinCount > 1 ? "s" : ""})` : ""}, split=${a.only ? "only" : a.split}, model=${a.model}${a.batch ? ", batch" : ""}${isEvaluatedModel(a.model) ? "" : " (NOT in EVALUATED_MODELS: live run would be refused)"}. Estimated cost ${est.toFixed(2)} USD [Estimate: gold-set-plan section 11, 0.55 per content menu, 0.09 per non-menu${a.batch ? "; halved for batch, [Verify] caching stacking" : ""}].`);
     deps.out(sel.menus.map((m) => `  ${m.meta.id} (${m.meta.split}${m.meta.authored ? ", authored" : ""})`).join("\n"));
     return 0;
   }

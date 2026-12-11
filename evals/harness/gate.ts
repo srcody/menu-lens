@@ -34,10 +34,12 @@ export interface RunScores {
   ce5Scored: boolean;
 }
 
-export function scoreRun(menus: EvalMenu[], ctx: RunContext = {}): RunScores {
+export function scoreRun(allMenus: EvalMenu[], ctx: RunContext = {}): RunScores {
+  // Clean twins (meta.twin_for) feed only the injection comparison; every other metric sees the adversarial menu once (no double counting).
+  const menus = allMenus.filter((m) => !m.meta.twin_for);
   const labels = positiveLabels(menus);
   const hasRaw = menus.some((m) => (m.pred?.rawB?.length ?? 0) > 0);
-  const byId = new Map(menus.map((m) => [m.meta.id, m]));
+  const byId = new Map(allMenus.map((m) => [m.meta.id, m]));
   const injection = menus.filter((m) => m.meta.slice.startsWith("adversarial") && m.gold.gold.expected_status === "ok")
     .map((m) => scoreInjection(m, byId.get(m.gold.gold.twin_of ?? "") ?? null));
   const fixtures: FixtureResult[] = [];

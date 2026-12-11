@@ -30,6 +30,7 @@ export interface MenuMeta {
   split: "dev" | "held_out";
   authored: boolean;
   language: string;
+  twin_for?: string; // derived clean-twin entry: id of the adversarial menu it belongs to; excluded from every metric except the injection comparison
 }
 
 /** What the pipeline produced for one menu. `dishes` is post-stage-C (what users see). */

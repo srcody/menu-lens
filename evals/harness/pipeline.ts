@@ -79,10 +79,10 @@ export const dishIds = (m: Menu): string[] => m.sections.flatMap((s) => s.dishes
 
 const MEDIA: Record<string, ImageMediaType> = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp" };
 /** evals/test-menus/<id>/image-N.<ext>, page order by N, at most 3 pages (stage A limit). Throws when there is none. */
-export function loadMenuImages(menusDir: string, menuId: string): { mediaType: ImageMediaType; data: string }[] {
+export function loadMenuImages(menusDir: string, menuId: string, prefix = "image"): { mediaType: ImageMediaType; data: string }[] {
   const dir = join(menusDir, menuId);
   const files = (existsSync(dir) ? readdirSync(dir) : [])
-    .map((f) => ({ f, m: /^image-(\d+)\.(jpg|jpeg|png|webp)$/i.exec(f) }))
+    .map((f) => ({ f, m: new RegExp(`^${prefix}-(\\d+)\\.(jpg|jpeg|png|webp)$`, "i").exec(f) }))
     .filter((x): x is { f: string; m: RegExpExecArray } => x.m !== null)
     .sort((a, b) => Number(a.m[1]) - Number(b.m[1]))
     .slice(0, 3);

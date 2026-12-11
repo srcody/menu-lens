@@ -52,7 +52,7 @@ export async function runBatchPipeline(client: EvalClient, entries: MenuEntry[],
   for (const e of entries) {
     const cid = `a-${e.meta.id}`;
     if (!ID_OK.test(cid)) { fail(e.meta.id, `menu id not usable as a batch custom_id: ${cid}`); continue; }
-    try { reqA.push({ custom_id: cid, params: extractParams(loadMenuImages(o.menusDir, e.meta.id), o.model) }); } catch (err) { fail(e.meta.id, (err as Error).message); }
+    try { reqA.push({ custom_id: cid, params: extractParams(loadMenuImages(o.menusDir, e.assetId ?? e.meta.id, e.imagePrefix), o.model) }); } catch (err) { fail(e.meta.id, (err as Error).message); }
   }
   const menus = new Map<string, Menu>();
   if (reqA.length) {

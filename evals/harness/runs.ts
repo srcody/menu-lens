@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { costNano, usd, type Usage } from "./cost.js";
 import { evaluateGate, scoreRun, type GateResult, type RunScores } from "./gate.js";
 import type { MenuEntry } from "./cli.js";
+import { withTwins } from "./twins.js";
 import { predFromRaw, type RawStages } from "./pipeline.js";
 import type { EvalMenu, PredMenu } from "./types.js";
 
@@ -48,7 +49,7 @@ export function loadRun(runsDir: string, runId: string): SavedRun {
 
 /** Joins saved predictions to the CURRENT gold set, so gold/lexicon/scorer/stage-C changes take effect. Menus missing from the gold set are listed, not silently dropped. */
 export function rescoreRun(run: SavedRun, gold: MenuEntry[]): { menus: EvalMenu[]; missingGold: string[]; scores: RunScores; gate: GateResult } {
-  const byId = new Map(gold.map((g) => [g.meta.id, g]));
+  const byId = new Map(withTwins(gold).map((g) => [g.meta.id, g]));
   const menus: EvalMenu[] = [], missingGold: string[] = [];
   for (const s of run.menus) {
     const g = byId.get(s.menuId);

@@ -91,7 +91,12 @@ C1-C6 closed (C2 closed for es/pt/en only; ja/ar/fr open). New findings, open:
 
 ## Next (free, in order)
 1. DONE. 2. DONE. 2b. DONE. 4. DONE. 5 (diet-fit) DONE.
-6. Per-allergen guard: needs OWNER decision: ask-recall rule for cropped dishes (ask-recall-ruling.md, B1-B6) or Helen relabel of pc-01 Spring Rolls peanuts / Pad See Ew tree_nuts.
+## Crop-ask rule OD-13a DONE (owner approved; 3fcf7b3 labels, 34c1940 harness, 50563d5 spot-check, red-team review crop-ask-rule-review.md)
+- Blind visible_level labels: 6 pc-01 dishes, 90 cells (only menu with partial dishes). Partial blind: labeler saw uncropped gold text but no run output (disclose). Rosa spot-checked 30/90, 1 non-scoring disagreement.
+- Rescore: gate recall 100% (strict 99.6%), 3 crop-ask hits (pc-01 Spring Rolls peanuts, Pad See Ew tree_nuts, Green Curry soy), CE 0, diet-fit 90.4%. Guard: no rework trigger, but peanuts UNVERIFIED (29 dev positives < 30; full set has 33). REWORK.
+- Red team: Proceed with conditions. C1 freeze crop-ask-v1 + sha256 of visible-level.json in gate row, --final refuses on mismatch; C2 every final repeat includes pc-01, report stage-A crop detection x/6, cropped-dish-called-clear with stated->not_expected = Stop; C3 stage-C truncation backstop (description ends mid-word / trailing comma / "with|and|wit" -> force partial so C-2 runs; test with Pad See Ew); C4 report discloses partial blind and 6-dish basis, never quote 100% without strict; C5 = B6 badge "Unknown; ask your server" + crop note. Never lower MIN_POSITIVES.
+
+6. (was) Per-allergen guard: owner decided Option A (OD-13a), done above. Old text: ask-recall rule for cropped dishes (ask-recall-ruling.md, B1-B6) or Helen relabel of pc-01 Spring Rolls peanuts / Pad See Ew tree_nuts.
 7. Owner-approved paid: targeted enrich v3 rerun (~$0.53 x1 / ~$1.6 x3); key must be available in the container.
 2b-old. ai-evaluation-engineer (Noor): reconcile pc-01 s3-d3 condensed-milk records and name the F-2 failing dish; add allergen entry type to adjudicate-labels post-result log, run --check; add granola/muesli to oats pattern.
 2c. backend-engineer: vertical "FREE FROM:" lists (join cue line with following short lines, 2 tests). Viktor: does "100% vegan" raise milk/egg/seafood?

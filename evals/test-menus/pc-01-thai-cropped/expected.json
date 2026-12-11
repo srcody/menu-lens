@@ -1006,8 +1006,8 @@
             },
             {
               "allergen": "tree_nuts",
-              "level": "not_expected",
-              "evidence": null
+              "level": "possible",
+              "evidence": "stir-fried in the same wok as Pad See Ew (cashews) (tree nuts)"
             },
             {
               "allergen": "peanuts",

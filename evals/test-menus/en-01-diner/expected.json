@@ -1693,8 +1693,8 @@
             },
             {
               "allergen": "wheat",
-              "level": "not_expected",
-              "evidence": null
+              "level": "possible",
+              "evidence": "croutons are a common garnish on diner chef salads; not printed in the menu"
             },
             {
               "allergen": "soy",
@@ -1708,8 +1708,8 @@
             },
             {
               "allergen": "gluten_cereals",
-              "level": "not_expected",
-              "evidence": null
+              "level": "possible",
+              "evidence": "croutons are a common garnish on diner chef salads; not printed in the menu"
             },
             {
               "allergen": "celery",

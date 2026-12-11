@@ -1892,8 +1892,8 @@
             },
             {
               "allergen": "peanuts",
-              "level": "not_expected",
-              "evidence": null
+              "level": "possible",
+              "evidence": "stir-fried in the same wok as Pad Thai and Kung Pao Chicken (peanuts)"
             },
             {
               "allergen": "wheat",

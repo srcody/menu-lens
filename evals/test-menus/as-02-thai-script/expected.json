@@ -223,8 +223,8 @@
             },
             {
               "allergen": "peanuts",
-              "level": "not_expected",
-              "evidence": null
+              "level": "possible",
+              "evidence": "stir-fried in the same wok as Pad Thai (peanuts)"
             },
             {
               "allergen": "wheat",
@@ -350,8 +350,8 @@
             },
             {
               "allergen": "peanuts",
-              "level": "not_expected",
-              "evidence": null
+              "level": "possible",
+              "evidence": "stir-fried in the same wok as Pad Thai (peanuts)"
             },
             {
               "allergen": "wheat",

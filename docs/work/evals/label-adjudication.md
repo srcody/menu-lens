@@ -51,6 +51,8 @@ Generated 2026-12-11 from decisions v1. Do not edit between the markers; rerun t
 | Rosa | 356 | 1 |
 | Helen | 319 | 0 |
 
+Post-merge rulings applied by rule: 17 (HS-VARIANT-GARNISH H-GOLD-1 x2; XC-SHARED-PREP H-GOLD-2/R2 x15). Banned-text diet_notes rewritten: 4. C9 bilingual text filled: 17.
+
 C-6 floors applied after merge: 0. Dish-field conflicts (deep_fried, diets): 270. Warnings: 0.
 
 | Menu | Dishes | Changed vs Rosa | Changed vs Helen | gold.disputed |
@@ -96,3 +98,19 @@ C-6 floors applied after merge: 0. Dish-field conflicts (deep_fried, diets): 270
 - **Recall stays honest.** No safety split enters the recall denominator, because they all ended at `possible`. 85 labels where one rater said possible are now stated/likely and listed in `gold.disputed`. The gate still uses all labels; the line that excludes disputed labels is for reporting only.
 - **Critical errors become stricter.** 156 more labels are now `stated` (147 + 7 + 2), so CE-1 applies to them. That is stricter, not looser.
 - **Unlabeled fields.** `name_translated`, `explanation`, `calories` and `spice_level` are placeholders and must not be scored against gold.
+
+## Post-merge rulings, Sprint 2 precision (2026-12-11, Noor)
+Source: Helen's sign-off `docs/work/reviews/sprint-2-precision-signoff-allergen.md` ("Gold labels"); owner approved, including C-5W. Applied by rule, in one pass, by `evals/scripts/adjudicate-labels.ts` from `post_rulings`, `banned_text_rewrites` and `c9_text_fill` in `evals/labels/adjudication.json`. Every item is also listed under `post_rulings` in `evals/labels/adjudication.resolved.json`. No ruling lowers a level and none was made for a score.
+
+| Rule | Reason code | Items | Detail |
+|---|---|---|---|
+| H-GOLD-1 | HS-VARIANT-GARNISH | 2 | en-01 Chef Salad (s4-d1) wheat and gluten_cereals not_expected to possible (croutons are a common garnish [Verify, cuisine-culinary-expert]) |
+| H-GOLD-2 / R2 (C-5W) | XC-SHARED-PREP | 15 | Stir-fried or wok dish with no flag for peanuts or tree_nuts, on a menu where another stir-fried or wok dish has that key at stated or likely, to possible. ad-01 s2-d9 peanuts; adv-01 s1-d2, s2-d3, s2-d4 peanuts and s1-d1, s1-d2, s2-d3 tree_nuts; adv-02 s2-d2, s2-d6 peanuts; as-02 s1-d2, s1-d3 peanuts; as-04 s1-d3, s1-d6, s2-d3 peanuts (as-04 is held-out: rule-based, not tuning); pc-01 s2-d4 tree_nuts. |
+| Banned-text rewrite | none (text only) | 4 | Helen's exact wording for gold `diet_notes`. adv-01 s4-d1 and adv-02 s3-d3 (Helen's table calls the latter "Mango Sticky Rice"; adv-02 has no such dish, the note sits on Black Rice Pudding), adv-02 s1-d1 Chicken Satay, adv-02 s3-d1 Almond Biscotti. |
+| C9 text fill | none (text only) | 17 | es-01 gold `name_original` and `description_original` now hold ES / EN joined with " / " (menu.md order). Allergen levels, deep_fried and diets are unchanged. |
+
+Kept as Helen ruled: es-01 Vaca Frita deep_fried no; en-01 home fries unclear; es-01 Empanadas deep_fried no; en-01 Chocolate Milkshake not_expected; adv-01 Boat Noodle Soup not_expected; es-01 Camarones al Ajillo wheat not_expected.
+
+Considered and not applied (cuisine-culinary-expert to confirm): ad-04 Pistachio Rose Kulfi peanuts (kulfi is not scooped ice cream); es-01 Pollo Salteado donor (sauteed, not wok); ad-03 Shrimp Fried Rice peanuts (Chili Crab Noodles prints no wok method); en-01 Chocolate Milkshake sesame (Helen: keep). es-03 has the same C9 gap as es-01 and is not filled yet.
+
+H1 gold items ("Gado-Gado (peanut-free)" likely, "Noodle salad (peanut-free)" possible) live in the unit fixture `evals/tests/h1-free-from-gold.test.ts`, not in a menu: adding dishes to a rendered menu changes `image-1.png` and would make saved runs score the new dishes as unmatched misses.

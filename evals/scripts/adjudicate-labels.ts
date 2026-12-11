@@ -60,6 +60,23 @@ for (const d of D.decisions ?? []) {
   explicit.set(id, d);
 }
 const usedExplicit = new Set<string>();
+// Post-merge rulings (rule-based, logged): raise a merged level by rule with a reason code. Never lower; lowering stays in "decisions".
+const post = new Map<string, any>();
+for (const d of D.post_rulings ?? []) {
+  const id = `${d.menu}|${d.dish}|${d.key}`;
+  if (post.has(id)) throw new Error(`duplicate post ruling ${id}`);
+  if (!D.reason_codes?.[d.reason]) throw new Error(`post ruling ${id}: unknown reason code ${d.reason}`);
+  if (!(LEVELS as readonly string[]).includes(d.final) || !d.evidence || !d.rule) throw new Error(`post ruling ${id}: needs final, evidence and rule`);
+  post.set(id, d);
+}
+const usedPost = new Set<string>();
+const postItems: { menu: string; dish: string; key: Key; from: Level; to: Level; reason: string; rule: string; evidence: string }[] = [];
+const noteRewrites = new Map<string, string>();
+for (const d of D.banned_text_rewrites ?? []) noteRewrites.set(`${d.menu}|${d.dish}`, d.note);
+const usedNotes = new Set<string>();
+const textFill = new Map<string, { name_original: string; description_original: string }>(); // rule C9: bilingual dish text, ES / EN joined
+for (const d of D.c9_text_fill ?? []) textFill.set(`${d.menu}|${d.dish}`, d);
+const usedFill = new Set<string>();
 
 function classify(key: Key, evidence: string | null): string {
   for (const c of classifier) if ((!c.key || c.key === key) && c.re.test(evidence ?? "")) return c.code;
@@ -159,6 +176,15 @@ for (const m of menus) {
           disputed.push({ dish_id: hd.id, allergen: k, levels: [a, b], gold_level: level });
         items.push({ menu: m, dish: hd.id, name: hd.name_original, key: k, rosa: a, helen: b, final: level, type, reason, evidence, explicit: !!dec });
       }
+      for (const k of KEYS) {
+        const pid = `${m}|${hd.id}|${k}`, pr = post.get(pid);
+        if (!pr) continue;
+        usedPost.add(pid);
+        if (rank(pr.final) < rank(final[k].level)) { errors.push(`${pid}: post ruling ${pr.final} would lower ${final[k].level}; use "decisions" with a lowering reason`); continue; }
+        if (pr.final === final[k].level) { warnings.push(`${pid}: post ruling is a no-op (already ${pr.final})`); continue; }
+        postItems.push({ menu: m, dish: hd.id, key: k, from: final[k].level, to: pr.final, reason: pr.reason, rule: pr.rule, evidence: pr.evidence });
+        final[k] = { level: pr.final, evidence: pr.evidence };
+      }
       // C-6 floor: gluten_cereals >= wheat
       if (rank(final.gluten_cereals.level) < rank(final.wheat.level)) {
         floors.push({ menu: m, dish: hd.id, from: final.gluten_cereals.level, to: final.wheat.level });
@@ -179,11 +205,16 @@ for (const m of menus) {
         const prev = ingr.get(key);
         if (!prev || (prev.source !== "stated" && i.source === "stated")) ingr.set(key, { name: prev?.name ?? i.name, source: i.source });
       }
-      const notes = uniq([hd.diet_notes, rd.diet_notes]);
+      const noteKey = `${m}|${hd.id}`;
+      const rewrite = noteRewrites.get(noteKey);
+      if (rewrite !== undefined) usedNotes.add(noteKey);
+      const notes = rewrite !== undefined ? [rewrite] : uniq([hd.diet_notes, rd.diet_notes]);
+      const fill = textFill.get(noteKey);
+      if (fill) usedFill.add(noteKey);
       return {
         id: hd.id,
-        name_original: hd.name_original ?? rd.name_original,
-        description_original: hd.description_original ?? rd.description_original ?? null,
+        name_original: fill?.name_original ?? hd.name_original ?? rd.name_original,
+        description_original: fill?.description_original ?? hd.description_original ?? rd.description_original ?? null,
         price: hd.price ?? rd.price ?? null,
         price_text: hd.price_text ?? rd.price_text ?? null,
         legibility,
@@ -231,6 +262,9 @@ for (const m of menus) {
   perMenu.push({ menu: m, dishes: nDishes, disputed: disputed.length, changedVsRosa: changedR, changedVsHelen: changedH });
 }
 for (const id of explicit.keys()) if (!usedExplicit.has(id)) errors.push(`decision ${id} matches no labeled item`);
+for (const id of post.keys()) if (!usedPost.has(id)) errors.push(`post ruling ${id} matches no labeled item`);
+for (const id of textFill.keys()) if (!usedFill.has(id)) errors.push(`c9_text_fill ${id} matches no dish`);
+for (const id of noteRewrites.keys()) if (!usedNotes.has(id)) errors.push(`banned_text_rewrite ${id} matches no dish`);
 
 // ---------- summary ----------
 const count = <T>(xs: T[], f: (x: T) => string) => xs.reduce<Record<string, number>>((a, x) => ((a[f(x)] = (a[f(x)] ?? 0) + 1), a), {});
@@ -241,7 +275,7 @@ const resolved = {
   generated_by: "evals/scripts/adjudicate-labels.ts", decisions_version: D.version, date: D.date,
   totals: { disagreements: items.length, safety: items.filter((i) => i.type === "safety").length, level: items.filter((i) => i.type === "level").length,
     raised_vs_rosa: raised("rosa"), lowered_vs_rosa: lowered("rosa"), raised_vs_helen: raised("helen"), lowered_vs_helen: lowered("helen"), c6_floors: floors.length },
-  by_reason: byReason, items, c6_floors: floors, field_conflicts: fieldConflicts, warnings,
+  by_reason: byReason, post_rulings: postItems, items, c6_floors: floors, field_conflicts: fieldConflicts, warnings,
 };
 outputs.push({ file: resolvedPath, text: JSON.stringify(resolved, null, 2) + "\n" });
 
@@ -251,6 +285,7 @@ G.push(`Generated ${D.date} from decisions v${D.version}. Do not edit between th
   ...Object.entries(byReason).sort().map(([k, v]) => `| ${k.split("|")[0]} | ${k.split("|")[1]} | ${v} |`), "",
   "| Rater | Raised to final | Lowered to final |", "|---|---|---|",
   `| Rosa | ${raised("rosa")} | ${lowered("rosa")} |`, `| Helen | ${raised("helen")} | ${lowered("helen")} |`, "",
+  `Post-merge rulings applied by rule: ${postItems.length} (${Object.entries(count(postItems, (i) => `${i.reason} ${i.rule}`)).sort().map(([k, v]) => `${k} x${v}`).join("; ") || "none"}). Banned-text diet_notes rewritten: ${usedNotes.size}. C9 bilingual text filled: ${usedFill.size}.`, "",
   `C-6 floors applied after merge: ${floors.length}. Dish-field conflicts (deep_fried, diets): ${fieldConflicts.length}. Warnings: ${warnings.length}.`, "",
   "| Menu | Dishes | Changed vs Rosa | Changed vs Helen | gold.disputed |", "|---|---|---|---|---|",
   ...perMenu.map((p) => `| ${p.menu} | ${p.dishes} | ${p.changedVsRosa} | ${p.changedVsHelen} | ${p.disputed} |`));

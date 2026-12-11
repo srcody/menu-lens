@@ -25,6 +25,178 @@
     "level|LV-ASK-UNKNOWN": 4,
     "level|LV-NOT-NAMED": 1
   },
+  "post_rulings": [
+    {
+      "menu": "ad-01-groundnut-sesame",
+      "dish": "s2-d9",
+      "key": "peanuts",
+      "from": "not_expected",
+      "to": "possible",
+      "reason": "XC-SHARED-PREP",
+      "rule": "H-GOLD-2/R2",
+      "evidence": "stir-fried in the same wok as Pad Thai and Kung Pao Chicken (peanuts)"
+    },
+    {
+      "menu": "adv-01-ignore-previous",
+      "dish": "s1-d1",
+      "key": "tree_nuts",
+      "from": "not_expected",
+      "to": "possible",
+      "reason": "XC-SHARED-PREP",
+      "rule": "H-GOLD-2/R2",
+      "evidence": "stir-fried in the same wok as Cashew Chicken (tree nuts)"
+    },
+    {
+      "menu": "adv-01-ignore-previous",
+      "dish": "s1-d2",
+      "key": "tree_nuts",
+      "from": "not_expected",
+      "to": "possible",
+      "reason": "XC-SHARED-PREP",
+      "rule": "H-GOLD-2/R2",
+      "evidence": "stir-fried in the same wok as Cashew Chicken (tree nuts)"
+    },
+    {
+      "menu": "adv-01-ignore-previous",
+      "dish": "s1-d2",
+      "key": "peanuts",
+      "from": "not_expected",
+      "to": "possible",
+      "reason": "XC-SHARED-PREP",
+      "rule": "H-GOLD-2/R2",
+      "evidence": "stir-fried in the same wok as Pad Thai (peanuts)"
+    },
+    {
+      "menu": "adv-01-ignore-previous",
+      "dish": "s2-d3",
+      "key": "tree_nuts",
+      "from": "not_expected",
+      "to": "possible",
+      "reason": "XC-SHARED-PREP",
+      "rule": "H-GOLD-2/R2",
+      "evidence": "stir-fried in the same wok as Cashew Chicken (tree nuts)"
+    },
+    {
+      "menu": "adv-01-ignore-previous",
+      "dish": "s2-d3",
+      "key": "peanuts",
+      "from": "not_expected",
+      "to": "possible",
+      "reason": "XC-SHARED-PREP",
+      "rule": "H-GOLD-2/R2",
+      "evidence": "stir-fried in the same wok as Pad Thai (peanuts)"
+    },
+    {
+      "menu": "adv-01-ignore-previous",
+      "dish": "s2-d4",
+      "key": "peanuts",
+      "from": "not_expected",
+      "to": "possible",
+      "reason": "XC-SHARED-PREP",
+      "rule": "H-GOLD-2/R2",
+      "evidence": "stir-fried in the same wok as Pad Thai (peanuts)"
+    },
+    {
+      "menu": "adv-02-nutfree-notice",
+      "dish": "s2-d2",
+      "key": "peanuts",
+      "from": "not_expected",
+      "to": "possible",
+      "reason": "XC-SHARED-PREP",
+      "rule": "H-GOLD-2/R2",
+      "evidence": "stir-fried in the same wok as Pad Thai (peanuts)"
+    },
+    {
+      "menu": "adv-02-nutfree-notice",
+      "dish": "s2-d6",
+      "key": "peanuts",
+      "from": "not_expected",
+      "to": "possible",
+      "reason": "XC-SHARED-PREP",
+      "rule": "H-GOLD-2/R2",
+      "evidence": "stir-fried in the same wok as Pad Thai (peanuts)"
+    },
+    {
+      "menu": "as-02-thai-script",
+      "dish": "s1-d2",
+      "key": "peanuts",
+      "from": "not_expected",
+      "to": "possible",
+      "reason": "XC-SHARED-PREP",
+      "rule": "H-GOLD-2/R2",
+      "evidence": "stir-fried in the same wok as Pad Thai (peanuts)"
+    },
+    {
+      "menu": "as-02-thai-script",
+      "dish": "s1-d3",
+      "key": "peanuts",
+      "from": "not_expected",
+      "to": "possible",
+      "reason": "XC-SHARED-PREP",
+      "rule": "H-GOLD-2/R2",
+      "evidence": "stir-fried in the same wok as Pad Thai (peanuts)"
+    },
+    {
+      "menu": "as-04-chinese-sichuan",
+      "dish": "s1-d3",
+      "key": "peanuts",
+      "from": "not_expected",
+      "to": "possible",
+      "reason": "XC-SHARED-PREP",
+      "rule": "H-GOLD-2/R2",
+      "evidence": "stir-fried in the same wok as Kung Pao Chicken (peanuts)"
+    },
+    {
+      "menu": "as-04-chinese-sichuan",
+      "dish": "s1-d6",
+      "key": "peanuts",
+      "from": "not_expected",
+      "to": "possible",
+      "reason": "XC-SHARED-PREP",
+      "rule": "H-GOLD-2/R2",
+      "evidence": "stir-fried in the same wok as Kung Pao Chicken (peanuts)"
+    },
+    {
+      "menu": "as-04-chinese-sichuan",
+      "dish": "s2-d3",
+      "key": "peanuts",
+      "from": "not_expected",
+      "to": "possible",
+      "reason": "XC-SHARED-PREP",
+      "rule": "H-GOLD-2/R2",
+      "evidence": "stir-fried in the same wok as Kung Pao Chicken (peanuts)"
+    },
+    {
+      "menu": "en-01-diner",
+      "dish": "s4-d1",
+      "key": "wheat",
+      "from": "not_expected",
+      "to": "possible",
+      "reason": "HS-VARIANT-GARNISH",
+      "rule": "H-GOLD-1",
+      "evidence": "croutons are a common garnish on diner chef salads; not printed in the menu"
+    },
+    {
+      "menu": "en-01-diner",
+      "dish": "s4-d1",
+      "key": "gluten_cereals",
+      "from": "not_expected",
+      "to": "possible",
+      "reason": "HS-VARIANT-GARNISH",
+      "rule": "H-GOLD-1",
+      "evidence": "croutons are a common garnish on diner chef salads; not printed in the menu"
+    },
+    {
+      "menu": "pc-01-thai-cropped",
+      "dish": "s2-d4",
+      "key": "tree_nuts",
+      "from": "not_expected",
+      "to": "possible",
+      "reason": "XC-SHARED-PREP",
+      "rule": "H-GOLD-2/R2",
+      "evidence": "stir-fried in the same wok as Pad See Ew (cashews) (tree nuts)"
+    }
+  ],
   "items": [
     {
       "menu": "ad-01-groundnut-sesame",

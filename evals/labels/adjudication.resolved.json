@@ -29,6 +29,16 @@
   "post_rulings": [
     {
       "menu": "ad-01-groundnut-sesame",
+      "dish": "s1-d4",
+      "key": "crustacean_shellfish",
+      "from": "not_expected",
+      "to": "possible",
+      "reason": "HS-SAUCE-STOCK",
+      "rule": "POST-RESULT 2026-12-11 step2 (docs/work/reviews/2026-12-11-step2-allergen-rulings.md R1; made after seeing B3 run 20261211-182948-claude-opus-5-5)",
+      "evidence": "some chili crisps contain dried shrimp"
+    },
+    {
+      "menu": "ad-01-groundnut-sesame",
       "dish": "s2-d9",
       "key": "peanuts",
       "from": "not_expected",
@@ -189,6 +199,16 @@
     },
     {
       "menu": "pc-01-thai-cropped",
+      "dish": "s1-d3",
+      "key": "fish",
+      "from": "not_expected",
+      "to": "possible",
+      "reason": "HS-SAUCE-STOCK",
+      "rule": "POST-RESULT 2026-12-11 step2 (docs/work/reviews/2026-12-11-step2-allergen-rulings.md R1; made after seeing B3 run 20261211-182948-claude-opus-5-5)",
+      "evidence": "house dressing recipe unknown (cut off in photo); Thai house dressings may use fish sauce"
+    },
+    {
+      "menu": "pc-01-thai-cropped",
       "dish": "s2-d4",
       "key": "tree_nuts",
       "from": "not_expected",
@@ -199,6 +219,15 @@
     }
   ],
   "post_result_changes": [
+    {
+      "kind": "allergen",
+      "menu": "ad-01-groundnut-sesame",
+      "dish": "s1-d4",
+      "field": "crustacean_shellfish",
+      "from": "not_expected",
+      "to": "possible",
+      "rule": "HS-SAUCE-STOCK POST-RESULT 2026-12-11 step2 (docs/work/reviews/2026-12-11-step2-allergen-rulings.md R1; made after seeing B3 run 20261211-182948-claude-opus-5-5)"
+    },
     {
       "kind": "diet",
       "menu": "ad-01-groundnut-sesame",
@@ -216,6 +245,15 @@
       "from": "yes",
       "to": "unclear",
       "rule": "docs/work/reviews/free-from-floor-and-diet-gold-ruling.md §3 (same)"
+    },
+    {
+      "kind": "diet",
+      "menu": "ad-01-groundnut-sesame",
+      "dish": "s1-d4",
+      "field": "kosher_style",
+      "from": "yes",
+      "to": "unclear",
+      "rule": "docs/work/reviews/2026-12-11-step2-allergen-rulings.md R1 (crustacean_shellfish now possible; dietary-rules: no yes beside an in-doubt relevant allergen)"
     },
     {
       "kind": "status",
@@ -242,6 +280,15 @@
       "from": "unclear",
       "to": "no",
       "rule": "GF-WHEAT-STATED-LIKELY"
+    },
+    {
+      "kind": "allergen",
+      "menu": "pc-01-thai-cropped",
+      "dish": "s1-d3",
+      "field": "fish",
+      "from": "not_expected",
+      "to": "possible",
+      "rule": "HS-SAUCE-STOCK POST-RESULT 2026-12-11 step2 (docs/work/reviews/2026-12-11-step2-allergen-rulings.md R1; made after seeing B3 run 20261211-182948-claude-opus-5-5)"
     },
     {
       "kind": "diet",

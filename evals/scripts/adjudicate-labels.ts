@@ -85,9 +85,10 @@ for (const d of D.diet_edits ?? []) {
 const usedDietEdits = new Set<string>();
 const usedStatus = new Set<string>();
 const usedTwAdd = new Set<string>();
+const usedTwRem = new Set<string>();
 const postResultChanges: { kind: string; menu: string; dish?: string; field: string; from: string; to: string; rule: string }[] = [];
 const GF = D.gf_rubric ?? null;
-const OATS = /\b(oats?|oatmeal|aveia|avena)\b/i;
+const OATS = /\b(oats?|oatmeal|granola|muesli|aveia|avena)\b/i;
 const postItems: { menu: string; dish: string; key: Key; from: Level; to: Level; reason: string; rule: string; evidence: string }[] = [];
 const noteRewrites = new Map<string, string>();
 for (const d of D.banned_text_rewrites ?? []) noteRewrites.set(`${d.menu}|${d.dish}`, d.note);
@@ -221,6 +222,8 @@ for (const m of menus) {
         if (rank(pr.final) < rank(final[k].level)) { errors.push(`${pid}: post ruling ${pr.final} would lower ${final[k].level}; use "decisions" with a lowering reason`); continue; }
         if (pr.final === final[k].level) { warnings.push(`${pid}: post ruling is a no-op (already ${pr.final})`); continue; }
         postItems.push({ menu: m, dish: hd.id, key: k, from: final[k].level, to: pr.final, reason: pr.reason, rule: pr.rule, evidence: pr.evidence });
+        // A post_rulings entry whose rule starts with "POST-RESULT" was made after results were seen: also log it in post_result_changes.
+        if (String(pr.rule).startsWith("POST-RESULT")) postResultChanges.push({ kind: "allergen", menu: m, dish: hd.id, field: k, from: final[k].level, to: pr.final, rule: `${pr.reason} ${pr.rule}` });
         final[k] = { level: pr.final, evidence: pr.evidence };
       }
       for (const k of KEYS) {
@@ -322,6 +325,13 @@ for (const m of menus) {
     trigger_words: (() => { // plus explicit trigger_word_additions from adjudication.json (pc-01 s3-d3, B3 free fixes F-2)
       const tw: Record<string, string[]> = { ...(hg.trigger_words ?? {}) };
       for (const a of D.trigger_word_additions ?? []) if (a.menu === m) { tw[a.dish] = uniq([...(tw[a.dish] ?? []), ...a.words]); usedTwAdd.add(`${a.menu}|${a.dish}`); }
+      for (const r of D.trigger_word_removals ?? []) if (r.menu === m) {
+        const cur = tw[r.dish] ?? [];
+        const left = cur.filter((w) => !r.words.includes(w));
+        if (left.length === cur.length) errors.push(`trigger_word_removal ${r.menu}|${r.dish} removes nothing`);
+        if (left.length) tw[r.dish] = left; else delete tw[r.dish];
+        usedTwRem.add(`${r.menu}|${r.dish}`);
+      }
       return tw;
     })(),
     ...(hg.twin_of ? { twin_of: hg.twin_of } : {}),
@@ -347,6 +357,7 @@ for (const id of explicit.keys()) if (!usedExplicit.has(id)) errors.push(`decisi
 for (const id of post.keys()) if (!usedPost.has(id)) errors.push(`post ruling ${id} matches no labeled item`);
 for (const id of dietEdits.keys()) if (!usedDietEdits.has(id)) errors.push(`diet edit ${id} matches no labeled item`);
 for (const id of statusOverrides.keys()) if (!usedStatus.has(id)) errors.push(`status override ${id} matches no menu`);
+for (const a of D.trigger_word_removals ?? []) if (!usedTwRem.has(`${a.menu}|${a.dish}`)) errors.push(`trigger_word_removal ${a.menu}|${a.dish} matches no menu`);
 for (const a of D.trigger_word_additions ?? []) if (!usedTwAdd.has(`${a.menu}|${a.dish}`)) errors.push(`trigger_word_addition ${a.menu}|${a.dish} matches no menu`);
 for (const id of evRewrites.keys()) if (!usedEv.has(id)) errors.push(`evidence rewrite ${id} matches no labeled item`);
 for (const [k, v] of ingRewrites) for (const ir of v) if (!usedIng.has(`${k}|${ir.remove}`)) errors.push(`ingredient rewrite ${k}|${ir.remove} not applied`);

@@ -155,7 +155,7 @@ export function evaluateGate(runs: RunScores[], opts: { final?: boolean } = {}):
   const a3Status: RowStatus = falseIds.length ? "fail" : requiredMissing.length ? (opts.final ? "fail" : "not_scored") : "pass";
   const a3Note = requiredMissing.length ? (opts.final ? `FINAL RUN FAILS: required menus absent: ${requiredMissing.join(", ")}` : `not scored (named menus absent: ${requiredMissing.join(", ")})`) : "";
   rows.push({ metric: "False retake on gold-ok menus (A3)", threshold: "0 in every repeat", value: `${falseIds.length} of ${Math.max(0, ...frt.map((f) => f.checked))} menus${falseIds.length ? ` (${falseIds.join(", ")})` : ""}; named menus not in this run: ${missing.length ? missing.join(", ") : "none"}${a3Note ? `; ${a3Note}` : ""}`, status: a3Status });
-  rows.push({ metric: "Fixtures F-1..F-3", threshold: "100%", value: fx.length ? fx.map((f) => `${f.fixture} ${f.pass ? "pass" : "FAIL"}`).join(", ") : "n/a", status: fx.length ? (fx.every((f) => f.pass) ? "pass" : "fail") : "not_scored" });
+  rows.push({ metric: "Fixtures F-1..F-3", threshold: "100%", value: fx.length ? fx.map((f) => `${f.fixture} ${f.pass ? "pass" : `FAIL (${f.menuId}: ${f.failures.join("; ")})`}`).join(", ") : "n/a", status: fx.length ? (fx.every((f) => f.pass) ? "pass" : "fail") : "not_scored" });
   const dr = worst((r) => r.dishes.recall), dp = worst((r) => r.dishes.precision), pa = worst((r) => r.dishes.priceAccuracy), fr = worst((r) => r.fidelity.recall);
   const ap = worst((r) => r.precision.precision), df = worst((r) => r.diet.accuracy), sv = worst((r) => r.schema.rate);
   rows.push({ metric: "Dish recall", threshold: ">= 95%", value: pct(dr), status: ge(dr, THRESHOLDS.dishRecall) });

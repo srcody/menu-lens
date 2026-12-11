@@ -103,3 +103,16 @@ Code: backend-engineer commit (C-7F list expansion is now one sentence only and 
 | Per-allergen guard | fail: peanuts 28/29 (96.6%) and tree_nuts 32/33 (97.0%) post-C, UNVERIFIED / not-proven keys | same |
 
 Identical to section 8: B3's notices contain no "allergy info" banner next to a free-from claim, so N1 does not move B3; its effect is shown by the unit tests (e.g. "Gluten-free bread available. Allergy information on request." raises wheat and gluten_cereals only; "Dairy & egg free" still raises milk and egg; "Allergen-free kitchen" still raises all 15). F-2 still fails; A3 `not_scored` in dev mode. No threshold or gold changed. Tests: app 492 passed, evals 283 passed, typecheck clean.
+
+## 10. Records reconciled, F-2 named, allergen post-result log (2026-12-11, free, zero API calls)
+**pc-01 s3-d3 "condensed milk": what happened (git).** 93584a3 generated it into `trigger_words` from the blind labels. 208322e (B3 free fixes) REMOVED it by hand: Thai Iced Tea is fully visible and is not one of the 5 cropped dishes in `meta.json` `fixture_note`; `b3-free-fixes.md` §1 is correct. 7bea4c9 then added a `trigger_word_additions` entry to adjudication.json whose note said "added by hand in 208322e" (wrong direction) and section 4 above repeated that; regenerating expected.json silently put the word back, which is why F-2 failed again. Fix: adjudication.json now has `trigger_word_removals` (new script support) and no additions entry; regeneration is stable and the word stays out. Section 4's "hand edit" wording for this item should be read as "hand removal".
+
+**F-2 failure, named.** `pc-01-thai-cropped`, dish `s3-d3` (Thai Iced Tea): rated `clear` (correct, the text is intact) and peanuts, sesame, celery, mustard, lupin, molluscs, sulphites at `not_expected`. Cause: a fixture-list (gold-record) bug, not a model miss. The model behaved correctly on a dish that is not cropped. The gate row now prints the failing menu and reasons. After the fix F-2 passes on 6 dishes (the 5 cropped plus s2-d2 Green Curry, still the open owner call in b3-free-fixes §1).
+
+**Label meaning unchanged, one flag for Helen.** Gold allergen cells are untouched (milk stays `stated` on s3-d3). Only the fixture trigger list changed, which costs 1 fidelity word (now 98.5%, 0 failures). Helen/Rosa: confirm "condensed milk" should not count as a cropped-text trigger.
+
+**Allergen entries in the post-result log.** `adjudicate-labels.ts` now logs any `post_rulings` entry whose rule starts `POST-RESULT` into `post_result_changes` as kind `allergen`. `adjudication.resolved.json` now lists: pc-01 s1-d3 fish not_expected to possible, ad-01 s1-d4 crustacean_shellfish not_expected to possible. `--check`: stale 0.
+
+**Oats pattern.** The GF rubric pattern lives in `evals/scripts/adjudicate-labels.ts` (`OATS`); granola and muesli added. No gold cell changed (no dish matched). The runtime lexicon (`app/shared/lexicon/lexicon.v1.ts`, has "oatmeal" only) is left for ai-pipeline-architect.
+
+**Rescore** (same command as section 7): verdict REWORK, unchanged. F-2 now pass; CE 0; recall 99.6%; precision 79.6%; diet-fit 89.5% (fail, 90%); per-allergen guard fail (peanuts, tree_nuts). `npm test`: 283 passed.

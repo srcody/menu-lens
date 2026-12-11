@@ -47,3 +47,20 @@
 1. Close the R1 remainder, C4 and C5, and the S8 landmark finding (qa-test-engineer, frontend-engineer).
 2. Deploy to Netlify with the key only in Netlify env vars (backend-engineer), and run a real-phone smoke test. Any live calls need owner approval.
 3. Final B6 eval run (owner photos and paid-run approval), then the privacy review, demo script and slides.
+
+## Update: top-3 item 1 done (2026-12-11)
+- **R1 closed** (qa-test-engineer, 0a53143 + 033ed6c): S7 groups and picks identical with and without claims; exact es/pt-BR a11y names tested.
+- **C4 closed** (033ed6c): pt-BR render tests for S7, S8, S11; "no safe" scan covers en/es/pt-BR.
+- **C5 closed** (033ed6c): `app/e2e/exif-strip.spec.ts` uploads a JPEG with an Exif GPS segment and proves `/extract` receives no APP1/Exif/GPS bytes.
+- **S8 `landmark-unique` fixed** (0106785): the disclaimer is a plain block.
+- Checks: 625 unit tests, typecheck, build, 2 E2E. Axe reports 0 violations on S7, S8 and S11 (en). `npm run e2e` now builds first.
+- **Still open:**
+  - Axe on es/pt-BR screens and on onboarding and scan.
+  - Failure-path E2E (offline, not-a-menu).
+  - Real phone photos.
+  - Style check of the es/pt C1/C2 strings.
+  - Native-speaker sign-off for `CARD_REVIEWED`.
+  - Per-dish free-from floor (ai-pipeline-architect).
+  - es/pt C-8 words.
+  - `npm audit`.
+  - PNG icons.

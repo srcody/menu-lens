@@ -42,17 +42,17 @@ const TEMPLATE: Readonly<Record<CardLang, Template>> = {
     intro: "Tengo una alergia alimentaria grave.",
     cannotEat: "No puedo comer:",
     small: "Incluso una cantidad pequeña puede ponerme muy mal.",
-    ask: "Por favor, dígame qué platos contienen esto, también en salsas, aceites, caldos, aderezos y guarniciones.",
-    crossContact: "Por favor, dígame también si la comida se cocina en freidoras, sartenes o superficies compartidas.",
+    ask: "Por favor, dígame qué platos contienen estos alimentos, también en salsas, aceites, caldos, aderezos (aliños) y adornos.",
+    crossContact: "Por favor, dígame también si la comida se cocina en freidoras o sartenes compartidas, o sobre superficies compartidas.",
     thanks: "Muchas gracias por su ayuda.",
   },
   "pt-BR": {
     intro: "Tenho uma alergia alimentar grave.",
     cannotEat: "Não posso comer:",
     small: "Mesmo uma pequena quantidade pode me deixar muito mal.",
-    ask: "Por favor, me diga quais pratos contêm isso, inclusive em molhos, óleos, caldos, temperos e guarnições.",
-    crossContact: "Por favor, me diga também se a comida é preparada em fritadeiras, panelas ou superfícies compartilhadas.",
-    thanks: "Muito obrigado pela sua ajuda.",
+    ask: "Por favor, me diga quais pratos contêm esses alimentos, inclusive em molhos, óleos, caldos, molhos de salada e enfeites.",
+    crossContact: "Por favor, me diga também se a comida é preparada em fritadeiras, panelas ou frigideiras compartilhadas, ou em superfícies compartilhadas.",
+    thanks: "Agradeço muito pela sua ajuda.",
   },
 };
 
@@ -76,19 +76,19 @@ export const CARD_GLOSSARY: Readonly<Record<CardLang, Readonly<Record<AllergenKe
     sulphites: "sulphites (wine, dried fruit, sulphur dioxide)",
   },
   es: {
-    milk: "leche (queso, mantequilla, nata)",
+    milk: "leche (queso, mantequilla, nata o crema de leche)",
     egg: "huevo (mayonesa, clara, yema)",
     fish: "pescado (anchoas, atún, salsa de pescado)",
-    crustacean_shellfish: "crustáceos (gambas, cangrejo, langosta)",
-    tree_nuts: "frutos secos de cáscara (almendras, nueces, anacardos)",
-    peanuts: "cacahuete o maní (aceite de cacahuete, salsa de cacahuete, crema de cacahuete)",
+    crustacean_shellfish: "crustáceos (gambas o camarones, cangrejo, langosta)",
+    tree_nuts: "frutos secos de cáscara (almendras, nueces, avellanas)",
+    peanuts: "cacahuete o maní (aceite de cacahuete, salsa de cacahuete, mantequilla de cacahuete)",
     wheat: "trigo (harina, pan, pasta)",
-    soy: "soja (salsa de soja, tofu, bebida de soja)",
+    soy: "soja o soya (salsa de soja, tofu, leche de soja)",
     sesame: "sésamo o ajonjolí (semillas de sésamo, tahini, aceite de sésamo)",
     gluten_cereals: "cereales con gluten (trigo, centeno, cebada)",
-    celery: "apio (tallos de apio, apionabo, sal de apio)",
+    celery: "apio (tallos de apio, apio nabo, sal de apio)",
     mustard: "mostaza (semillas de mostaza, mostaza preparada, salsa de mostaza)",
-    lupin: "altramuz (harina de altramuz, semillas de altramuz)",
+    lupin: "altramuz o lupino (harina de altramuz, semillas de altramuz)",
     molluscs: "moluscos (mejillones, almejas, ostras)",
     sulphites: "sulfitos (vino, fruta seca, dióxido de azufre)",
   },
@@ -103,10 +103,10 @@ export const CARD_GLOSSARY: Readonly<Record<CardLang, Readonly<Record<AllergenKe
     soy: "soja (molho de soja, tofu, leite de soja)",
     sesame: "gergelim (sementes de gergelim, tahine, óleo de gergelim)",
     gluten_cereals: "cereais com glúten (trigo, centeio, cevada)",
-    celery: "aipo (talos de aipo, aipo-rábano, sal de aipo)",
+    celery: "aipo ou salsão (talos de aipo, aipo-rábano, sal de aipo)",
     mustard: "mostarda (sementes de mostarda, mostarda pronta, molho de mostarda)",
     lupin: "tremoço (farinha de tremoço, sementes de tremoço)",
-    molluscs: "moluscos (mexilhões, amêijoas, ostras)",
+    molluscs: "moluscos (mexilhões, vôngoles, ostras)",
     sulphites: "sulfitos (vinho, frutas secas, dióxido de enxofre)",
   },
 };
@@ -128,6 +128,16 @@ export function buildCardText(lang: CardLang, allergens: readonly AllergenKey[])
   const t = TEMPLATE[lang];
   return { lang, ...t, items: allergens.map((a) => CARD_GLOSSARY[lang][a]) };
 }
+
+/**
+ * PROPOSED notice (final wording is allergen-safety-advisor's) for a menu language with no reviewed card, where the
+ * English card is shown instead. Shown in the user's language. Never claims the card is translated or checked.
+ */
+export const GAP_NOTICE: Readonly<Record<CardLang, string>> = {
+  en: "No reviewed card in this language yet. This card is in English.",
+  es: "Aún no hay una tarjeta revisada en este idioma. Esta tarjeta está en inglés.",
+  "pt-BR": "Ainda não há um cartão revisado neste idioma. Este cartão está em inglês.",
+};
 
 /** Menu language (BCP-47 from stage A) -> reviewed card language, or null for a gap language. */
 export function cardLangFor(menuLanguage: string | null | undefined): CardLang | null {

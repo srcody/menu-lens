@@ -9,7 +9,9 @@ import { BANNER_FAILED_ONE, CHECK_FAILED, EMPTY_STATE } from "../../shared/stage
 import { RESULT_COPY, askBadgeA11y, askBadgeText, disclaimerText } from "../../shared/ui/results-copy";
 import { allergens as mkAllergens, menuOf, wire } from "../../tests/stage-c/helpers";
 import { ApiError } from "../lib/api";
-import { CARD_GLOSSARY } from "../lib/server-card";
+import { CARD_GLOSSARY, buildCardText } from "../lib/server-card";
+import esJson from "../i18n/es.json";
+import enJson from "../i18n/en.json";
 import { defaultState, saveState } from "../lib/storage";
 import { AppStateProvider } from "../state";
 import { ResultsScreen } from "./ResultsScreen";
@@ -141,7 +143,7 @@ describe("S7 results, post-freeze", () => {
     setProfile(["sesame"], { language: "es" });
     mockApi(MENU);
     renderResults();
-    await screen.findByText(/Ask your server first|Best matches/);
+    await screen.findByText(new RegExp(esJson["group.ask.title"]));
     const es = askBadgeText("ask", "sesame", "es") as string;
     expect((await screen.findAllByText(es)).length).toBeGreaterThan(0);
     expect(screen.getAllByLabelText(askBadgeA11y("ask", "sesame", "es") as string).length).toBeGreaterThan(0);
@@ -188,7 +190,7 @@ describe("S11 server card", () => {
       expect(blocks[i]?.querySelectorAll("li").length).toBe(2);
     }
     expect(within(blocks[1] as HTMLElement).getByText("Please also tell me if food is cooked in shared fryers, pans or on shared surfaces.")).toBeTruthy();
-    expect(within(blocks[0] as HTMLElement).getByText(/freidoras, sartenes o superficies compartidas/)).toBeTruthy();
+    expect(within(blocks[0] as HTMLElement).getByText(buildCardText("es", ["peanuts"]).crossContact)).toBeTruthy();
     expect(within(dialog).getByTestId("disclaimer").textContent).toBe(disclaimerText("en"));
     expect(dialog.textContent).not.toMatch(/Pad Thai|Green curry|Soup/); // never lists dishes
     expect(screen.queryByText(/machine-translated/)).toBeNull(); // es is a template language
@@ -218,7 +220,7 @@ describe("no screen says 'safe'", () => {
       setProfile(["peanuts", "sesame"], { language: lang, diets: ["vegan"] });
       mockApi(bigMenu(), { wires: bigWires(), hold: 1 });
       const s6 = renderResults();
-      await screen.findAllByText("Checking allergens…");
+      await screen.findAllByText((lang === "es" ? esJson : enJson)["badge.checking"]);
       expect(document.body.textContent).not.toMatch(bad);
       s6.unmount();
       mockApi(MENU);
@@ -227,7 +229,7 @@ describe("no screen says 'safe'", () => {
       expect(document.body.textContent).not.toMatch(bad);
       await u.click(screen.getAllByRole("button", { name: "Pad Thai" })[0] as HTMLElement);
       expect(document.body.textContent).not.toMatch(bad);
-      await u.click(screen.getByRole("button", { name: /server card/i }));
+      await u.click(screen.getByRole("button", { name: new RegExp((lang === "es" ? esJson : enJson)["action.card.many"].split(" (")[0] ?? "", "i") }));
       expect(document.body.textContent).not.toMatch(bad);
       cleanup();
     }

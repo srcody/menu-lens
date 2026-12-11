@@ -26,6 +26,8 @@ export interface Lexicon {
   readonly notFryerPhrases: readonly { term: string; lang: LexLang; match?: MatchMode }[];
   readonly deepFriedTerms: readonly DeepFriedTerm[];
   readonly sectionTerms: readonly SectionTerm[];
+  /** v1.1 DRAFT: dish-name words that exempt a dish from the snacks_often_fried section floor only. Optional. */
+  readonly nonFriedItemTerms?: readonly { term: string; lang: LexLang; match?: MatchMode }[];
   readonly vagueNameTerms: readonly VagueNameTerm[];
   readonly noticeCues: readonly NoticeCue[];
   readonly freeFromCues: FreeFromCues;

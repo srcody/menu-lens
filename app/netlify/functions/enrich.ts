@@ -7,7 +7,7 @@ import { validateEnrichResponse, type EnrichResponseWire } from "../../shared/sc
 import { MAX_ENRICH_BODY_BYTES, RATE_LIMITS } from "./lib/config.js";
 import { guard, respond, toErrorResponse, withDefaults, type HandlerDeps } from "./lib/handler-core.js";
 import { TokenBucketLimiter } from "./lib/rate-limit.js";
-import { ENRICH_PROMPT_ID } from "./prompts/enrich.v1.js";
+import { ENRICH_PROMPT_ID } from "./prompts/enrich.v2.js";
 import { buildEnrich } from "./lib/request-builder.js";
 import { runStage, type RunResult } from "./lib/stage-runner.js";
 import { parseEnrichBody } from "./lib/validate-request.js";

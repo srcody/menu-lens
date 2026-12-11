@@ -10,6 +10,7 @@ export const LEXICON_V1: Lexicon = Object.freeze({
   notFryerPhrases: V1.NOT_FRYER_PHRASES,
   deepFriedTerms: V1.DEEP_FRIED_TERMS,
   sectionTerms: V1.SECTION_TERMS,
+  nonFriedItemTerms: V1.NON_FRIED_ITEM_TERMS,
   vagueNameTerms: V1.VAGUE_NAME_TERMS,
   noticeCues: V1.NOTICE_CUES,
   freeFromCues: V1.FREE_FROM_CUES,

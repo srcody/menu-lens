@@ -40,7 +40,7 @@ describe("F-5: meta envelope on every model response", () => {
     const a = await read(await ext([okMenu()]).h(extractReq()));
     expect(metaOf(a)).toEqual({ model: OPUS, prompt_id: "extract.v1", schema_version: "1.1", status: "ok", fail_reason: null });
     const b = await read(await enr([okEnrich()]).h(enrichReq()));
-    expect(metaOf(b)).toEqual({ model: OPUS, prompt_id: "enrich.v1", schema_version: "1.1", status: "ok", fail_reason: null });
+    expect(metaOf(b)).toEqual({ model: OPUS, prompt_id: "enrich.v2", schema_version: "1.1", status: "ok", fail_reason: null });
     expect(b.lines.filter((l) => l.type === "dish")).toHaveLength(1);
   });
   const cases: Record<string, Script> = {

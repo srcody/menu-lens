@@ -10,7 +10,9 @@
 // Status: v1 draft for sign-off. ES/PT/JA/AR terms need native-speaker review [Verify].
 // Medical content needs allergist or registered-dietitian review before public launch [Verify].
 
-export const LEXICON_VERSION = "lexicon.v1";
+export const LEXICON_VERSION = "lexicon.v1.1";
+// v1.1 (DRAFT, pending allergen-safety-advisor + ai-safety-red-team sign-off): (1) "cake" no longer fires on "fish cake(s)" (milk floor dropped; wheat and egg floors kept);
+// (2) NON_FRIED_ITEM_TERMS: clearly non-fried drinks/frozen items skip the snacks_often_fried SECTION floor only (their own name/description fried terms still apply).
 export const LEXICON_STATUS = "draft-v1: pending cuisine-culinary-expert and translation-localization-specialist review";
 
 // ---------------------------------------------------------------------------------------------
@@ -626,7 +628,9 @@ export const INGREDIENT_TERMS: Record<AllergenKey, IngredientTerm[]> = {
     { term: "pastry", lang: "en", floor: "likely" },
     { term: "pie", lang: "en", floor: "likely" },
     { term: "tart", lang: "en", floor: "likely" },
-    { term: "cake", lang: "en", floor: "likely", alsoFloors: { egg: "likely", milk: "likely" } },
+    { term: "cake", lang: "en", floor: "likely", alsoFloors: { egg: "likely", milk: "likely" }, unless: ["fish cake", "fish cakes"] },
+    { term: "fish cake", lang: "en", floor: "likely", alsoFloors: { egg: "likely" } }, // v1.1: keeps wheat + egg likely, drops milk
+    { term: "fish cakes", lang: "en", floor: "likely", alsoFloors: { egg: "likely" } },
     { term: "cookie", lang: "en", floor: "likely" },
     { term: "biscuit", lang: "en", floor: "likely" },
     { term: "waffle", lang: "en", floor: "likely", alsoFloors: { egg: "likely", milk: "likely" } },
@@ -1307,6 +1311,16 @@ export const DEEP_FRIED_TERMS: DeepFriedTerm[] = [
 //    fried / snacks_often_fried -> effective deep_fried >= unclear for dishes in the section
 //    bakery_dessert            -> C-6 tree_nuts >= possible for dishes in the section
 // ---------------------------------------------------------------------------------------------
+
+/** v1.1 (DRAFT): dish-name words for clearly non-fried drinks and frozen items. A dish whose own name matches skips ONLY the
+ *  snacks_often_fried section floor (e.g. "SIDES AND SWEETS"). Explicit "fried" sections, and any fried term in the dish's own
+ *  name or description, still apply. Not applied to baked goods or pies (a hand pie can be fried). */
+export const NON_FRIED_ITEM_TERMS: { term: string; lang: LexLang; match?: MatchMode }[] = [
+  { term: "milkshake", lang: "en" }, { term: "shake", lang: "en" }, { term: "shakes", lang: "en" }, { term: "smoothie", lang: "en" },
+  { term: "float", lang: "en" }, { term: "lemonade", lang: "en" }, { term: "soda", lang: "en" },
+  { term: "cocktail", lang: "en" }, { term: "ice cream", lang: "en" }, { term: "gelato", lang: "multi" }, { term: "sorbet", lang: "multi" },
+  { term: "sundae", lang: "en" },
+];
 
 export const SECTION_TERMS: SectionTerm[] = [
   // fried

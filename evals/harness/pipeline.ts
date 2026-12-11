@@ -5,7 +5,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { ENRICH_BATCH_MAX_DISHES, isEvaluatedModel } from "../../app/shared/constants.js";
-import { buildEnrichRequest } from "../../app/netlify/functions/prompts/enrich.v1.js";
+import { buildEnrichRequest } from "../../app/netlify/functions/prompts/enrich.v2.js";
 import { buildExtractRequest } from "../../app/netlify/functions/prompts/extract.v1.js";
 import type { ImageMediaType, MessagesRequestParams } from "../../app/netlify/functions/prompts/common.js";
 import { validateEnrichResponse, validateMenu, type Menu } from "../../app/shared/schema.js";

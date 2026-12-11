@@ -24,7 +24,7 @@ describe("C-2 legibility floor", () => {
 describe("C-4 keyword backstop", () => {
   it("exports the lexicon version", () => {
     expect(ACTIVE_LEXICON.version).toBe(LEXICON_VERSION);
-    expect(LEXICON_VERSION).toBe("lexicon.v1");
+    expect(LEXICON_VERSION).toBe("lexicon.v1.1");
   });
   it("ingredient word in name_original -> stated, accent and case insensitive", () => {
     const m = one("POLLO CON MANÍ");

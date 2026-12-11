@@ -2,7 +2,7 @@
 // (prompts/*.v1.ts, owner ai-pipeline-architect) produce the params; this layer adds `stream: true`,
 // applies the one allowed override (max_tokens on a truncation retry) and asserts the F-1 invariants.
 // It never adds `fallbacks`, `betas`, temperature/top_p/top_k, assistant prefill or tool_choice.
-import { buildEnrichRequest as promptEnrich } from "../prompts/enrich.v1.js";
+import { buildEnrichRequest as promptEnrich } from "../prompts/enrich.v2.js";
 import { buildExtractRequest as promptExtract } from "../prompts/extract.v1.js";
 import { buildRankRequest as promptRank, type RankInput } from "../prompts/rank.v1.js";
 import type { MessagesRequestParams } from "../prompts/common.js";

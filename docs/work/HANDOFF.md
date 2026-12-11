@@ -36,8 +36,18 @@ After free fixes (208322e): recall 99.6% ONLY because bl-01 (blurry menu, correc
 - 9th yes-to-no diet cell: ot-02 s1-d6 Grilled Halloumi GF (gold yes, pred no; wheat likely from lexicon term `pan`). pt-01 trigger confirmed: English "Cheese bread" lexicon hit; fixed in current code.
 - Tests: app 462, evals 276 (3 skipped), typecheck clean.
 
+## Red-team review DONE (7a4e12b): Proceed with conditions
+Record: docs/work/reviews/c7f-and-exemptions-redteam.md. 63 free probes: nothing lowered a level, no allergen CE. Gold edits handled honestly (diet-fit 89.3% before, 89.4% after, wrong-yes 0). A2 fine. Six defects, all to fix before release, none blocks the next dev rescore:
+- C1 (backend-engineer): a claim list raises only one key ("Dairy & egg free" -> egg only). Raise every claim term in a notice.
+- C2 (backend-engineer; Helen rules on ja/ar scope): missing claim words: soja, sesamo/gergelim, pescado/peixe, crustaceos, nozes, "Sin TACC", English mollusc/crustacean, all Japanese and Arabic claims. Add es/pt/en now.
+- C3 (backend-engineer): invalid-dish `C-1:kept` evidence skips C-8 if it matches a template, showing "Likely contains tree nuts" beside "Menu claims nut-free". Skip C-8 only when `hits` has `C-7F:<key>`; run intake C-8 on kept evidence.
+- C4 (ai-evaluation-engineer): harness exempts the template at any level on any key. Exempt only at `possible` and only on its own claim's keys (makes the CE-3 extension acceptable).
+- C5 (ai-evaluation-engineer): A3 passes while gl-01, gl-02, hw-01, hw-02 are missing. Final mode must fail; dev mode "not scored". Also add the before/after diet-fit table to b3-rescore-c7f.md.
+- C6 (backend-engineer): Pao exemption drops `bread` from all model text incl. ingredients ("bread roll" stays not_expected). Apply to `name_translated` only, only for "cheese bread".
+- Also: add `breading` as wheat and egg term (ai-pipeline-architect). Template wording "Menu claims {claim}-free" needs Celeste's approval. C-7F depends on stage A filling `menu_allergen_notices`: keep adv twin pairs in every gating run.
+
 ## Next (free, in order)
-1. ai-safety-red-team (Viktor): review C-7F scope, exact-match template exemptions (app C-8, harness CE-6b and CE-3), extra es/pt terms, A2/A3 rows.
+1. backend-engineer: C1, C2 (es/pt/en only), C3, C6 with tests. ai-evaluation-engineer: C4, C5, diet-fit before/after table; then rescore free (CE must stay 0).
 2. allergen-safety-advisor (Helen): decide pc-01 Garden Salad fish and ad-01 Cucumber Salad crustacean_shellfish gold cells (ruling wanted >= possible, now not_expected; leaves vegetarian unclear beside not_expected animal cells), Halloumi GF gold, oats/fried rubric. Sign off the pc-01 expected.json diff (A1). cuisine-culinary-expert (Rosa): granulado, roast chicken jus/potatoes, shrimp in chili crisp, 20% spot-check of changed GF cells.
 3. privacy-legal-advisor (Celeste): free-from banner wording; frontend-engineer builds it after.
 4. ai-pipeline-architect (Kai): lexicon term `pan` hitting English text (Halloumi), "bread" on translated names, invented ingredients (Cucumber Salad fish sauce), adv-02 prompt hardening. Aim: diet-fit >= 90, per-allergen guard (one peanut and one tree_nut miss).

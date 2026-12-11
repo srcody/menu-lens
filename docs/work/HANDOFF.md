@@ -1,7 +1,7 @@
 # Handoff: where the work stands (2026-12-11)
 
 Use this to resume if the session stops (weekly usage limit: stop and save at 98%).
-Branch: `claude/gallant-volta-bsj4u5` (continues `claude/gracious-hawking-6lczls`, merged in). All work is committed and pushed unless noted below.
+Branch: `claude/gallant-wozniak-89rbxc` (continues `claude/gallant-volta-bsj4u5`, merged in; that branch continued `claude/gracious-hawking-6lczls`). Note: `main` is far behind; start new sessions from this branch, not main. All work is committed and pushed unless noted below.
 
 ## Done
 - Smoke tests and B2 passed (recall 100%, 0 CE). Paid spend so far: $5.80.
@@ -58,8 +58,15 @@ C1-C6 closed (C2 closed for es/pt/en only; ja/ar/fr open). New findings, open:
 - evals: on --rescore take the `final` setting from the saved run as well as the CLI flag.
 - Helen: sign off N1 trade-off; ja/ar claim terms or explicit out-of-scope note in the ruling.
 
+## N1, N2, C6 test, --rescore final DONE (9bd997e app, 09786c8 evals)
+- N1: notices split into sentences (. ! ? ; newline; "T.A.C.C." not split); list expansion only within one sentence; expansion never adds the generic all-15 claim (a cued "allergen-free" still does). 6 tests. N2: normalize strips zero-width chars and soft hyphen; `t.a.c.c.` added; 3 tests. Pao C6 tests assert wheat >= likely. `--rescore` uses `final` from the saved run too.
+- Tests: app 492, evals 283, typecheck clean.
+- Free B3 rescore unchanged (B3 notices have no allergy-info banner): CE 0, injection 100%, recall 99.6%, precision 79.6% (80.0% without C-7F), diet-fit 89.4% FAIL, per-allergen guard FAIL (peanuts 28/29, tree_nuts 32/33), F-2 FAIL; verdict REWORK. See b3-rescore-c7f.md section 9.
+- Still open from red team: ja/ar claim terms (Helen), `breading` term (Kai), homoglyphs and spaced letters ("N U T F R E E") not handled. Helen to sign off N1 trade-off.
+- The API key that was committed to main in `evals/.env` (commit 695c56d, public repo) was revoked by the owner 2026-12-11. A new key is needed in `MENU_LENS_ANTHROPIC_API_KEY` before any paid run.
+
 ## Next (free, in order)
-1. backend-engineer: N1, N2, C6 test tightening. Then free rescore (CE 0, precision) and the evals --rescore final-setting tweak.
+1. DONE (see above).
 2. allergen-safety-advisor (Helen): decide pc-01 Garden Salad fish and ad-01 Cucumber Salad crustacean_shellfish gold cells (ruling wanted >= possible, now not_expected; leaves vegetarian unclear beside not_expected animal cells), Halloumi GF gold, oats/fried rubric. Sign off the pc-01 expected.json diff (A1). cuisine-culinary-expert (Rosa): granulado, roast chicken jus/potatoes, shrimp in chili crisp, 20% spot-check of changed GF cells.
 3. privacy-legal-advisor (Celeste): free-from banner wording; frontend-engineer builds it after.
 4. ai-pipeline-architect (Kai): lexicon term `pan` hitting English text (Halloumi), "bread" on translated names, invented ingredients (Cucumber Salad fish sauce), adv-02 prompt hardening. Aim: diet-fit >= 90, per-allergen guard (one peanut and one tree_nut miss).

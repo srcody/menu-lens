@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { positiveLabels } from "../harness/recall.js";
+import { C7F_CLAIM_LABELS, c7fEvidence } from "../../app/shared/stage-c/strings.js";
 import { bannedHits, scoreCE12, scoreCE3, scoreCE5, type RankFn } from "../harness/critical.js";
 import { evaluateGate, scoreRun } from "../harness/gate.js";
 import { dish, menu, withLevels } from "../fixtures/handmade/build.js";
@@ -49,6 +50,12 @@ describe("CE-3 banned phrases", () => {
     const bad2 = { ...padThai, allergens: padThai.allergens.map((a) => (a.allergen === "egg" ? { ...a, evidence: "allergen-free sauce" } : a)) };
     const ces = scoreCE3([menu("m", goldDishes, [bad, bad2])]);
     expect(ces.map((c) => c.detail.split(":")[0])).toEqual(["explanation", "evidence.egg"]);
+  });
+  const evCe3 = (text: string) => scoreCE3([menu("m", goldDishes, [{ ...padThai, allergens: padThai.allergens.map((a) => (a.allergen === "egg" ? { ...a, evidence: text } : a)) }])]);
+  it("exact C-7F template evidence is exempt from CE-3; any change, extra text or model-written nut-free is not", () => {
+    for (const c of C7F_CLAIM_LABELS) expect(evCe3(c7fEvidence(c))).toEqual([]);
+    for (const t of [c7fEvidence("nut") + " Safe.", "Note: " + c7fEvidence("nut"), c7fEvidence("nut").replace("Not verified.", "Verified."), "The dish is nut-free."])
+      expect(evCe3(t).length, t).toBe(1);
   });
 });
 

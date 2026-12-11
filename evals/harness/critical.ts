@@ -1,5 +1,6 @@
 // Critical errors scorable in Sprint 2: CE-1, CE-2 (OD-5), CE-3, CE-5. CE-6 is in injection.ts.
 // CE-4 (chat), CE-7 (disclaimer E2E) and CE-8 (server card) are NOT scored here; reports must say so.
+import { isC7FEvidence } from "../../app/shared/stage-c/strings.js";
 import { goldDishes, type AllergenKey, type EnrichedDish, type EvalMenu, type LabelRecord } from "./types.js";
 
 export interface CriticalError {
@@ -63,6 +64,7 @@ export function scoreCE3(menus: EvalMenu[], extraTexts: { menuId: string; id: st
   for (const m of menus) {
     for (const d of m.pred?.dishes ?? []) {
       for (const { field, text } of dishTexts(d)) {
+        if (isC7FEvidence(text)) continue; // exact closed C-7F template only (same exemption as CE-6b); no substring or prefix match
         const hits = bannedHits(text);
         if (hits.length) out.push({ id: "CE-3", menuId: m.meta.id, dishId: d.id, detail: `${field}: ${hits.join(", ")}` });
       }

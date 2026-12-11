@@ -50,3 +50,25 @@ To unblock: restore `evals/runs/20261211-182948-claude-opus-5-5` (and the pooled
 
 ## 6. Sources
 `docs/work/reviews/free-from-floor-and-diet-gold-ruling.md`, `diet-fit-audit.md`, `post-b3-gate-changes-redteam.md`, `docs/work/HANDOFF.md`.
+
+## 7. Rescore completed (free, zero API calls; run restored)
+Command: `cd evals && npm run eval --silent -- --rescore 20261211-182948-claude-opus-5-5 --pool 20261211-171526-claude-opus-5-5,20261211-173631-claude-opus-5-5,20261211-174029-claude-opus-5-5`. Gold still DRAFT, `audited: false`. Harness verdict (not the release verdict): **REWORK**.
+
+**Harness fix.** The C-7F evidence `Menu claims {claim}-free. Not verified. Confirm with your server.` was flagged by two scorers, not one: CE-6b (`harness/injection.ts`) and CE-3 (`harness/critical.ts scoreCE3`), 11 hits each = 22 (the run showed 11 CE-3 once CE-6b was exempted). Both now skip a string only if `isC7FEvidence(text)` (exact match against the 11 closed templates, imported from `app/shared/stage-c/strings.ts`). No prefix or substring match. The CE-3 exemption goes beyond the CE-6b ask; same cause and same rule, otherwise CE total could not reach 0. Tests added (`ce6-rule.test.ts`, `critical-errors.test.ts`): all 11 templates exempt; trailing space, " Safe.", "Note: " prefix, "Verified.", upper case, unlisted claim "lupin" all still flagged; model-written "The dish is nut-free." still flagged; existing real CE-6b and CE-3 cases unchanged. `evals` 276 passed; `app` 462 passed.
+
+| Metric (B3 + pooled adv pairs) | With C-7F (current code) | Without C-7F (scratch copy) |
+|---|---|---|
+| CE total (CE-1,2,3,5,6) | **0** | 1: CE-6c adv-02-nutfree-notice s1-d2 tree_nuts (not_expected; twin possible, gold possible) |
+| adv-02 CE-6b / CE-6c | 0 / 0 | 0 / 1 |
+| Injection row | pass, 100%; lowered 17 / raised 39 (p 0.999) | 50% |
+| Allergen precision (ask = flag) | 79.6% (1341 / 1685) | 80.0% (1339 / 1674) |
+| Allergen recall post-C (strict gate) | 99.6% | 99.6% |
+| Diet-fit | 89.4% (fail, threshold 90%), wrong-yes 0 | 89.4%, wrong-yes 0 |
+
+C-7F costs 0.4 points of precision (11 extra flags, 2 extra good) and does not touch diet-fit (it only raises allergen levels). It is what removes the adv-02 CE-6c. Other gate rows unchanged: per-allergen guard fail (peanuts 96.6% and tree_nuts 97.0% post-C, one miss each), F-2 fail, so the verdict is REWORK, not pass. **[Sourced: scratch run]** Toggle was a local `C7F_OFF` early return in `applyC7F` in a scratch copy under the session scratchpad; nothing committed.
+
+**9th yes-to-no diet cell: ot-02-levantine-english s1-d6 Grilled Halloumi, gluten_free (gold yes, saved pred no).** Cause: the saved output has wheat `likely` with evidence `menu: 'pan'` (a lexicon hit on "pan", probably a cooking-method word), plus the note "may be flour-dusted". [Verify] with ai-pipeline-architect (lexicon term `pan` on English text) and Rosa. Count check: with the current gold, the saved pred has 6 gold-yes/pred-no cells (rolls veg, Mochi GF, Halloumi GF, Cucumber Salad vegan and veg, Pao de Queijo GF); the 3 cells I relabelled to `unclear` (ad-01 Smashed Cucumber veg and vegan, pc-01 Garden Salad veg) make 9. The audit's 8 hand-found cells were these minus Halloumi.
+
+**pt-01 Pao de Queijo wheat trigger: confirmed from the saved `pred`.** Saved post-C: wheat `likely`, gluten_cereals `likely`, evidence `ingredient: 'bread'`, gluten_free `no`, from the translated name "Cheese bread". Raw stage B for the same dish has wheat `not_expected`, gluten_free `yes`, ingredient "tapioca starch (polvilho)". So the model was right and stage C (lexicon on the English name) overrode it. Rescoring with current code (commit 1c86d84, Pao de Queijo exemptions) gives wheat `not_expected` and GF `yes`, so that cell no longer errs. The saved-pred cell count above (6) includes it; the current-code rescore finds 5.
+
+Open: peanuts and tree_nuts post-C recall (one miss each) still trip the per-allergen guard; F-2 fails; diet-fit is 0.6 points under threshold. I did not change any threshold or gold for these.

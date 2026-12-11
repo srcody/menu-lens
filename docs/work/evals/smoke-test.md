@@ -22,7 +22,7 @@ Status: **APPROVED, NOT RUN.** The run is waiting on the API key and the A12 red
 | Harness dry run | Pass, 19 dev menus, `claude-opus-5-5`, no API calls | `npm run eval -- --split dev` |
 | 13: Owner approval | **Yes** | Above |
 | 19: Network path to `api.anthropic.com` | **Open** | Network secrets can't hold an Anthropic key. The owner adds `ANTHROPIC_API_KEY` as an environment variable, which only a new session picks up |
-| 20: A12 red-team verdict | **Open** | `docs/work/reviews/sprint-2-prepaid-check.md` does not exist yet |
+| 20: A12 red-team verdict | **Yes, with 5 conditions** | `docs/work/reviews/sprint-2-prepaid-check.md`: opus-only `meta.model` check by hand, manual spend stop at $3.50, key only in env or git-ignored `.env`, fixture plan, QA sign-off |
 | 22: Fixture plan | **Open** | To be written with the run |
 
 ## Results

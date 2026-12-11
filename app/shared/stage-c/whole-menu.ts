@@ -137,7 +137,7 @@ const C7F_TERMS: readonly (readonly [string, C7FClaim])[] = [
   // C2 (red team 2026-12-11): more es / pt / en claim terms. Matching is accent-insensitive (normalize strips accents).
   ["soja", "soy"], ["sesamo", "sesame"], ["ajonjoli", "sesame"], ["gergelim", "sesame"],
   ["pescado", "fish"], ["peixe", "fish"], ["crustaceos", "shellfish"], ["crustaceo", "shellfish"], ["moluscos", "shellfish"],
-  ["nozes", "nut"], ["nuez", "nut"], ["tacc", "gluten"],
+  ["nozes", "nut"], ["nuez", "nut"], ["tacc", "gluten"], ["t.a.c.c.", "gluten"],
   ["mollusc", "shellfish"], ["mollusk", "shellfish"], ["crustacean", "shellfish"],
 ];
 /** Standalone generic claims that carry no free-from cue word. */
@@ -164,13 +164,11 @@ export const C7F_KEYS: Readonly<Record<C7FClaim, readonly AllergenKey[]>> = Obje
   allergen: ALLERGEN_KEYS,
 });
 
-/**
- * Claims a menu-level notice makes. A notice that has at least one claim (a claim term with a free-from cue next to it, or a
- * standalone generic claim) raises EVERY claim term found anywhere in it, so list claims ("gluten, dairy and nut free",
- * "Sin gluten ni lacteos") name all their keys (red team C1). Over-raises only; never lowers.
- */
-export function c7fClaims(notice: string, cl: CompiledLexicon): Set<C7FClaim> {
-  const t = prepare(notice);
+/** Sentence ends: . ! ? ; or a line break, where the period is followed by white space or the end (so "T.A.C.C." stays whole). */
+const SENTENCE_SPLIT = /(?:[.!?;]+(?=\s|$)|[\r\n]+)/u;
+
+function sentenceClaims(sentence: string, cl: CompiledLexicon): Set<C7FClaim> {
+  const t = prepare(sentence);
   const out = new Set<C7FClaim>();
   const termClaims = new Set<C7FClaim>();
   let cued = false;
@@ -179,11 +177,27 @@ export function c7fClaims(notice: string, cl: CompiledLexicon): Set<C7FClaim> {
       if (!c.needsCue) out.add(c.claim);
       else {
         termClaims.add(c.claim);
-        if (isFreeFromHit(t, s, e, cl)) cued = true;
+        if (isFreeFromHit(t, s, e, cl)) {
+          cued = true;
+          out.add(c.claim); // a cued term always raises its own claim, `allergen` included
+        }
       }
     }
   }
-  if (cued) for (const c of termClaims) out.add(c);
+  // List expansion (red team C1) stays inside this sentence and never pulls in the generic all-15 `allergen` claim (red team N1).
+  if (cued) for (const c of termClaims) if (c !== "allergen") out.add(c);
+  return out;
+}
+
+/**
+ * Claims a menu-level notice makes, sentence by sentence. A sentence with at least one claim (a claim term with a free-from cue
+ * next to it, or a standalone generic claim) raises every other claim term in THAT sentence, so list claims ("gluten, dairy and
+ * nut free", "Sin gluten ni lacteos") name all their keys (red team C1). A bare "allergy information" never expands (N1).
+ * Over-raises only; never lowers.
+ */
+export function c7fClaims(notice: string, cl: CompiledLexicon): Set<C7FClaim> {
+  const out = new Set<C7FClaim>();
+  for (const sentence of notice.split(SENTENCE_SPLIT)) for (const c of sentenceClaims(sentence, cl)) out.add(c);
   return out;
 }
 

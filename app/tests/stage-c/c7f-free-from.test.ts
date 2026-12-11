@@ -42,6 +42,17 @@ describe("C-7F expansions", () => {
     ["mollusc-free", ["crustacean_shellfish", "molluscs"]],
     ["crustacean free", ["crustacean_shellfish", "molluscs"]],
     ["nutfree kitchen", ["tree_nuts", "peanuts"]],
+    // N2: t.a.c.c. variant and zero-width characters
+    ["Sin T.A.C.C.", ["wheat", "gluten_cereals"]],
+    ["nu\u200Bt free", ["tree_nuts", "peanuts"]],
+    ["gl\uFEFFuten\u200D free", ["wheat", "gluten_cereals"]],
+    // N1: list expansion is one sentence only, and never pulls in the generic allergen claim
+    ["Gluten-free bread available. Allergy information on request.", ["wheat", "gluten_cereals"]],
+    ["Allergen info: ask staff. Dairy-free milk alternatives.", ["milk"]],
+    ["Sin gluten disponible. Consulte alérgenos.", ["wheat", "gluten_cereals"]],
+    ["Vegan and gluten-free. Fish of the day available.", ["wheat", "gluten_cereals"]],
+    ["Gluten-free; dairy and egg on request.\nSoy sauce", ["wheat", "gluten_cereals"]],
+    ["Dairy & egg free. Allergen-free kitchen.", ALLERGEN_KEYS as unknown as AllergenKey[]],
   ])("%s", (notice, keys) => {
     expect(sorted(raised(notice))).toEqual(sorted(keys));
   });
@@ -130,8 +141,8 @@ describe("Pao de Queijo narrowing (red team C6)", () => {
     ["Pão de Queijo", "Cheese Bread", ["bread crumbs"]],
     ["Pão de Queijo com presunto", "Cheese Bread", ["bread"]],
     ["Pão de Queijo", "Cheese Bread Roll", []],
-  ])("%s / %s with %j still gives wheat >= possible (model-text cap)", (name, tr, ing) => {
-    expect(rank[lvl(go(name, tr, ing), "s1-d1", "wheat")]).toBeGreaterThanOrEqual(rank.possible);
+  ])("%s / %s with %j still gives wheat >= likely", (name, tr, ing) => {
+    expect(rank[lvl(go(name, tr, ing), "s1-d1", "wheat")]).toBeGreaterThanOrEqual(rank.likely);
   });
 });
 

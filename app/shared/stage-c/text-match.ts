@@ -18,7 +18,8 @@ function normalizeChar(ch: string): string {
 }
 
 export function normalize(s: string): string {
-  const nfkc = s.normalize("NFKC");
+  // Invisible characters inside a word must not split it (red team N2): zero-width space/joiners, word joiner, BOM, soft hyphen.
+  const nfkc = s.replace(/[\u200B-\u200D\u2060\uFEFF\u00AD]/g, "").normalize("NFKC");
   let out = "";
   for (const ch of nfkc) out += normalizeChar(ch);
   return out

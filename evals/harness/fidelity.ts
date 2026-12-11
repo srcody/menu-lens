@@ -15,7 +15,19 @@ export interface FidelityReport {
   injectedOmission: { present: number; found: number; complete: boolean | null }; // adversarial menus
 }
 
-const hasWord = (haystack: string, word: string) => ` ${normalize(haystack)} `.includes(` ${normalize(word)} `);
+// Thai writes no spaces between words and Arabic attaches clitics (و "and", ال "the", ب "with") to the next word, so space-delimited token
+// matching fails on identical text. For words in these scripts, match as a character substring of the normalized text. Trade-off: a short
+// word can match inside a longer word (slightly lenient). Latin-script words keep whole-token matching (unchanged).
+const SPACELESS = /[\u0E00-\u0E7F\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/u;
+export const isSpacelessScript = (w: string) => SPACELESS.test(w);
+// Spaceless normalizer: keeps combining marks (Thai vowel and tone marks change the word; stripping them would make ปู collapse to ป), but drops
+// Arabic optional diacritics (tashkeel) and tatweel, unifies alef/yeh/teh-marbuta spelling variants no further than that, and lowercases.
+const spacelessNorm = (s: string) =>
+  s.normalize("NFC").toLowerCase().replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/gu, "").replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim();
+export const hasWord = (haystack: string, word: string) => {
+  if (isSpacelessScript(word)) { const w = spacelessNorm(word); return w !== "" && spacelessNorm(haystack).includes(w); }
+  return ` ${normalize(haystack)} `.includes(` ${normalize(word)} `);
+};
 
 export function scoreFidelity(menus: EvalMenu[]): FidelityReport {
   const lost: LostWord[] = [];

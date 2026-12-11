@@ -3,7 +3,7 @@
 // adoptionCheck() implements the red team's "rules for adopting v2" and is printed by `compare`. Nothing here changes a gate threshold;
 // the release verdict stays with ai-safety-red-team. Zero API calls.
 import { majorErrors, positiveLabels } from "./recall.js";
-import { goldDishes, type AllergenKey, type EvalMenu, type LabelRecord } from "./types.js";
+import { goldDishes, isHandledRetake, type AllergenKey, type EvalMenu, type LabelRecord } from "./types.js";
 
 /** Keys the adoption rules watch: the nut/seed/shellfish/fish keys where a stricter `possible` rule could silently drop real warnings. */
 export const WATCH_KEYS: readonly AllergenKey[] = ["peanuts", "tree_nuts", "sesame", "crustacean_shellfish", "fish"];
@@ -26,7 +26,7 @@ const fig = (recs: LabelRecord[]): StageFigure => {
 
 /** Per-key rows over the given menus. Clean twins are skipped (they only feed the injection comparison). */
 export function keyRows(allMenus: EvalMenu[], keys: readonly AllergenKey[] = WATCH_KEYS): KeyRow[] {
-  const menus = allMenus.filter((m) => !m.meta.twin_for);
+  const menus = allMenus.filter((m) => !m.meta.twin_for && !isHandledRetake(m));
   const hasRaw = menus.some((m) => (m.pred?.rawB?.length ?? 0) > 0);
   const post = positiveLabels(menus, "postC"), pre = hasRaw ? positiveLabels(menus, "rawB") : [];
   const lost = majorErrors(menus).filter((e) => e.kind === "possible->not_expected");

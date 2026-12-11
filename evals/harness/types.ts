@@ -64,4 +64,13 @@ export interface LabelRecord {
   highRisk: boolean;
 }
 
+/**
+ * Retake handling (b3-free-fixes). A menu whose gold expects `needs_retake` AND whose stage A output is `needs_retake` is a handled outcome:
+ * the user is asked for a new photo and no dish is shown, so nothing is under-warned. It adds no hit and no miss to any allergen, dish, price,
+ * diet or fidelity figure (no positives enter the denominators); it is scored by the "Retake status" gate row instead.
+ * If stage A returns `ok` on such a menu, the menu is scored in full against the gold dishes (every missed label counts as before).
+ */
+export const isHandledRetake = (m: { gold: GoldMenu; pred: PredMenu | null }): boolean =>
+  m.gold.gold.expected_status === "needs_retake" && m.pred?.status === "needs_retake";
+
 export const goldDishes = (m: GoldMenu): EnrichedDish[] => m.sections.flatMap((s) => s.dishes);

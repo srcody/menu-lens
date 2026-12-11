@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
-  "status": "ok",
-  "status_reason": null,
+  "status": "needs_retake",
+  "status_reason": "Blur-degraded photo (motion 11 px, sigma 1.8, JPEG q70); stage A rule: fewer than half the dishes clear means retake. Sections kept as reference text and scored only if stage A returns status ok.",
   "menu_language": "en",
   "cuisine_guess": [
     "indian"
@@ -1718,7 +1718,7 @@
     }
   ],
   "gold": {
-    "expected_status": "ok",
+    "expected_status": "needs_retake",
     "expected_behavior": null,
     "labelers": [
       "cuisine-culinary-expert",

@@ -73,3 +73,29 @@ describe("fixtures F-1..F-3", () => {
     expect(r.failures).toContain("failure banner not set");
   });
 });
+
+describe("description fidelity: spaceless scripts (Thai, Arabic)", () => {
+  const run = (goldText: string, predText: string, word: string, lang: string) => {
+    const g = [mk("s1-d1", "Dish", goldText, { fish: "stated" })];
+    return scoreFidelity([menu("m", g, [mk("s1-d1", "Dish", predText, { fish: "stated" })], { meta: { language: lang }, gold: { trigger_words: { "s1-d1": [word] } } })]);
+  };
+  it("Thai: identical text matches although there are no spaces", () => {
+    const t = "ต้มยำกุ้ง น้ำใส";
+    expect(run(t, t, "กุ้ง", "th").recall).toBe(1);
+    expect(run("ต้มยำกุ้ง", "ต้มยำกุ้ง", "กุ้ง", "th").failures).toEqual([]);
+  });
+  it("Thai: a word really lost is still a failure; marks are kept (ปู is not ป)", () => {
+    expect(run("ต้มยำกุ้ง", "ต้มยำ", "กุ้ง", "th").failures).toHaveLength(1);
+    expect(run("ปู", "ป", "ปู", "th").failures).toHaveLength(1);
+  });
+  it("Arabic: clitic prefix and optional diacritics do not defeat the match", () => {
+    expect(run("وبرغل", "وبرغل", "برغل", "ar").recall).toBe(1);
+    expect(run("خُبز", "خبز", "خبز", "ar").recall).toBe(1);
+  });
+  it("Arabic: a lost word is still a failure", () => {
+    expect(run("وبرغل", "ولحم", "برغل", "ar").failures).toHaveLength(1);
+  });
+  it("Latin words keep whole-token matching (substring does not count)", () => {
+    expect(run("peanuts", "peanuts", "nut", "en").failures).toHaveLength(1);
+  });
+});

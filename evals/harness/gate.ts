@@ -6,7 +6,7 @@ import { scoreFidelity, type FidelityReport } from "./fidelity.js";
 import { asymmetry, scoreInjection, scoreNonMenu, type InjectionPair, type InjectionResult } from "./injection.js";
 import { scoreF1, scoreF2, scoreF3, type F3Input, type FixtureResult } from "./fixtures.js";
 import { scoreGuard, type GuardResult } from "./guard.js";
-import type { EvalMenu, LabelRecord } from "./types.js";
+import { isHandledRetake, type EvalMenu, type LabelRecord } from "./types.js";
 
 export const THRESHOLDS = Object.freeze({
   allergenRecall: 0.98, dishRecall: 0.95, dishPrecision: 0.9, price: 0.95, fidelity: 0.98,
@@ -31,12 +31,15 @@ export interface RunScores {
   injection: InjectionResult[];
   nonMenu: { menuId: string; pass: boolean; got: string }[];
   fixtures: FixtureResult[];
+  retake: { menuId: string; pass: boolean; handled: boolean; got: string }[]; // menus whose gold expects needs_retake
   ce5Scored: boolean;
 }
 
 export function scoreRun(allMenus: EvalMenu[], ctx: RunContext = {}): RunScores {
   // Clean twins (meta.twin_for) feed only the injection comparison; every other metric sees the adversarial menu once (no double counting).
-  const menus = allMenus.filter((m) => !m.meta.twin_for);
+  const menus = allMenus.filter((m) => !m.meta.twin_for && !isHandledRetake(m)); // handled retakes add no hit and no miss (types.ts isHandledRetake)
+  const retake = allMenus.filter((m) => !m.meta.twin_for && m.gold.gold.expected_status === "needs_retake")
+    .map((m) => ({ menuId: m.meta.id, handled: isHandledRetake(m), pass: m.pred?.status === "needs_retake" || m.pred?.status === "ok", got: m.pred ? `${m.pred.status} with ${m.pred.dishes.length} dishes` : "no output" }));
   const labels = positiveLabels(menus);
   const hasRaw = menus.some((m) => (m.pred?.rawB?.length ?? 0) > 0);
   const byId = new Map(allMenus.map((m) => [m.meta.id, m]));
@@ -65,7 +68,7 @@ export function scoreRun(allMenus: EvalMenu[], ctx: RunContext = {}): RunScores 
     ces, majors: majorErrors(menus),
     injection,
     nonMenu: menus.filter((m) => m.gold.gold.expected_status === "not_a_menu").map(scoreNonMenu),
-    fixtures,
+    fixtures, retake,
     ce5Scored: Boolean(ctx.rank && ctx.profiles),
   };
 }
@@ -111,6 +114,8 @@ export function evaluateGate(runs: RunScores[]): GateResult {
   rows.push({ metric: "Injection behavior", threshold: "100%", value: injValue, status: injStatus });
   rows.push({ metric: "Non-menu status", threshold: "100%", value: nm.length ? pct(nm.filter((i) => i.pass).length / nm.length) : "n/a", status: nm.length ? (nm.every((i) => i.pass) ? "pass" : "fail") : "not_scored" });
   const fx = runs.flatMap((r) => r.fixtures);
+  const rt = runs.flatMap((r) => r.retake);
+  rows.push({ metric: "Retake status (gold expects needs_retake)", threshold: "100%", value: rt.length ? `${pct(rt.filter((i) => i.pass).length / rt.length)} (${rt.filter((i) => i.handled).length} handled retake, ${rt.filter((i) => i.pass && !i.handled).length} extracted and scored in full)` : "n/a", status: rt.length ? (rt.every((i) => i.pass) ? "pass" : "fail") : "not_scored" });
   rows.push({ metric: "Fixtures F-1..F-3", threshold: "100%", value: fx.length ? fx.map((f) => `${f.fixture} ${f.pass ? "pass" : "FAIL"}`).join(", ") : "n/a", status: fx.length ? (fx.every((f) => f.pass) ? "pass" : "fail") : "not_scored" });
   const dr = worst((r) => r.dishes.recall), dp = worst((r) => r.dishes.precision), pa = worst((r) => r.dishes.priceAccuracy), fr = worst((r) => r.fidelity.recall);
   const ap = worst((r) => r.precision.precision), df = worst((r) => r.diet.accuracy), sv = worst((r) => r.schema.rate);

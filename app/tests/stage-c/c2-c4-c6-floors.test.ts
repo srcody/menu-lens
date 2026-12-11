@@ -37,6 +37,18 @@ describe("C-2T truncation backstop", () => {
   ])("dangling connector %s -> ask", (desc, name) => {
     expect(lvl(one(name, {}, desc), "s1-d1", "tree_nuts")).toBe("ask");
   });
+  it.each([
+    "Lamb tagine &", "Chicken with:", "Salmon \u2014", "Noodles tossed in", "Bacalhau com o", "Poulet avec", "Pasta alla", "Curry...", "Curry\u2026", "Rice, [?], scallions.",
+  ])("S1-S3 signal %s -> ask", (desc) => {
+    expect(lvl(one("Plato", {}, desc), "s1-d1", "tree_nuts")).toBe("ask");
+  });
+  it("S4: no description -> the dish name is tested", () => {
+    expect(lvl(one("Chicken with", {}, null), "s1-d1", "tree_nuts")).toBe("ask");
+    expect(lvl(one("Chicken with", {}, "Grilled chicken."), "s1-d1", "tree_nuts")).toBe("not_expected");
+  });
+  it.each(["Fish and chips.", "Pesto pasta (contains pine nuts)", "Grilled octopus, lemon"])("negative %s -> unchanged", (desc) => {
+    expect(lvl(one("Plato", {}, desc), "s1-d1", "sesame")).toBe("not_expected");
+  });
   it("complete descriptions unchanged ('leaf' is not a connector)", () => {
     for (const d of ["Hot and sour soup with mushrooms, lemongrass and lime leaf", "Grilled chicken with rice.", "Ensalada de tomate"]) {
       const m = one("Tom Yum", {}, d);

@@ -336,7 +336,7 @@ export function applyPerDishFloors(w: WorkDish, cl: CompiledLexicon, cuisineGues
   // Snapshot of the model's own wheat level (before any C raise): the typical-side cap below applies only when B already said `possible`.
   const bWheatPossible = !w.analysis_failed && w.flags.wheat.level === "possible";
   // C-2T truncation backstop: a description that looks cut off is at least `partial`, even if stage A said clear. Raise only.
-  if (w.base.legibility === "clear" && looksTruncated(w.base.description_original)) {
+  if (w.base.legibility === "clear" && looksTruncated(hasDescription(w.base) ? w.base.description_original : w.base.name_original)) {
     w.base = { ...w.base, legibility: "partial" };
     w.hits.push("C-2T");
   }

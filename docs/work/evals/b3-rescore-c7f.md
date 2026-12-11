@@ -116,3 +116,17 @@ Identical to section 8: B3's notices contain no "allergy info" banner next to a 
 **Oats pattern.** The GF rubric pattern lives in `evals/scripts/adjudicate-labels.ts` (`OATS`); granola and muesli added. No gold cell changed (no dish matched). The runtime lexicon (`app/shared/lexicon/lexicon.v1.ts`, has "oatmeal" only) is left for ai-pipeline-architect.
 
 **Rescore** (same command as section 7): verdict REWORK, unchanged. F-2 now pass; CE 0; recall 99.6%; precision 79.6%; diet-fit 89.5% (fail, 90%); per-allergen guard fail (peanuts, tree_nuts). `npm test`: 283 passed.
+
+## 11. Step-5 lexicon and stage C fixes (2026-12-11, free, zero API calls)
+Code (ai-pipeline-architect): (a) Helen rule B in `app/shared/lexicon/lexicon.v1.ts`: `rice cake(s)`, `tteok`, `mochi` added to `bakery_items.unless` and `rice cake(s)` to the wheat-list `cake` term's `unless` (needed, or the wheat row still fired); new rows `rice_cakes` (tree_nuts `possible` only, no wheat floor) and `tteokbokki` (wheat `likely`); `donut`, `doughnut`, `waffle` added as bakery terms (tighten only). Ja/Ko terms use `lang: "multi"` (LexLang has no `ko`). (b) Convention C in `stage-c/per-dish.ts`: a model ingredient with source `typical` that is a bare bread side (bread, pita, crostini, toast, flatbread, baguette, lavash) now raises wheat to at most `possible`, and only when B's own wheat cell is already `possible`. Printed text, `stated` ingredients and B's `not_expected`/`likely` behave as before; nothing is lowered. (c) Pao de Queijo needed no change: already fixed in 1c86d84 (section 7), the `pao de queijo`/`paes de queijo` unless entries and the Cheese Bread exemption hold; the saved pred showed GF `yes`.
+
+**Where the `no` came from (saved run 20261211-182948).** Raw stage B was right for all three: wheat and gluten_cereals `possible`, GF `unclear`. Stage C turned the model's own typical ingredient "pita bread" / "bread or crostini" into a lexicon hit (`ingredient: 'bread'`) at wheat `likely`, which derived GF `no`. So it is a stage C code over-raise, fixed in (b); no model rule change needed.
+
+| Metric (same command as section 7) | Before (HEAD aa33318) | After |
+|---|---|---|
+| Diet-fit | 89.6% (fail), wrong-yes 0 | **90.4% (pass)**, wrong-yes 0 |
+| Per-allergen guard | fail (peanuts 28/29, tree_nuts 32/33) | fail, unchanged |
+| Allergen precision (ask = flag) | 79.8% | 80.0% |
+| Critical errors | 0 | 0 |
+| Recall post-C (strict) | 99.6% | 99.6% |
+Intermediate (lexicon change only): diet-fit 89.8%. Verdict still REWORK (guard). Tests: app 513 passed, evals 283 passed, typecheck clean. Dev gold is DRAFT, so 90.4% is not a release number. [Verify] my first rescore (before any edit) showed F-2 FAIL and diet-fit 89.4%; the later HEAD rescore showed F-2 pass and 89.6%. I did not find the cause (the working tree was unchanged between them); Noor should confirm the gold state.

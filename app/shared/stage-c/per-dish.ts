@@ -47,6 +47,13 @@ export const VAGUE_NAME_EVIDENCE = "The dish name gives no recipe details.";
  */
 const PAO_DE_QUEIJO = [compileTerm("pao de queijo"), compileTerm("paes de queijo")];
 const PAO_EXEMPT_MODEL_TERMS: ReadonlySet<string> = new Set(["bread"]);
+/**
+ * Typical-side cap (Helen step-5 convention C; Rosa 1): a model-listed ingredient with source `typical` that is only a bread
+ * side (pita, bread, crostini...) is wheat `possible`, never `likely`, so gluten_free stays `unclear` (GF `no` needs wheat
+ * stated or likely). Applies only to wheat-family floors from that one ingredient row; printed menu text, `stated`
+ * ingredients and the model's own levels are untouched, and nothing is lowered (raise-only, so B's own `likely` stays).
+ */
+const TYPICAL_SIDE_TERMS: ReadonlySet<string> = new Set(["bread", "pita", "crostini", "crostino", "toast", "flatbread", "baguette", "lavash"]);
 /** C6 (red team): the exemption applies to name_translated ONLY and only when it is exactly "cheese bread"; never ingredients, never other bread text. */
 const CHEESE_BREAD_NAMES: ReadonlySet<string> = new Set(["cheese bread", "cheese breads"]);
 
@@ -325,6 +332,8 @@ export function neverArrived(slot: DishSlot): WorkDish {
 
 export function applyPerDishFloors(w: WorkDish, cl: CompiledLexicon, cuisineGuess: readonly string[] = []): void {
   const lex = cl.lex;
+  // Snapshot of the model's own wheat level (before any C raise): the typical-side cap below applies only when B already said `possible`.
+  const bWheatPossible = !w.analysis_failed && w.flags.wheat.level === "possible";
   // C-2 legibility floor (partial and unclear).
   if (w.base.legibility === "partial" || w.base.legibility === "unclear") {
     for (const k of ALLERGEN_KEYS) if (w.flags[k].level === "not_expected") raise(w, k, "ask", C2_EVIDENCE, "C-2");
@@ -343,22 +352,25 @@ export function applyPerDishFloors(w: WorkDish, cl: CompiledLexicon, cuisineGues
   // C-4 keyword backstop over all four fields (lexicon-v1.md §2.4-2.5).
   const menuText = [prepare(w.base.name_original), prepare(w.base.description_original)];
   const translatedText = w.analysis_failed ? [] : [prepare(w.name_translated)];
-  const ingredientText = w.analysis_failed ? [] : w.likely_ingredients.map((i) => prepare(i.name));
+  const ingredientPrepared = w.analysis_failed ? [] : w.likely_ingredients.map((i) => ({ text: prepare(i.name), typical: i.source === "typical" }));
+  const ingredientText = ingredientPrepared.map((i) => i.text);
+  const typicalIngredientText = ingredientPrepared.filter((i) => i.typical).map((i) => i.text);
   const modelText = [...translatedText, ...ingredientText];
   const isPaoDeQueijo = PAO_DE_QUEIJO.some((t) => contains(prepare(w.base.name_original), t));
   for (const ing of cl.ingredient) {
-    const apply = (texts: PreparedText[], isMenu: boolean) => {
+    const apply = (texts: PreparedText[], isMenu: boolean, sideCap = false) => {
       for (const text of texts) {
         for (const [s, e] of findSpans(text, ing.term)) {
           const ff = isFreeFromHit(text, s, e, cl);
-          const cap = (f: FloorLevel) => {
+          const cap = (f: FloorLevel, primary = false) => {
             let x = f;
             if (ff) x = minLevel(x, lex.freeFromMentionFloor);
             if (!isMenu) x = minLevel(x, lex.modelTextFloorCap);
+            if (sideCap && primary) x = minLevel(x, "possible");
             return x;
           };
           const ev = ff ? `menu mentions '${ing.term.raw}'` : isMenu ? `menu: '${ing.term.raw}'` : `ingredient: '${ing.term.raw}'`;
-          raise(w, ing.key, cap(ing.floor), ev, "C-4");
+          raise(w, ing.key, cap(ing.floor, true), ev, "C-4");
           for (const [k, f] of Object.entries(ing.also) as [AllergenKey, FloorLevel][]) raise(w, k, cap(f), ev, "C-4");
         }
       }
@@ -366,7 +378,12 @@ export function applyPerDishFloors(w: WorkDish, cl: CompiledLexicon, cuisineGues
     apply(menuText, true);
     const paoExempt = isPaoDeQueijo && PAO_EXEMPT_MODEL_TERMS.has(ing.term.norm) && translatedText.length === 1 && CHEESE_BREAD_NAMES.has(translatedText[0]?.norm ?? "");
     if (!paoExempt) apply(translatedText, false);
-    apply(ingredientText, false);
+    if (bWheatPossible && ing.key === "wheat" && TYPICAL_SIDE_TERMS.has(ing.term.norm)) {
+      apply(ingredientText.filter((t) => !typicalIngredientText.includes(t)), false);
+      apply(typicalIngredientText, false, true);
+    } else {
+      apply(ingredientText, false);
+    }
   }
   const allText = [...menuText, ...modelText];
   const cuisines = cuisineGuess.map(normalize);

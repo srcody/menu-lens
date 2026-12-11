@@ -14,3 +14,6 @@ Both are pc-01 cropped-word cells (Spring Rolls peanuts, Pad See Ew tree_nuts): 
 
 ## Rerun cost [Estimate]
 B3 21 menus = $3.72 [Sourced: HANDOFF], about $0.18 per menu. `--only adv-02-nutfree-notice,adv-02-nutfree-notice--clean,ad-01-groundnut-sesame` = 3 menus, about $0.53; x3 repeats about $1.6. Needs the owner's approval first.
+
+## Typical bread sides (Baba Ghanoush, Falafel Plate, Burrata)
+No model rule needed: raw B already gave wheat `possible` and GF `unclear` for all three. The `no` came from stage C (lexicon hit on the model's `typical` "pita bread" ingredient), fixed in `per-dish.ts` (b3-rescore-c7f.md section 11). Keep the v2 behaviour; a v3 prompt line "a typical unprinted side is `possible`, never `likely`" is optional belt and braces.

@@ -630,7 +630,7 @@ export const INGREDIENT_TERMS: Record<AllergenKey, IngredientTerm[]> = {
     { term: "pastry", lang: "en", floor: "likely" },
     { term: "pie", lang: "en", floor: "likely" },
     { term: "tart", lang: "en", floor: "likely" },
-    { term: "cake", lang: "en", floor: "likely", alsoFloors: { egg: "likely", milk: "likely" }, unless: ["fish cake", "fish cakes"] },
+    { term: "cake", lang: "en", floor: "likely", alsoFloors: { egg: "likely", milk: "likely" }, unless: ["fish cake", "fish cakes", "rice cake", "rice cakes"] },
     // v1.1 (R7): fish cakes keep wheat + egg likely; milk drops from likely to possible (butter/cream/milk mash in some British and Norwegian recipes) [Verify cuisine-culinary-expert].
     { term: "fish cake", lang: "en", floor: "likely", alsoFloors: { egg: "likely", milk: "possible" } },
     { term: "fish cakes", lang: "en", floor: "likely", alsoFloors: { egg: "likely", milk: "possible" } },
@@ -1181,11 +1181,33 @@ export const HIGH_RISK_PATTERNS: HighRiskPattern[] = [
       { term: "ケーキ", lang: "ja", match: "substring" }, { term: "クッキー", lang: "ja", match: "substring" }, { term: "タルト", lang: "ja", match: "substring" },
       { term: "معمول", lang: "ar", match: "substring" }, { term: "كنافة", lang: "ar", match: "substring" }, { term: "حلويات", lang: "ar", match: "substring" },
       { term: "maamoul", lang: "multi" }, { term: "knafeh", lang: "multi" }, { term: "kunafa", lang: "multi" }, { term: "basbousa", lang: "multi" },
+      { term: "donut", lang: "en" }, { term: "doughnut", lang: "en" }, { term: "waffle", lang: "en" }, // Helen step-5 rule B5: tighten only
     ],
-    unless: ["pastel de nata", "fish cake", "fish cakes", "crab cake", "crab cakes"], // v1.1: seafood cakes are not bakery (rice cake left for cuisine-culinary-expert)
+    // v1.1: seafood cakes are not bakery. Helen step-5 rule B1: rice cakes are not bakery (rice_cakes row keeps tree_nuts possible). Span-masked, so "rice cake with chocolate cake" still hits.
+    unless: ["pastel de nata", "fish cake", "fish cakes", "crab cake", "crab cakes", "rice cake", "rice cakes", "tteok", "mochi"],
     floors: { tree_nuts: "possible", wheat: "likely" },
     evidence: "baked goods and desserts may contain nuts or share equipment with them",
     note: "ARR row is tree_nuts possible; wheat likely is v1 addition (most baked goods). Dish-level complement to the C-6 section rule",
+  },
+  {
+    id: "rice_cakes", origin: "v1-extra",
+    terms: [
+      { term: "rice cake", lang: "en" }, { term: "rice cakes", lang: "en" }, { term: "mochi", lang: "multi" }, { term: "daifuku", lang: "multi" },
+      { term: "tteok", lang: "multi" }, { term: "nian gao", lang: "multi" }, { term: "大福", lang: "ja", match: "substring" },
+    ],
+    floors: { tree_nuts: "possible" },
+    evidence: "rice-cake sweets may share equipment with nut sweets",
+    note: "Helen step-5 B2: no wheat floor (rice flour); tree_nuts possible kept (gold as-03 Mochi). Bare 餅 left out as too broad [Verify Rosa]",
+  },
+  {
+    id: "tteokbokki", origin: "v1-extra",
+    terms: [
+      { term: "tteokbokki", lang: "multi" }, { term: "topokki", lang: "multi" }, { term: "ddeokbokki", lang: "multi" },
+      { term: "떡볶이", lang: "multi", match: "substring" },
+    ],
+    floors: { wheat: "likely" },
+    evidence: "tteokbokki often has wheat (gochujang, fish cakes or wheat rice cakes)",
+    note: "Helen step-5 B3: tightens Rosa's possible to likely [Verify Rosa]",
   },
   {
     id: "carbonara_cheese", origin: "v1-extra",

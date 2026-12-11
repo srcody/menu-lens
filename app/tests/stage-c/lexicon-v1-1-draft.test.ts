@@ -90,3 +90,45 @@ describe("v1.1 DRAFT: 'cake' no longer fires on fish cakes", () => {
     }
   });
 });
+
+describe("step-5 Helen rule B: rice cakes, tteokbokki, donut and waffle", () => {
+  const cakes = (name: string) => run(menuOf([{ name: "Small plates", dishes: [{ name }] }]), [okBatch([wire("s1-d1", { name_translated: name })])]);
+  const k = (n: string, key: "wheat" | "tree_nuts") => lvl(cakes(n), "s1-d1", key);
+  it("Mochi / three rice cakes: wheat not_expected, tree_nuts possible", () => {
+    for (const n of ["Mochi", "Three rice cakes", "Rice Cake", "Daifuku", "Nian Gao"]) {
+      expect(k(n, "wheat"), n).toBe("not_expected");
+      expect(k(n, "tree_nuts"), n).toBe("possible");
+    }
+  });
+  it("rice cake next to a real cake still hits: wheat likely", () => {
+    expect(k("Rice cake with chocolate cake", "wheat")).toBe("likely");
+  });
+  it("tteokbokki: wheat likely", () => {
+    for (const n of ["Tteokbokki", "Topokki", "떡볶이"]) expect(k(n, "wheat"), n).toBe("likely");
+  });
+  it("donut, doughnut, waffle, mochi donut: wheat and tree_nuts floors apply", () => {
+    for (const n of ["Donut", "Glazed Doughnut", "Waffle", "Mochi Donut"]) {
+      expect(k(n, "wheat"), n).toBe("likely");
+    }
+    for (const n of ["Donut", "Waffle", "Mochi Donut"]) expect(k(n, "tree_nuts"), n).toBe("possible");
+  });
+  it("Crab Cakes unchanged", () => {
+    expect(k("Crab Cakes", "wheat")).toBe("likely");
+  });
+});
+
+describe("step-5 Helen convention C: typical bread side is wheat possible, never likely; GF stays unclear", () => {
+  const side = (name: string, desc: string | null, ing: { name: string; source: "stated" | "typical" }[], wheat: "possible" | "not_expected" = "possible") => {
+    const m = run(menuOf([{ name: "Mezze", dishes: [{ name, desc }] }]), [okBatch([wire("s1-d1", { name_translated: name, likely_ingredients: ing, allergens: allergens("not_expected", { wheat: { level: wheat, evidence: wheat === "possible" ? "usually served with pita bread" : null } }) })])]);
+    return dishOf(m, "s1-d1").dish;
+  };
+  it("Baba Ghanoush with typical 'pita bread': wheat stays possible, GF unclear", () => {
+    const d = side("Baba Ghanoush", "Smoked eggplant, tahini, garlic and lemon", [{ name: "smoked eggplant", source: "stated" }, { name: "pita bread", source: "typical" }]);
+    expect(d.allergens.find((a) => a.allergen === "wheat")?.level).toBe("possible");
+    expect(d.diets.gluten_free).not.toBe("no");
+  });
+  it("a STATED bread ingredient or printed 'warm pita' still gives wheat likely or higher", () => {
+    expect(side("Hummus", "Chickpea dip with warm pita", [{ name: "pita bread", source: "stated" }]).allergens.find((a) => a.allergen === "wheat")?.level).toMatch(/likely|stated/);
+    expect(side("Hummus", "Chickpea dip", [{ name: "bread", source: "stated" }]).allergens.find((a) => a.allergen === "wheat")?.level).toMatch(/likely|stated/);
+  });
+});

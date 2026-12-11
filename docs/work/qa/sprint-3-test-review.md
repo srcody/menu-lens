@@ -36,3 +36,14 @@ Gaps (none fixed; all small, none blocks the gate):
 - `ux-designer` + `allergen-safety-advisor`: resolve the 2.5.3 mismatch (e.g. a11y label starts with the visible text).
 - `frontend-engineer`: fix once the wording is ruled; add pt-BR S7/S8/S11 tests (gap 1).
 - `ai-safety-red-team`: gate items 1-3 are green; the axe finding is open.
+
+## Follow-up (2026-12-11): R1, C4, C5 closed in tests
+| Item | Test | Result |
+|---|---|---|
+| R1 | `Results.test.tsx` "R1 S7 groups and picks do not depend on menu_claims": picks section and every `section.group` text identical with and without the ruling's mixed claims (en). "R1 exact es and pt-BR accessible names": literal ask and unvalidated names from the ruling table | pass |
+| C4 | "C4 pt-BR render tests": S7 (disclaimer, exact `askBadgeText`, a11y name, group titles from pt-BR.json), S8 (disclaimer twice, visible ask text), S11 (both allergens in pt-BR and English blocks, cross-contact lines, `UNREVIEWED_NOTICE["pt-BR"]` as `role=note`, English card underneath, disclaimer). "No safe" scan now runs en, es, pt-BR with `segur[oa]`. S8 en visible ask text added | pass |
+| C5 | `app/e2e/exif-strip.spec.ts`: builds a canvas JPEG, inserts an APP1 Exif segment with a GPSInfo IFD (asserts the input has it), intercepts `/extract`, walks JPEG segments of every decoded image: no APP1, no "Exif\0\0" bytes, no "GPS" text | pass |
+
+Run: `npm test` 625 pass (30 files), `npm run typecheck` clean, `npm run e2e` 2 pass; axe on S7, S8, S11 reports zero violations (the 2.5.3 finding above is gone). No live API calls.
+
+Remaining gaps: axe not run on onboarding, scan or pt-BR/es screens; failure-path E2E (offline, not-a-menu); real phone photos above the per-page cap (canvas-made only). `CARD_REVIEWED` es/pt-BR stays false pending the human sign-off.

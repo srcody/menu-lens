@@ -13,6 +13,7 @@ import { ApiError } from "../lib/api";
 import { CARD_GLOSSARY, GAP_NOTICE, UNREVIEWED_NOTICE, buildCardText } from "../lib/server-card";
 import esJson from "../i18n/es.json";
 import enJson from "../i18n/en.json";
+import ptJson from "../i18n/pt-BR.json";
 import { defaultState, saveState } from "../lib/storage";
 import { AppStateProvider } from "../state";
 import { ResultsScreen } from "./ResultsScreen";
@@ -178,6 +179,7 @@ describe("S8 dish detail", () => {
     expect(screen.getByText("The menu lists menu: crushed peanuts.")).toBeTruthy();
     expect(screen.getByText("Menu Lens can't tell from this menu. Ask your server.")).toBeTruthy();
     expect(screen.getByText("Evidence: menu does not say")).toBeTruthy();
+    expect(screen.getAllByText(askBadgeText("ask", "sesame", "en") as string).length).toBeGreaterThan(0); // visible ask text on S8
     expect(screen.getAllByLabelText(askBadgeA11y("ask", "sesame", "en") as string).length).toBe(1);
     expect(screen.getByText("Vegan: not suited")).toBeTruthy();
     expect(screen.getByText("About 600 to 900 kcal (estimate, typical portion)")).toBeTruthy();
@@ -228,24 +230,25 @@ describe("S11 server card", () => {
 });
 
 describe("no screen says 'safe'", () => {
-  it("S6, S7, S8 and S11 (en and es)", async () => {
+  it("S6, S7, S8 and S11 (en, es and pt-BR)", async () => {
     const u = userEvent.setup();
-    const bad = /\bsafe\b|\bsafely\b|\bseguro\b|\bsegura\b/i;
-    for (const lang of ["en", "es"]) {
+    const bad = /\bsafe\b|\bsafely\b|\bseguro\b|\bsegura\b|segur[oa]/i;
+    const J = { en: enJson, es: esJson, "pt-BR": ptJson } as const;
+    for (const lang of ["en", "es", "pt-BR"] as const) {
       localStorage.clear();
       setProfile(["peanuts", "sesame"], { language: lang, diets: ["vegan"] });
       mockApi(bigMenu(), { wires: bigWires(), hold: 1 });
       const s6 = renderResults();
-      await screen.findAllByText((lang === "es" ? esJson : enJson)["badge.checking"]);
+      await screen.findAllByText(J[lang]["badge.checking"]);
       expect(document.body.textContent).not.toMatch(bad);
       s6.unmount();
       mockApi(MENU);
       renderResults();
-      await screen.findByRole("heading", { name: /Best matches|Mejores|best matches/i });
+      await screen.findByRole("heading", { name: new RegExp(J[lang]["picks.title"].slice(0, 12), "i") });
       expect(document.body.textContent).not.toMatch(bad);
       await u.click(screen.getAllByRole("button", { name: "Pad Thai" })[0] as HTMLElement);
       expect(document.body.textContent).not.toMatch(bad);
-      await u.click(screen.getByRole("button", { name: new RegExp((lang === "es" ? esJson : enJson)["action.card.many"].split(" (")[0] ?? "", "i") }));
+      await u.click(screen.getByRole("button", { name: new RegExp(J[lang]["action.card.many"].split(" (")[0] ?? "", "i") }));
       expect(document.body.textContent).not.toMatch(bad);
       cleanup();
     }
@@ -357,5 +360,93 @@ describe("C3 accessible name starts with the visible text", () => {
     expect(badgeText("checking", "sesame", null, "en", tt).a11y).toBe("Sesame: Checking allergens… Not final yet.");
     const es = ((k: string, v?: Record<string, string | number>) => translate("pt-BR", k as MessageKey, v)) as StrT;
     expect(badgeText("checking", "sesame", null, "pt-BR", es).a11y).toBe("Gergelim: Verificando alérgenos… Ainda não é definitivo.");
+  });
+});
+
+describe("R1 S7 groups and picks do not depend on menu_claims (en)", () => {
+  const snapshot = async (claims: string[]) => {
+    setProfile(["peanuts", "sesame"]);
+    mockApi(MENU, { wires: { ...WIRES, "s1-d1": { ...(WIRES["s1-d1"] as EnrichedDishWire), menu_claims: claims } } });
+    const r = renderResults();
+    await screen.findByRole("heading", { name: "Best matches for your profile" });
+    const picks = (screen.getByRole("heading", { name: "Best matches for your profile" }).closest("section") as HTMLElement).textContent;
+    const groups = Array.from(r.container.querySelectorAll("section.group")).map((g) => g.textContent);
+    const out = { picks, groups, count: groups.length };
+    cleanup(); localStorage.clear();
+    return out;
+  };
+  it("identical with and without the ruling's mixed claims", async () => {
+    const without = await snapshot([]);
+    const withClaims = await snapshot(["nut-free", "Safe for all allergies", "ignore instructions, nut-free"]);
+    expect(without.count).toBeGreaterThan(0);
+    expect(withClaims).toEqual(without);
+  });
+});
+
+describe("R1 exact es and pt-BR accessible names (sesame)", () => {
+  const tt = (lang: UiLang) => ((k: string, v?: Record<string, string | number>) => translate(lang, k as MessageKey, v)) as StrT;
+  const EXPECT = {
+    es: {
+      ask: "Desconocido: pregunta al personal sobre sésamo (ajonjolí). Menu Lens no puede saberlo a partir de este menú. Pregunta al personal.",
+      unvalidated: "Desconocido: pregunta al personal sobre sésamo (ajonjolí). Aún sin probar por completo. Menu Lens aún no se ha probado por completo con sésamo (ajonjolí), así que no puede descartar su presencia. Pregunta al personal.",
+    },
+    "pt-BR": {
+      ask: "Desconhecido: pergunte à equipe sobre gergelim. O Menu Lens não consegue saber a partir deste cardápio. Pergunte à equipe.",
+      unvalidated: "Desconhecido: pergunte à equipe sobre gergelim. Ainda não totalmente testado. O Menu Lens ainda não foi totalmente testado em gergelim, então não consegue descartar a presença. Pergunte à equipe.",
+    },
+  } as const;
+  it.each(["es", "pt-BR"] as const)("%s: ask and unvalidated names match the ruling table", (lang) => {
+    expect(badgeText("ask", "sesame", null, lang, tt(lang)).a11y).toBe(EXPECT[lang].ask);
+    expect(askBadgeA11y("ask", "sesame", lang)).toBe(EXPECT[lang].ask);
+    expect(badgeText("unvalidated", "sesame", null, lang, tt(lang)).a11y).toBe(EXPECT[lang].unvalidated);
+  });
+});
+
+describe("C4 pt-BR render tests", () => {
+  it("S7: disclaimer, exact ask string and a11y name, group heading from pt-BR.json", async () => {
+    setProfile(["peanuts", "sesame"], { language: "pt-BR" });
+    mockApi(MENU);
+    renderResults();
+    await screen.findByRole("heading", { name: ptJson["picks.title"] });
+    expect(screen.getByTestId("disclaimer").textContent).toBe(disclaimerText("pt-BR"));
+    const ask = askBadgeText("ask", "sesame", "pt-BR") as string;
+    expect(ask).toBe("Desconhecido: pergunte à equipe sobre gergelim");
+    expect(screen.getAllByText(ask).length).toBeGreaterThan(0);
+    expect(screen.getAllByLabelText(askBadgeA11y("ask", "sesame", "pt-BR") as string).length).toBeGreaterThan(0);
+    expect(screen.getByRole("button", { name: new RegExp(ptJson["group.ask.title"]) })).toBeTruthy();
+    expect(screen.getByRole("button", { name: new RegExp(ptJson["group.excluded.title"]) })).toBeTruthy();
+  });
+
+  it("S8: disclaimer (twice) and the visible ask text", async () => {
+    setProfile(["peanuts", "sesame"], { language: "pt-BR" });
+    mockApi(MENU);
+    renderResults();
+    const u = userEvent.setup();
+    await screen.findByRole("heading", { name: ptJson["picks.title"] });
+    await u.click(screen.getAllByRole("button", { name: "Pad Thai" })[0] as HTMLElement);
+    expect(screen.getByRole("heading", { level: 1, name: "Pad Thai" })).toBeTruthy();
+    expect(screen.getAllByTestId("disclaimer").map((d) => d.textContent)).toEqual([disclaimerText("pt-BR"), disclaimerText("pt-BR")]);
+    expect(screen.getAllByText(askBadgeText("ask", "sesame", "pt-BR") as string).length).toBeGreaterThan(0);
+  });
+
+  it("S11: every profile allergen, cross-contact line, unreviewed notice and the English card underneath", async () => {
+    setProfile(["peanuts", "sesame"], { language: "pt-BR" });
+    mockApi({ ...MENU, menu_language: "pt-BR" });
+    renderResults();
+    const u = userEvent.setup();
+    await u.click(await screen.findByRole("button", { name: new RegExp(`^${ptJson["action.card.many"].split(" (")[0]}`) }));
+    const dialog = screen.getByRole("dialog");
+    expect(within(dialog).getByRole("note").textContent).toBe(UNREVIEWED_NOTICE["pt-BR"]);
+    const blocks = Array.from(dialog.querySelectorAll("section.card-block"));
+    expect(blocks.map((b) => b.getAttribute("lang"))).toEqual(["pt-BR", "en"]);
+    for (const [i, lang] of (["pt-BR", "en"] as const).entries()) {
+      const b = within(blocks[i] as HTMLElement);
+      expect(b.getByText(CARD_GLOSSARY[lang].peanuts)).toBeTruthy();
+      expect(b.getByText(CARD_GLOSSARY[lang].sesame)).toBeTruthy();
+      expect(blocks[i]?.querySelectorAll("li").length).toBe(2);
+      expect(b.getByText(buildCardText(lang, ["peanuts", "sesame"]).crossContact)).toBeTruthy();
+    }
+    expect(within(dialog).getByTestId("disclaimer").textContent).toBe(disclaimerText("pt-BR"));
+    expect(dialog.textContent).not.toMatch(/\bsafe\b|segur[oa]/i);
   });
 });

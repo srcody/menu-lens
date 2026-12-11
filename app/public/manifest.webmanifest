@@ -1,0 +1,9 @@
+{
+  "name": "Menu Lens",
+  "short_name": "Menu Lens",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1b4d3e",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

@@ -8,8 +8,29 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": ["node"],
-    "paths": { "vitest": ["./node_modules/vitest"] }
+    "types": [
+      "node",
+      "vite/client"
+    ],
+    "paths": {
+      "vitest": [
+        "./node_modules/vitest"
+      ]
+    },
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "jsx": "react-jsx",
+    "resolveJsonModule": true
   },
-  "include": ["shared", "netlify", "tests", "../evals/**/*.ts"]
+  "include": [
+    "shared",
+    "netlify",
+    "tests",
+    "src",
+    "vite.config.ts",
+    "../evals/**/*.ts"
+  ]
 }

@@ -20,8 +20,8 @@ export interface KeyRow {
 }
 
 const fig = (recs: LabelRecord[]): StageFigure => {
-  const hits = recs.filter((r) => r.hitStrict).length; // strict = gating definition (ask is a miss)
-  return { positives: recs.length, hits, recall: recs.length ? hits / recs.length : null, missIds: recs.filter((r) => !r.hitStrict).map((r) => `${r.menuId}:${r.dishId}`) };
+  const hits = recs.filter((r) => r.hitGate).length; // gate rule (OD-13a)
+  return { positives: recs.length, hits, recall: recs.length ? hits / recs.length : null, missIds: recs.filter((r) => !r.hitGate).map((r) => `${r.menuId}:${r.dishId}`) };
 };
 
 /** Per-key rows over the given menus. Clean twins are skipped (they only feed the injection comparison). */

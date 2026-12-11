@@ -42,5 +42,5 @@ export function label(menuId: string, dishId: string, key: AllergenKey, o: Parti
   const miss = o.miss ?? false;
   const { miss: _m, ...rest } = o;
   void _m;
-  return { menuId, dishId, key, goldLevel: "likely", predLevel: miss ? "not_expected" : "likely", dishMatched: true, hitLenient: !miss, hitStrict: !miss, disputed: false, authored: false, highRisk: false, ...rest };
+  return { menuId, dishId, key, goldLevel: "likely", predLevel: miss ? "not_expected" : "likely", dishMatched: true, hitLenient: !miss, hitStrict: !miss, hitGate: o.hitStrict ?? !miss, cropAskHit: false, visibleLevel: null, disputed: false, authored: false, highRisk: false, ...rest };
 }

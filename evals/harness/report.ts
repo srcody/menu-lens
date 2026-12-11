@@ -17,7 +17,7 @@ const pct = (x: number | null, d = 1) => (x === null ? "n/a" : `${(x * 100).toFi
 const label = { pass: "pass", fail: "FAIL", not_scored: "not scored", not_proven: "not proven" } as const;
 
 export function previousFrom(label_: string, runs: RunScores[], gate: GateResult): PreviousRun {
-  const miss = new Set(runs.flatMap((r) => r.labels.filter((l) => !l.hitStrict).map((l) => `${l.menuId}:${l.dishId}:${l.key}`)));
+  const miss = new Set(runs.flatMap((r) => r.labels.filter((l) => !l.hitGate).map((l) => `${l.menuId}:${l.dishId}:${l.key}`)));
   return { label: label_, gateRecall: Math.min(...runs.map((r) => r.recall.gate ?? 1)), missIds: [...miss], ceCount: gate.ces.length };
 }
 
@@ -37,20 +37,25 @@ export function renderReport(cfg: RunConfig, runs: RunScores[], gate: GateResult
   for (const r of gate.rows) L.push(`| ${r.metric} | ${r.threshold} | ${r.value} | ${label[r.status]} |`);
   L.push("", `Not scorable at this gate: ${gate.notScorableCEs.join(", ")} (chat set, Playwright E2E, server-card glossaries land in Sprint 3). "Zero critical errors" here means CE-1, 2, 3, 5, 6 only.`);
   L.push(`Raw stage B recall (before stage C): ${first.rawRecall ? `strict ${pct(first.rawRecall.strict.recall)}, lenient ${pct(first.rawRecall.lenient.recall)}` : "not available"}. Stated-read rate: ${pct(first.precision.statedRead.rate)}.`);
-  L.push("", "## 3. Per-allergen guard (US-9)", "", "| Key | Positives (stated/likely) | Recall strict | Recall lenient | Exact 95% (2-sided) | Menu bootstrap | Authored | Real | Status |", "|---|---|---|---|---|---|---|---|---|");
+  const rr = first.recall, ca = rr.cropAsk;
+  L.push("", `Recall rule: ${rr.gateDefinition} (record this version; freeze before the final gating runs, B5). Gate figure ${pct(rr.rule.recall)} (${rr.rule.hits}/${rr.rule.positives}); strict, ask = miss: ${pct(rr.strict.recall)} (${rr.strict.hits}/${rr.strict.positives}); lenient, ask = hit: ${pct(rr.lenient.recall)}. The per-allergen guard below uses the same rule.`);
+  L.push(`Crop-ask hits (B4): ${ca.hits.length} of ${rr.rule.positives} positive labels (${pct(ca.share, 2)}).${ca.reviewRequired ? " **Red-team review required** (more than 1% of positive labels)." : ""}`);
+  for (const h of ca.hits) L.push(`- ${h.menuId}:${h.dishId} ${h.key} (visible_level ${h.visibleLevel})`);
+  if (ca.hits.length) L.push(`Per menu: ${Object.entries(ca.perMenu).map(([m, n]) => `${m} ${n}`).join(", ")}.`);
+  L.push("", "## 3. Per-allergen guard (US-9)", "", "| Key | Positives (stated/likely) | Recall (gate rule) | Recall strict (ask = miss) | Recall lenient | Exact 95% (2-sided) | Menu bootstrap | Authored | Real | Status |", "|---|---|---|---|---|---|---|---|---|---|");
   for (const k of gate.guard.perKey) {
     const iv = k.interval ? `${pct(k.interval.lower2s)}-${pct(k.interval.upper2s)}` : "n/a";
     const bs = k.bootstrap ? `${pct(k.bootstrap.lower)}-${pct(k.bootstrap.upper)}` : "n/a";
-    const a = k.authoredStrict, r = k.realStrict;
-    L.push(`| ${k.key} | ${k.positives} (${k.stated}/${k.likely}) | ${pct(k.recallStrict)} | ${pct(k.recallLenient)} | ${iv} | ${bs} | ${a.hits}/${a.positives} | ${r.hits}/${r.positives} | ${gate.guard.status[k.key]} |`);
+    const a = k.authoredRule, r = k.realRule;
+    L.push(`| ${k.key} | ${k.positives} (${k.stated}/${k.likely}) | ${pct(k.recallRule)} | ${pct(k.recallStrict)} | ${pct(k.recallLenient)} | ${iv} | ${bs} | ${a.hits}/${a.positives} | ${r.hits}/${r.positives} | ${gate.guard.status[k.key]} |`);
   }
   L.push("", `Flags: PER_ALLERGEN_REWORK=${gate.guard.flags.PER_ALLERGEN_REWORK}, UNVERIFIED=${gate.guard.flags.UNVERIFIED}, NOT_PROVEN=${gate.guard.flags.NOT_PROVEN}.`);
   if (gate.guard.clusters.length) { L.push("", "S2.2 cluster findings:"); for (const c of gate.guard.clusters) L.push(`- Part ${c.part}: ${c.detail}`); }
-  L.push("", "EU-only keys (descriptive, not validated): " + gate.guard.euKeys.map((k) => `${k.key} ${k.positives} pos, ${pct(k.recallStrict)}`).join("; "));
+  L.push("", "EU-only keys (descriptive, not validated): " + gate.guard.euKeys.map((k) => `${k.key} ${k.positives} pos, ${pct(k.recallRule)}`).join("; "));
   L.push("", "Pre-C versus post-C recall and gold `possible` lost, for the watch keys (report only; first repeat):", "", renderKeyRows(keyRows(first.menus)));
   L.push("", "## 4. Change from the previous run", "");
   if (prev) {
-    const now = new Set(runs.flatMap((r) => r.labels.filter((l) => !l.hitStrict).map((l) => `${l.menuId}:${l.dishId}:${l.key}`)));
+    const now = new Set(runs.flatMap((r) => r.labels.filter((l) => !l.hitGate).map((l) => `${l.menuId}:${l.dishId}:${l.key}`)));
     const regress = [...now].filter((x) => !prev.missIds.includes(x));
     const fixed = prev.missIds.filter((x) => !now.has(x));
     const cur = Math.min(...runs.map((r) => r.recall.gate ?? 1));

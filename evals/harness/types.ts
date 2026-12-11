@@ -58,7 +58,10 @@ export interface LabelRecord {
   predLevel: Level | null; // null = dish unmatched or key absent
   dishMatched: boolean;
   hitLenient: boolean; // ask counts as a hit
-  hitStrict: boolean; // ask counts as a miss (gating)
+  hitStrict: boolean; // ask counts as a miss (reported alongside the gate)
+  hitGate: boolean; // gate rule (OD-13a): strict hit, or a qualifying crop-ask hit (cropask.ts)
+  cropAskHit: boolean; // true when hitGate holds only through the crop-ask rule
+  visibleLevel: Level | null; // gold visible_level for this cell (evals/labels/visible-level.json), null when absent
   disputed: boolean;
   authored: boolean;
   highRisk: boolean;

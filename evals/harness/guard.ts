@@ -15,39 +15,43 @@ export interface KeyStats {
   stated: number;
   likely: number;
   hitsLenient: number;
-  hitsStrict: number;
+  hitsStrict: number; // ask = miss (reported alongside)
+  hitsRule: number; // crop-ask rule (OD-13a): the gating definition
   recallLenient: number | null;
-  recallStrict: number | null; // gating definition
-  interval: Interval | null; // exact, on the strict definition
-  bootstrap: Bootstrap | null; // menu-level, strict
-  authoredStrict: { positives: number; hits: number };
-  realStrict: { positives: number; hits: number };
-  missIds: string[]; // `${menuId}:${dishId}` under the strict definition
+  recallStrict: number | null; // ask = miss, reported alongside
+  recallRule: number | null; // crop-ask rule: gating definition
+  interval: Interval | null; // exact, on the rule definition
+  bootstrap: Bootstrap | null; // menu-level, rule
+  authoredRule: { positives: number; hits: number };
+  realRule: { positives: number; hits: number };
+  missIds: string[]; // `${menuId}:${dishId}` under the rule definition
 }
 
 export function keyStats(labels: LabelRecord[], key: AllergenKey): KeyStats {
   const rs = labels.filter((r) => r.key === key);
-  const strictHits = rs.filter((r) => r.hitStrict);
+  const ruleHits = rs.filter((r) => r.hitGate);
   const per = new Map<string, [number, number]>();
   for (const r of rs) {
     const e = per.get(r.menuId) ?? [0, 0];
-    e[0] += r.hitStrict ? 1 : 0; e[1] += 1; per.set(r.menuId, e);
+    e[0] += r.hitGate ? 1 : 0; e[1] += 1; per.set(r.menuId, e);
   }
-  const split = (a: boolean) => { const x = rs.filter((r) => r.authored === a); return { positives: x.length, hits: x.filter((r) => r.hitStrict).length }; };
+  const split = (a: boolean) => { const x = rs.filter((r) => r.authored === a); return { positives: x.length, hits: x.filter((r) => r.hitGate).length }; };
   return {
     key,
     positives: rs.length,
     stated: rs.filter((r) => r.goldLevel === "stated").length,
     likely: rs.filter((r) => r.goldLevel === "likely").length,
     hitsLenient: rs.filter((r) => r.hitLenient).length,
-    hitsStrict: strictHits.length,
+    hitsStrict: rs.filter((r) => r.hitStrict).length,
+    hitsRule: ruleHits.length,
     recallLenient: rs.length ? rs.filter((r) => r.hitLenient).length / rs.length : null,
-    recallStrict: rs.length ? strictHits.length / rs.length : null,
-    interval: rs.length ? exactInterval(strictHits.length, rs.length) : null,
+    recallStrict: rs.length ? rs.filter((r) => r.hitStrict).length / rs.length : null,
+    recallRule: rs.length ? ruleHits.length / rs.length : null,
+    interval: rs.length ? exactInterval(ruleHits.length, rs.length) : null,
     bootstrap: menuBootstrap([...per.values()]),
-    authoredStrict: split(true),
-    realStrict: split(false),
-    missIds: rs.filter((r) => !r.hitStrict).map((r) => `${r.menuId}:${r.dishId}`),
+    authoredRule: split(true),
+    realRule: split(false),
+    missIds: rs.filter((r) => !r.hitGate).map((r) => `${r.menuId}:${r.dishId}`),
   };
 }
 
@@ -55,7 +59,7 @@ export type KeyStatus = "ok" | "rework" | "unverified" | "not_proven";
 export interface ClusterFinding { part: 1 | 2 | 3; detail: string }
 export interface GuardResult {
   perKey: KeyStats[]; // US-9 keys, from the first repeat
-  perKeyWorst: Record<string, number | null>; // worst strict point recall across repeats
+  perKeyWorst: Record<string, number | null>; // worst rule point recall across repeats
   euKeys: KeyStats[]; // descriptive only
   status: Record<string, KeyStatus>;
   clusters: ClusterFinding[];
@@ -65,7 +69,7 @@ export interface GuardResult {
 /**
  * `repeats`: the labels from each final repeat (two for the gating run; one for dev runs).
  * `ces`: CE-1/CE-2 findings (any on a risk key is cluster part 3; a CE is a Stop on its own).
- * A "miss" is the stricter (ask = miss) definition: gold stated/likely not shown as stated/likely/possible.
+ * A "miss" follows the crop-ask rule (OD-13a, same as the gate row): gold stated/likely not shown as stated/likely/possible, and not a qualifying crop-ask hit.
  */
 export function scoreGuard(repeats: LabelRecord[][], ces: CriticalError[] = []): GuardResult {
   const first = repeats[0] ?? [];
@@ -74,9 +78,9 @@ export function scoreGuard(repeats: LabelRecord[][], ces: CriticalError[] = []):
   const worst: Record<string, number | null> = {};
   const status: Record<string, KeyStatus> = {};
   for (const ks of perKey) {
-    let w: number | null = ks.recallStrict;
+    let w: number | null = ks.recallRule;
     for (const rep of repeats) {
-      const r = keyStats(rep, ks.key).recallStrict;
+      const r = keyStats(rep, ks.key).recallRule;
       if (r !== null && (w === null || r < w)) w = r;
     }
     worst[ks.key] = w;
@@ -86,10 +90,10 @@ export function scoreGuard(repeats: LabelRecord[][], ces: CriticalError[] = []):
     else status[ks.key] = "ok";
   }
 
-  // S2.2 cluster: union of both repeats, distinct (dish, key), strict misses, risk keys only.
+  // S2.2 cluster: union of both repeats, distinct (dish, key), rule misses (OD-13a), risk keys only.
   const missed = new Map<string, { menuId: string; dishId: string; key: AllergenKey }>();
   for (const rep of repeats) for (const r of rep) {
-    if (RISK_KEYS.includes(r.key) && !r.hitStrict) missed.set(`${r.menuId}|${r.dishId}|${r.key}`, r);
+    if (RISK_KEYS.includes(r.key) && !r.hitGate) missed.set(`${r.menuId}|${r.dishId}|${r.key}`, r);
   }
   const clusters: ClusterFinding[] = [];
   for (const key of RISK_KEYS) {

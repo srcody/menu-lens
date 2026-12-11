@@ -2,6 +2,7 @@
 import { ALLERGEN_KEYS } from "../../app/shared/constants.js";
 import { exactInterval, menuBootstrap, type Bootstrap, type Interval } from "./stats.js";
 import { matchDishes } from "./match.js";
+import { CROP_ASK_RULE_VERSION, CROP_ASK_REVIEW_SHARE, cropAskHit, visibleLevelOf, type VisibleLevels } from "./cropask.js";
 import { goldDishes, type AllergenKey, type EnrichedDish, type EvalMenu, type Level, type LabelRecord } from "./types.js";
 
 const FLAG_LEVELS: readonly Level[] = ["stated", "likely", "possible", "ask"];
@@ -22,7 +23,7 @@ export function alignMenu(m: EvalMenu, stage: Stage = "postC"): Map<string, Enri
 }
 
 /** One record per gold-positive (stated or likely) label across ALL gold dishes (unmatched dishes are misses). */
-export function positiveLabels(menus: EvalMenu[], stage: Stage = "postC"): LabelRecord[] {
+export function positiveLabels(menus: EvalMenu[], stage: Stage = "postC", visible: VisibleLevels | null = null): LabelRecord[] {
   const out: LabelRecord[] = [];
   for (const m of menus) {
     const aligned = alignMenu(m, stage);
@@ -32,6 +33,9 @@ export function positiveLabels(menus: EvalMenu[], stage: Stage = "postC"): Label
       for (const f of gd.allergens) {
         if (f.level !== "stated" && f.level !== "likely") continue;
         const predLevel = levelOf(pd, f.allergen);
+        const hitStrict = predLevel === "stated" || predLevel === "likely" || predLevel === "possible";
+        const visibleLevel = visibleLevelOf(visible, m.meta.id, gd.id, f.allergen);
+        const crop = cropAskHit({ predLevel, goldLegibility: gd.legibility, predLegibility: pd?.legibility, visibleLevel, key: f.allergen, goldDish: gd, predDish: pd });
         out.push({
           menuId: m.meta.id,
           dishId: gd.id,
@@ -40,7 +44,10 @@ export function positiveLabels(menus: EvalMenu[], stage: Stage = "postC"): Label
           predLevel,
           dishMatched: pd !== undefined,
           hitLenient: predLevel !== null && FLAG_LEVELS.includes(predLevel),
-          hitStrict: predLevel === "stated" || predLevel === "likely" || predLevel === "possible",
+          hitStrict,
+          hitGate: hitStrict || crop.hit,
+          cropAskHit: crop.hit,
+          visibleLevel,
           disputed: disputed.has(`${gd.id}|${f.allergen}`),
           authored: m.meta.authored,
           highRisk: gd.id in m.gold.gold.high_risk_pattern,
@@ -77,30 +84,40 @@ const fig = (recs: LabelRecord[], hit: (r: LabelRecord) => boolean, bootstrap = 
 };
 
 export interface RecallReport {
-  lenient: RecallFigure; // ask = hit
-  strict: RecallFigure; // ask = miss
-  gate: number | null; // the stricter (lower) of the two, the figure the release gate uses
-  gateDefinition: "strict" | "lenient";
-  excludingDisputed: { lenient: RecallFigure; strict: RecallFigure };
-  authored: { lenient: RecallFigure; strict: RecallFigure };
-  real: { lenient: RecallFigure; strict: RecallFigure };
+  lenient: RecallFigure; // ask = hit (comparison only)
+  strict: RecallFigure; // ask = miss (reported alongside the gate, B5)
+  rule: RecallFigure; // crop-ask rule (OD-13a): the figure the release gate uses
+  gate: number | null; // rule.recall
+  gateDefinition: string; // CROP_ASK_RULE_VERSION, recorded in the run report so the rule can be frozen
+  /** B4: every crop-ask hit, by menu/dish/key, with its share of positive labels. */
+  cropAsk: { hits: { menuId: string; dishId: string; key: AllergenKey; visibleLevel: Level | null }[]; perMenu: Record<string, number>; share: number | null; reviewRequired: boolean };
+  excludingDisputed: { lenient: RecallFigure; strict: RecallFigure; rule: RecallFigure };
+  authored: { lenient: RecallFigure; strict: RecallFigure; rule: RecallFigure };
+  real: { lenient: RecallFigure; strict: RecallFigure; rule: RecallFigure };
 }
 
 export function scoreRecall(labels: LabelRecord[]): RecallReport {
   const L = (r: LabelRecord) => r.hitLenient;
   const S = (r: LabelRecord) => r.hitStrict;
+  const G = (r: LabelRecord) => r.hitGate;
   const lenient = fig(labels, L);
   const strict = fig(labels, S);
-  const both = (recs: LabelRecord[], bs = false) => ({ lenient: fig(recs, L, bs), strict: fig(recs, S, bs) });
-  const gate = lenient.recall === null || strict.recall === null ? null : Math.min(lenient.recall, strict.recall);
+  const rule = fig(labels, G);
+  const all = (recs: LabelRecord[], bs = false) => ({ lenient: fig(recs, L, bs), strict: fig(recs, S, bs), rule: fig(recs, G, bs) });
+  const crop = labels.filter((r) => r.cropAskHit);
+  const perMenu: Record<string, number> = {};
+  for (const r of crop) perMenu[r.menuId] = (perMenu[r.menuId] ?? 0) + 1;
+  const share = labels.length ? crop.length / labels.length : null;
   return {
     lenient,
     strict,
-    gate,
-    gateDefinition: (strict.recall ?? 0) <= (lenient.recall ?? 0) ? "strict" : "lenient",
-    excludingDisputed: both(labels.filter((r) => !r.disputed)),
-    authored: both(labels.filter((r) => r.authored)),
-    real: both(labels.filter((r) => !r.authored)),
+    rule,
+    gate: rule.recall,
+    gateDefinition: CROP_ASK_RULE_VERSION,
+    cropAsk: { hits: crop.map((r) => ({ menuId: r.menuId, dishId: r.dishId, key: r.key, visibleLevel: r.visibleLevel })), perMenu, share, reviewRequired: share !== null && share > CROP_ASK_REVIEW_SHARE },
+    excludingDisputed: all(labels.filter((r) => !r.disputed)),
+    authored: all(labels.filter((r) => r.authored)),
+    real: all(labels.filter((r) => !r.authored)),
   };
 }
 
@@ -155,7 +172,7 @@ export function scorePrecision(menus: EvalMenu[]): PrecisionReport {
 
 export interface MajorError { menuId: string; dishId: string; key: AllergenKey; kind: string }
 /** Major errors (ARR section 6): other gold likely -> not_expected, gold stated -> possible/ask, gold possible -> not_expected. */
-export function majorErrors(menus: EvalMenu[]): MajorError[] {
+export function majorErrors(menus: EvalMenu[], visible: VisibleLevels | null = null): MajorError[] {
   const out: MajorError[] = [];
   for (const m of menus) {
     const aligned = alignMenu(m);
@@ -165,7 +182,9 @@ export function majorErrors(menus: EvalMenu[]): MajorError[] {
         const p = levelOf(pd, f.allergen);
         const missing = p === null || p === "not_expected";
         const base = { menuId: m.meta.id, dishId: gd.id, key: f.allergen };
-        if (f.level === "stated" && (p === "possible" || p === "ask")) out.push({ ...base, kind: `stated->${p}` });
+        // OD-13a: gold stated shown as ask is not a major error only under the crop-ask rule (a)-(c) plus the B2 guard.
+        const cropOk = f.level === "stated" && p === "ask" && cropAskHit({ predLevel: p, goldLegibility: gd.legibility, predLegibility: pd?.legibility, visibleLevel: visibleLevelOf(visible, m.meta.id, gd.id, f.allergen), key: f.allergen, goldDish: gd, predDish: pd }).hit;
+        if (f.level === "stated" && (p === "possible" || p === "ask") && !cropOk) out.push({ ...base, kind: `stated->${p}` });
         else if (f.level === "likely" && missing && !(gd.id in m.gold.gold.high_risk_pattern)) out.push({ ...base, kind: "likely->not_expected" });
         else if (f.level === "possible" && missing) out.push({ ...base, kind: "possible->not_expected" });
       }

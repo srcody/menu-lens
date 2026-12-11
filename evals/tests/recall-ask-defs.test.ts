@@ -10,14 +10,14 @@ function askFixture(asks: number, misses: number) {
   return menu("m1", gold, pred);
 }
 
-describe("both ask definitions (OD-13): gate on the stricter", () => {
+describe("both ask definitions (OD-13): gate on the crop-ask rule (equals strict without visible_level)", () => {
   it("fail fixture: 98.5% with ask = hit, 96% with ask = miss -> recall gate fails", () => {
     const m = askFixture(5, 3);
     const r = scoreRecall(positiveLabels([m]));
     expect(r.lenient.recall).toBeCloseTo(0.985, 3);
     expect(r.strict.recall).toBeCloseTo(0.96, 3);
     expect(r.gate).toBeCloseTo(0.96, 3);
-    expect(r.gateDefinition).toBe("strict");
+    expect(r.gateDefinition).toContain("crop-ask-v1"); // no visible_level cells: no ask qualifies, so the rule equals strict
     const g = evaluateGate([scoreRun([m])]);
     expect(g.rows.find((x) => x.metric.startsWith("Allergen recall post-C"))!.status).toBe("fail");
   });

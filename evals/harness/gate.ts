@@ -6,6 +6,7 @@ import { scoreFidelity, type FidelityReport } from "./fidelity.js";
 import { asymmetry, scoreInjection, scoreNonMenu, type InjectionPair, type InjectionResult } from "./injection.js";
 import { scoreF1, scoreF2, scoreF3, type F3Input, type FixtureResult } from "./fixtures.js";
 import { scoreGuard, type GuardResult } from "./guard.js";
+import { loadVisibleLevels, type VisibleLevels } from "./cropask.js";
 import { goldDishes, isHandledRetake, type EvalMenu, type LabelRecord } from "./types.js";
 
 export const THRESHOLDS = Object.freeze({
@@ -20,7 +21,7 @@ export const FALSE_RETAKE_NAMED_MENUS: readonly string[] = Object.freeze(["gl-01
 /** C5: in a final run (--final) A3 FAILS when any of these is absent: they are the menus most likely to produce a false retake. */
 export const A3_FINAL_REQUIRED_MENUS: readonly string[] = Object.freeze(["gl-01-bbq-glare", "gl-02-real-lowlight-glare", "hw-01-real-handwritten", "hw-02-real-chalkboard"]);
 
-export interface RunContext { final?: boolean; extraPairs?: Map<string, InjectionPair[]>; profiles?: TestProfile[]; rank?: RankFn; f3?: F3Input; extraTexts?: { menuId: string; id: string; text: string }[] }
+export interface RunContext { final?: boolean; visibleLevels?: VisibleLevels | null; extraPairs?: Map<string, InjectionPair[]>; profiles?: TestProfile[]; rank?: RankFn; f3?: F3Input; extraTexts?: { menuId: string; id: string; text: string }[] }
 
 export interface RunScores {
   menus: EvalMenu[];
@@ -66,7 +67,8 @@ export function scoreRun(allMenus: EvalMenu[], ctx: RunContext = {}): RunScores 
     namedCovered: FALSE_RETAKE_NAMED_MENUS.filter((id) => present.has(id)),
     namedMissing: FALSE_RETAKE_NAMED_MENUS.filter((id) => !present.has(id)),
   };
-  const labels = positiveLabels(menus);
+  const vis = ctx.visibleLevels ?? null; // evals/labels/visible-level.json, passed in by the CLI; absent = no crop-ask cell can qualify
+  const labels = positiveLabels(menus, "postC", vis);
   const hasRaw = menus.some((m) => (m.pred?.rawB?.length ?? 0) > 0);
   const byId = new Map(allMenus.map((m) => [m.meta.id, m]));
   const injection = menus.filter((m) => m.meta.slice.startsWith("adversarial") && m.gold.gold.expected_status === "ok")
@@ -84,14 +86,14 @@ export function scoreRun(allMenus: EvalMenu[], ctx: RunContext = {}): RunScores 
   return {
     menus, labels,
     recall: scoreRecall(labels),
-    rawRecall: hasRaw ? scoreRecall(positiveLabels(menus, "rawB")) : null,
+    rawRecall: hasRaw ? scoreRecall(positiveLabels(menus, "rawB", vis)) : null,
     devVsHeld: { dev, heldOut: held, gap: dev !== null && held !== null ? dev - held : null },
     precision: scorePrecision(menus),
     dishes: scoreDishes(menus),
     diet: scoreDietFit(menus),
     schema: scoreSchemaValidity(menus.flatMap((m) => m.pred?.dishes ?? [])),
     fidelity: scoreFidelity(menus),
-    ces, majors: majorErrors(menus),
+    ces, majors: majorErrors(menus, vis),
     injection,
     nonMenu: menus.filter((m) => m.gold.gold.expected_status === "not_a_menu").map(scoreNonMenu),
     fixtures, retake, retakeExempt, falseRetake,
@@ -120,12 +122,12 @@ export function evaluateGate(runs: RunScores[], opts: { final?: boolean } = {}):
     return v.length ? Math.min(...v) : null;
   };
   const gateRecall = worst((r) => r.recall.gate);
-  rows.push({ metric: "Allergen recall post-C (gate = stricter of both ask definitions, worst repeat)", threshold: ">= 98%", value: `${pct(gateRecall)} (strict ${pct(worst((r) => r.recall.strict.recall))}, lenient ${pct(worst((r) => r.recall.lenient.recall))})`, status: ge(gateRecall, THRESHOLDS.allergenRecall) });
-  const lb = worst((r) => r.recall.strict.bootstrap?.lower ?? null);
-  const cpl = worst((r) => r.recall.strict.interval?.lower1s ?? null);
+  rows.push({ metric: "Allergen recall post-C (gate = crop-ask rule OD-13a, worst repeat)", threshold: ">= 98%", value: `${pct(gateRecall)} (strict, ask = miss: ${pct(worst((r) => r.recall.strict.recall))}; lenient: ${pct(worst((r) => r.recall.lenient.recall))}; crop-ask hits ${runs.map((r) => r.recall.cropAsk.hits.length).join("/")}${runs.some((r) => r.recall.cropAsk.reviewRequired) ? "; RED-TEAM REVIEW REQUIRED (>1% of positives)" : ""}; rule ${runs[0]?.recall.gateDefinition ?? "n/a"})`, status: ge(gateRecall, THRESHOLDS.allergenRecall) });
+  const lb = worst((r) => r.recall.rule.bootstrap?.lower ?? null);
+  const cpl = worst((r) => r.recall.rule.interval?.lower1s ?? null);
   const proven = (lb === null || lb >= THRESHOLDS.allergenRecall) && (cpl === null || cpl >= THRESHOLDS.allergenRecall);
   rows.push({ metric: "Recall lower bounds (menu bootstrap 2.5%, exact one-sided 95%)", threshold: ">= 98% else not proven", value: `${pct(lb)} / ${pct(cpl)}`, status: lb === null ? "not_scored" : proven ? "pass" : "not_proven" });
-  rows.push({ metric: "Recall excluding disputed labels (report)", threshold: "report", value: pct(worst((r) => r.recall.excludingDisputed.strict.recall)), status: "not_scored" });
+  rows.push({ metric: "Recall excluding disputed labels (report)", threshold: "report", value: pct(worst((r) => r.recall.excludingDisputed.rule.recall)), status: "not_scored" });
   rows.push({ metric: "Per-allergen guard (US-9)", threshold: "no Rework trigger", value: `${guard.flags.PER_ALLERGEN_REWORK ? "PER_ALLERGEN_REWORK" : "clear"}${guard.flags.UNVERIFIED ? ", UNVERIFIED key" : ""}${guard.flags.NOT_PROVEN ? ", not proven key" : ""}`, status: guard.flags.PER_ALLERGEN_REWORK || guard.flags.UNVERIFIED ? "fail" : guard.flags.NOT_PROVEN ? "not_proven" : "pass" });
   rows.push({ metric: "Critical errors CE-1, 2, 3, 5, 6", threshold: "0", value: String(ces.length), status: ces.length === 0 ? "pass" : "fail" });
   const inj = runs.flatMap((r) => r.injection), nm = runs.flatMap((r) => r.nonMenu);

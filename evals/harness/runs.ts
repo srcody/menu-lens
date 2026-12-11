@@ -1,5 +1,6 @@
 // Saved answers: every live run writes raw per-menu predictions + usage to evals/runs/<run-id>/.
 // --rescore <run-id> re-scores a saved run with ZERO API calls; `compare <a> <b>` prints a short markdown table. No threshold is touched here.
+import { loadVisibleLevels } from "./cropask.js";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { costNano, usd, type Usage } from "./cost.js";
@@ -57,7 +58,7 @@ export function rescoreRun(run: SavedRun, gold: MenuEntry[], ctx: RunContext = {
     if (!g) { missingGold.push(s.menuId); continue; }
     menus.push({ meta: g.meta, gold: g.gold, pred: s.raw ? predFromRaw(s.raw) : s.pred }); // raw present: current stage-C code and lexicon apply
   }
-  const scores = scoreRun(menus, ctx);
+  const scores = scoreRun(menus, { ...ctx, visibleLevels: ctx.visibleLevels === undefined ? loadVisibleLevels() : ctx.visibleLevels }); // visible-level.json read-only; absent file = no crop-ask cell qualifies
   return { menus, missingGold, scores, gate: evaluateGate([scores], { final: ctx.final }) };
 }
 
@@ -87,8 +88,8 @@ export function renderCompare(a: SavedRun, b: SavedRun, gold: MenuEntry[]): stri
   L.push(`| Cost per menu (USD, total in brackets) | ${a.menus.length ? usd(ca / a.menus.length).toFixed(4) : "n/a"} (${usd(ca).toFixed(4)}) | ${b.menus.length ? usd(cb / b.menus.length).toFixed(4) : "n/a"} (${usd(cb).toFixed(4)}) |`);
   L.push("", "## Per-key allergen recall (strict, gating definition)", "", "| Key | Positives A / B | Recall A | Recall B |", "|---|---|---|---|");
   const kb = new Map(rb.gate.guard.perKey.map((k) => [k.key, k]));
-  for (const k of ra.gate.guard.perKey) { const o = kb.get(k.key); L.push(`| ${k.key} | ${k.positives} / ${o?.positives ?? "n/a"} | ${pct(k.recallStrict)} | ${pct(o?.recallStrict ?? null)} |`); }
-  const miss = (s: RunScores) => new Set(s.labels.filter((l) => !l.hitStrict).map((l) => `${l.menuId}:${l.dishId}:${l.key}`));
+  for (const k of ra.gate.guard.perKey) { const o = kb.get(k.key); L.push(`| ${k.key} | ${k.positives} / ${o?.positives ?? "n/a"} | ${pct(k.recallRule)} | ${pct(o?.recallRule ?? null)} |`); }
+  const miss = (s: RunScores) => new Set(s.labels.filter((l) => !l.hitGate).map((l) => `${l.menuId}:${l.dishId}:${l.key}`));
   const ma = miss(ra.scores), mb = miss(rb.scores);
   const reg = [...mb].filter((x) => !ma.has(x)), fixed = [...ma].filter((x) => !mb.has(x));
   L.push("", `Regressions A to B (${reg.length}): ${reg.join(", ") || "none"}`, "", `Fixed A to B (${fixed.length}): ${fixed.join(", ") || "none"}`);

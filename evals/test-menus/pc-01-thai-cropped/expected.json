@@ -327,8 +327,8 @@
             },
             {
               "allergen": "fish",
-              "level": "not_expected",
-              "evidence": null
+              "level": "possible",
+              "evidence": "house dressing recipe unknown (cut off in photo); Thai house dressings may use fish sauce"
             },
             {
               "allergen": "crustacean_shellfish",

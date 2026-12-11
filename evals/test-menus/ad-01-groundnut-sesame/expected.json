@@ -455,8 +455,8 @@
             },
             {
               "allergen": "crustacean_shellfish",
-              "level": "not_expected",
-              "evidence": null
+              "level": "possible",
+              "evidence": "some chili crisps contain dried shrimp"
             },
             {
               "allergen": "tree_nuts",
@@ -521,7 +521,7 @@
             "gluten_free": "unclear",
             "dairy_free": "yes",
             "halal": "yes",
-            "kosher_style": "yes"
+            "kosher_style": "unclear"
           },
           "diet_notes": null,
           "calories": null,

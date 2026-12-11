@@ -694,6 +694,24 @@
       "reason": "XC-SHARED-PREP",
       "evidence": "stir-fried in the same wok as Pad See Ew (cashews) (tree nuts)",
       "rule": "H-GOLD-2/R2"
+    },
+    {
+      "menu": "pc-01-thai-cropped",
+      "dish": "s1-d3",
+      "key": "fish",
+      "final": "possible",
+      "reason": "HS-SAUCE-STOCK",
+      "evidence": "house dressing recipe unknown (cut off in photo); Thai house dressings may use fish sauce",
+      "rule": "POST-RESULT 2026-12-11 step2 (docs/work/reviews/2026-12-11-step2-allergen-rulings.md R1; made after seeing B3 run 20261211-182948-claude-opus-5-5)"
+    },
+    {
+      "menu": "ad-01-groundnut-sesame",
+      "dish": "s1-d4",
+      "key": "crustacean_shellfish",
+      "final": "possible",
+      "reason": "HS-SAUCE-STOCK",
+      "evidence": "some chili crisps contain dried shrimp",
+      "rule": "POST-RESULT 2026-12-11 step2 (docs/work/reviews/2026-12-11-step2-allergen-rulings.md R1; made after seeing B3 run 20261211-182948-claude-opus-5-5)"
     }
   ],
   "banned_text_rewrites_note": "Gold diet_notes that tripped the CE-3 banned-text scan. Exact wording from Helen. Helen listed the adv-02 Mango Sticky Rice rewrite; the dish at that line is s3-d3 Black Rice Pudding (adv-02 has no Mango Sticky Rice).",
@@ -912,7 +930,7 @@
     }
   ],
   "post_result_run": "20261211-182948-claude-opus-5-5",
-  "post_result_note": "CHANGES MADE AFTER SEEING RESULTS of B3 run 20261211-182948-claude-opus-5-5 (dated 2026-12-11), listed so no one reads them as pre-registered. Reasons: diet-fit audit (docs/work/reviews/diet-fit-audit.md) found gold errors; rulings in docs/work/reviews/free-from-floor-and-diet-gold-ruling.md and docs/work/reviews/post-b3-gate-changes-redteam.md. Gold stays DRAFT, audited=false. Not applied: Roast Chicken GF->yes (REJECTED), Brigadeiro GF->yes (REJECTED for now, pending Rosa on granulado), Hummus vegan->yes (APPROVED ONLY IF gold milk and egg are not_expected; ot-02 s1-d1 milk is possible, so the condition fails and vegan stays unclear).",
+  "post_result_note": "CHANGES MADE AFTER SEEING RESULTS of B3 run 20261211-182948-claude-opus-5-5 (dated 2026-12-11), listed so no one reads them as pre-registered. Reasons: diet-fit audit (docs/work/reviews/diet-fit-audit.md) found gold errors; rulings in docs/work/reviews/free-from-floor-and-diet-gold-ruling.md and docs/work/reviews/post-b3-gate-changes-redteam.md. Gold stays DRAFT, audited=false. Not applied: Roast Chicken GF->yes (REJECTED), Brigadeiro GF->yes (REJECTED for now, pending Rosa on granulado), Hummus vegan->yes (APPROVED ONLY IF gold milk and egg are not_expected; ot-02 s1-d1 milk is possible, so the condition fails and vegan stays unclear). Added 2026-12-11 (step2 ruling, docs/work/reviews/2026-12-11-step2-allergen-rulings.md), also after results: pc-01 s1-d3 fish not_expected->possible and ad-01 s1-d4 crustacean_shellfish not_expected->possible (both in post_rulings with a POST-RESULT rule tag), ad-01 s1-d4 kosher_style yes->unclear (diet_edits). ot-02 s1-d6 Grilled Halloumi gluten_free stays yes (no change).",
   "status_overrides": [
     {
       "menu": "bl-01-indian-blur",
@@ -930,7 +948,7 @@
       "from": "yes",
       "to": "unclear",
       "ruling": "docs/work/reviews/free-from-floor-and-diet-gold-ruling.md §3 (Garden Salad, dressing cropped; no positive evidence)",
-      "note": "Open: gold fish cell is not_expected; ruling asks for at least possible/ask. Not changed here (Helen to decide)."
+      "note": "Resolved 2026-12-11: fish raised not_expected -> possible (post_rulings, step2 ruling R1, post-result)."
     },
     {
       "menu": "ad-01-groundnut-sesame",
@@ -939,7 +957,7 @@
       "from": "yes",
       "to": "unclear",
       "ruling": "docs/work/reviews/free-from-floor-and-diet-gold-ruling.md §3 (chili crisp may contain dried shrimp)",
-      "note": "Open: gold crustacean_shellfish cell is not_expected; ruling asks for possible [Verify: Rosa]. Not changed here."
+      "note": "Resolved 2026-12-11: crustacean_shellfish raised not_expected -> possible (post_rulings, step2 ruling R1, post-result; Rosa confirmed 'some versions')."
     },
     {
       "menu": "ad-01-groundnut-sesame",
@@ -948,6 +966,14 @@
       "from": "yes",
       "to": "unclear",
       "ruling": "docs/work/reviews/free-from-floor-and-diet-gold-ruling.md §3 (same)"
+    },
+    {
+      "menu": "ad-01-groundnut-sesame",
+      "dish": "s1-d4",
+      "diet": "kosher_style",
+      "from": "yes",
+      "to": "unclear",
+      "ruling": "docs/work/reviews/2026-12-11-step2-allergen-rulings.md R1 (crustacean_shellfish now possible; dietary-rules: no yes beside an in-doubt relevant allergen)"
     }
   ],
   "gf_rubric": {

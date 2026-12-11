@@ -55,6 +55,25 @@ For Mateo (not safety-blocking): ES "menú" vs "carta" (in Spain "menú" can mea
 
 **ES/PT `badgeAsk` and `cropNote` are not approved:** they translate the superseded EN. Mateo re-translates from the EN in sections 1 and 2, keeping: the state word (unknown), "ask" + staff, the allergen name, and for the crop note "can't fully check". Then back to Helen for a meaning check. Never "seguro" (ES and PT) or "sin {alérgeno}" / "sem {alérgeno}".
 
+## Addendum: ES/PT-BR meaning check (2026-12-11)
+
+Checked: `results-copy.ts` es and pt-BR `badgeAsk`, `badgeAskA11y`, `cropNote`, and `ALLERGEN_DISPLAY` es and pt-BR.
+
+**Copy strings: approved for safety meaning.** Each keeps the state word (desconocido/desconhecido), the next step (ask staff: "personal"/"equipe"), the allergen, and for the crop note the consequence "can't fully check this dish". No reassuring words ("seguro", "sin"/"sem").
+
+**Display table: one amendment, blocking.** `tree_nuts` names are ambiguous where it matters most (the profile chip and the badge):
+- ES "frutos secos": in much of Latin America this also means dried fruit (raisins, apricots), so a walnut- or almond-allergic user may not recognise it.
+- PT-BR "castanhas e nozes": an almond- or hazelnut-allergic user may not see their nut in it.
+
+Exact edits (frontend-engineer or backend-engineer, `app/shared/ui/results-copy.ts`):
+- `ALLERGEN_DISPLAY.es.tree_nuts`: `"frutos secos (nueces, almendras…)"`
+- `ALLERGEN_DISPLAY["pt-BR"].tree_nuts`: `"castanhas e nozes (amêndoa, avelã…)"`
+
+Once these two edits land, set `RESULT_COPY_APPROVED` to `{ en: true, es: true, "pt-BR": true }` and update `app/tests/ui/results-copy.test.ts` to match. No further review needed if the strings are exactly as above.
+
+Non-blocking for Mateo: gender agreement in the a11y text ("Leche: desconocida"); "soja" vs "soya"; "aipo" vs "salsão". None changes safety meaning.
+
 ## Open
 - [Verify] Long names ("crustacean shellfish") may wrap to two lines; ux-designer to confirm the badge allows wrap and never truncates the allergen name.
-- `.claude/skills/allergen-taxonomy` badge column still says "Unknown; ask"; team-architect to update to the canonical string.
+- DONE (865776f): `.claude/skills/allergen-taxonomy` badge column updated to the canonical string.
+- DONE: tree_nuts display amendments applied and `RESULT_COPY_APPROVED` set to all true.

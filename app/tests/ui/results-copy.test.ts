@@ -28,8 +28,8 @@ describe("C5 ask badge", () => {
     expect(t).toContain(ALLERGEN_DISPLAY.en[k]);
     expect(t).not.toContain("{");
   });
-  it("ES and PT-BR badge/crop note are not approved to ship yet", () => {
-    expect(RESULT_COPY_APPROVED).toEqual({ en: true, es: false, "pt-BR": false });
+  it("all three languages approved (C5 ruling addendum)", () => {
+    expect(RESULT_COPY_APPROVED).toEqual({ en: true, es: true, "pt-BR": true });
   });
   it("other levels get no ask text", () => {
     expect(askBadgeText("not_expected", "milk", "en")).toBeNull();

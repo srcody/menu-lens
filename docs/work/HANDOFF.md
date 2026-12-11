@@ -1,7 +1,7 @@
 # Handoff: where the work stands (2026-12-11)
 
 Use this to resume if the session stops (weekly usage limit: stop and save at 98%).
-Branch: `claude/gallant-wozniak-89rbxc` (continues `claude/gallant-volta-bsj4u5`, merged in; that branch continued `claude/gracious-hawking-6lczls`). Note: `main` is far behind; start new sessions from this branch, not main. All work is committed and pushed unless noted below.
+Branch: `claude/dazzling-dijkstra-uf8448` (continues `claude/gallant-wozniak-89rbxc`, which continued `claude/gallant-volta-bsj4u5`, merged in; that branch continued `claude/gracious-hawking-6lczls`). Note: `main` is far behind; start new sessions from this branch, not main. All work is committed and pushed unless noted below.
 
 ## Done
 - Smoke tests and B2 passed (recall 100%, 0 CE). Paid spend so far: $5.80.
@@ -104,6 +104,11 @@ C1-C6 closed (C2 closed for es/pt/en only; ja/ar/fr open). New findings, open:
   - STILL OPEN: frontend-engineer must render these functions in AllergenBadge/DishRow/DishDetail/DisclaimerBlock + one component test per result screen; Mateo checks ES/PT; Helen reviews disclaimer translations and rules on wording conflict with ux-flows.md `badge.ask` ("Unknown: ask about {allergen}") vs red-team "Unknown; ask your server". Release not cleared until rendered. Optional red-team evasion probe of C3.
 - KEY: owner added MENU_LENS_ANTHROPIC_API_KEY to the Default environment (2026-12-11). Env vars load only at session start; the harness reads ANTHROPIC_API_KEY, so run with `ANTHROPIC_API_KEY=$MENU_LENS_ANTHROPIC_API_KEY`. api.anthropic.com is reachable. Paid runs still need owner approval per run.
 - NEXT PAID (owner approval + key in container; MENU_LENS_ANTHROPIC_API_KEY not set in the 2026-12-11 container): enrich v3 targeted rerun (~$0.53/$1.6); B5 stretch menus (~$5.7) for peanut positives; B6 final pooled run (38 menus x2, $10-20) incl. pc-01 and held-out.
+
+## C5 wording DONE (865776f Helen ruling, 50e4078 Mateo, this commit Helen addendum)
+- Canonical `badge.ask`: "Unknown: ask your server about {allergen}" (supersedes "Unknown; ask your server" and "Unknown: ask about {allergen}"). Ruling: docs/work/reviews/2026-12-11-c5-badge-wording-ruling.md. Applied to app/shared/ui/results-copy.ts (template + fixed ALLERGEN_DISPLAY table EN/ES/PT-BR, askBadgeA11y, amended crop note), ux-flows.md v1.1.2, allergen-taxonomy skill.
+- ES (tú, "personal") and PT-BR ("equipe") approved for meaning; tree_nuts display names amended; RESULT_COPY_APPROVED all true. App tests 570, typecheck clean.
+- STILL OPEN for C5: no React UI exists (`app/src` missing). frontend-engineer must build the results screens that render these functions + component tests; ux-designer confirms badge wraps and never truncates the allergen name. Viktor to confirm the new string meets C5. Non-blocking Mateo nits: ES a11y gender agreement, soja/soya, aipo/salsão.
 
 6. (was) Per-allergen guard: owner decided Option A (OD-13a), done above. Old text: ask-recall rule for cropped dishes (ask-recall-ruling.md, B1-B6) or Helen relabel of pc-01 Spring Rolls peanuts / Pad See Ew tree_nuts.
 7. Owner-approved paid: targeted enrich v3 rerun (~$0.53 x1 / ~$1.6 x3); key must be available in the container.

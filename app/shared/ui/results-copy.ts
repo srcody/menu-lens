@@ -12,10 +12,10 @@ import type { FrozenDish } from "../stage-c/session.js";
 export type UiLang = "en" | "es" | "pt-BR";
 
 /**
- * Ship gate per language (C5 ruling). EN is approved. ES and PT-BR badge and crop note are re-translated from the final
- * EN but MUST NOT ship until Helen checks the meaning. Disclaimers are approved in all three.
+ * Ship gate per language (C5 ruling and its ES/PT-BR addendum). All three approved by allergen-safety-advisor on
+ * 2026-12-11 with the tree_nuts display amendments. Any change to these strings needs a new meaning check.
  */
-export const RESULT_COPY_APPROVED: Readonly<Record<UiLang, boolean>> = { en: true, es: false, "pt-BR": false };
+export const RESULT_COPY_APPROVED: Readonly<Record<UiLang, boolean>> = { en: true, es: true, "pt-BR": true };
 
 interface ResultCopy {
   /** `badge.ask` template; `{allergen}` is replaced with the lower-case display name. */
@@ -81,7 +81,7 @@ export const ALLERGEN_DISPLAY: Readonly<Record<UiLang, Readonly<Record<AllergenK
     egg: "huevo",
     fish: "pescado",
     crustacean_shellfish: "crustáceos",
-    tree_nuts: "frutos secos",
+    tree_nuts: "frutos secos (nueces, almendras…)",
     peanuts: "cacahuete (maní)",
     wheat: "trigo",
     soy: "soja",
@@ -98,7 +98,7 @@ export const ALLERGEN_DISPLAY: Readonly<Record<UiLang, Readonly<Record<AllergenK
     egg: "ovo",
     fish: "peixe",
     crustacean_shellfish: "crustáceos",
-    tree_nuts: "castanhas e nozes",
+    tree_nuts: "castanhas e nozes (amêndoa, avelã…)",
     peanuts: "amendoim",
     wheat: "trigo",
     soy: "soja",

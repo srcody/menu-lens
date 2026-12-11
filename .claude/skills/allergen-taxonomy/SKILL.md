@@ -20,7 +20,7 @@ EU mode adds: gluten_cereals, celery, mustard, lupin, molluscs, sulphites.
 | likely | The standard recipe contains it | Excluded | "Likely contains X" |
 | possible | Some versions, or cross-contact | Demoted; "Ask your server" | "May contain X" |
 | not_expected | Not in standard recipes | None | "No X expected; confirm" |
-| ask | Can't tell | Demoted; "Ask your server" | "Unknown; ask" |
+| ask | Can't tell | Demoted; "Ask your server" | "Unknown: ask your server about {allergen}" |
 
 ## High-risk dish patterns (must be likely or higher)
 Pesto → tree_nuts, milk · satay / pad thai / kung pao → peanuts · tempura / katsu / fried calamari → wheat, egg · Caesar → fish, egg, milk · teriyaki / soy-glazed → soy, wheat · hummus / tahini → sesame · aioli / mayo → egg · bisque → crustacean_shellfish, milk · Thai and Vietnamese curries and salads → fish (fish sauce) · baklava → tree_nuts, wheat · mole → possibly peanuts and tree_nuts and sesame.

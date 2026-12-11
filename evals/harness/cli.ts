@@ -173,7 +173,8 @@ export async function main(argv: string[], rawEnv: Record<string, string | undef
     deps.out(sel.menus.map((m) => `  ${m.meta.id} (${m.meta.split}${m.meta.authored ? ", authored" : ""})`).join("\n"));
     return 0;
   }
-  if (est > a.budget!) { deps.err(`refused: estimate ${est.toFixed(2)} USD exceeds budget ${a.budget!.toFixed(2)} USD`); return 2; }
+  // Compare in whole cents: 0.55 * 3 is 1.6500000000000001 in floating point and must not exceed a 1.65 budget.
+  if (Math.round(est * 100) > Math.round(a.budget! * 100)) { deps.err(`refused: estimate ${est.toFixed(2)} USD exceeds budget ${a.budget!.toFixed(2)} USD`); return 2; }
   if (!env.ANTHROPIC_API_KEY) { deps.err("refused: ANTHROPIC_API_KEY is not set"); return 2; }
   const runId = makeRunId((deps.now ?? (() => new Date()))(), a.model);
   const meta: RunMeta = { runId, createdAt: (deps.now ?? (() => new Date()))().toISOString(), model: a.model, batch: a.batch, split: a.split, final: a.final, only: a.only, budgetUsd: a.budget, aborted: null, menuIds: [] };

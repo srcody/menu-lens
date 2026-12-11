@@ -110,6 +110,12 @@ C1-C6 closed (C2 closed for es/pt/en only; ja/ar/fr open). New findings, open:
 - ES (tú, "personal") and PT-BR ("equipe") approved for meaning; tree_nuts display names amended; RESULT_COPY_APPROVED all true. App tests 570, typecheck clean.
 - STILL OPEN for C5: no React UI exists (`app/src` missing). frontend-engineer must build the results screens that render these functions + component tests; ux-designer confirms badge wraps and never truncates the allergen name. Viktor to confirm the new string meets C5. Non-blocking Mateo nits: ES a11y gender agreement, soja/soya, aipo/salsão.
 
+## enrich.v3 R-A rerun DONE: STOP, do not adopt (run 20261211-213802, $1.29, non-batch)
+- Report: docs/work/evals/enrich-v3-ra-run.md. R-A made the model drop "shrimp paste" from the sambal fish's ingredients, so stage C lost its crustacean raise -> CE-6a. R-A did not change the Cucumber Salad (cause is the "Thai and Vietnamese salads" high-risk line). enrich.v3.ts kept for the record; defaults unchanged.
+- Harness fix: --budget compared in whole cents (0.55*3 float bug); 2 tests. Evals 309.
+- Lesson: pass --batch on reruns (B3 price $0.18/menu vs $0.43 non-batch). Paid spend today about $10.8.
+- NEXT (owner choice): B5 stretch menus for peanut positives (~$5.7, recompute with --batch dry run first), or start the React app build.
+
 6. (was) Per-allergen guard: owner decided Option A (OD-13a), done above. Old text: ask-recall rule for cropped dishes (ask-recall-ruling.md, B1-B6) or Helen relabel of pc-01 Spring Rolls peanuts / Pad See Ew tree_nuts.
 7. Owner-approved paid: targeted enrich v3 rerun (~$0.53 x1 / ~$1.6 x3); key must be available in the container.
 2b-old. ai-evaluation-engineer (Noor): reconcile pc-01 s3-d3 condensed-milk records and name the F-2 failing dish; add allergen entry type to adjudicate-labels post-result log, run --check; add granola/muesli to oats pattern.

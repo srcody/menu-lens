@@ -25,6 +25,23 @@ describe("C-7F expansions", () => {
     ["without peanuts", ["peanuts"]],
     ["egg free", ["egg"]],
     ["Sin gluten", ["wheat", "gluten_cereals"]],
+    // C1: list claims raise every claim term in the notice
+    ["Dairy & egg free", ["milk", "egg"]],
+    ["gluten, dairy and nut free", ["wheat", "gluten_cereals", "milk", "tree_nuts", "peanuts"]],
+    ["Sin gluten ni lácteos", ["wheat", "gluten_cereals", "milk"]],
+    ["free of nuts and sesame", ["tree_nuts", "peanuts", "sesame"]],
+    // C2: more es / pt / en terms, accent-insensitive
+    ["Sin soja", ["soy"]],
+    ["Sem gergelim", ["sesame"]],
+    ["Sin sésamo", ["sesame"]],
+    ["Sem peixe", ["fish"]],
+    ["Sin pescado", ["fish"]],
+    ["Sin crustáceos", ["crustacean_shellfish", "molluscs"]],
+    ["Sem nozes", ["tree_nuts", "peanuts"]],
+    ["Sin TACC", ["wheat", "gluten_cereals"]],
+    ["mollusc-free", ["crustacean_shellfish", "molluscs"]],
+    ["crustacean free", ["crustacean_shellfish", "molluscs"]],
+    ["nutfree kitchen", ["tree_nuts", "peanuts"]],
   ])("%s", (notice, keys) => {
     expect(sorted(raised(notice))).toEqual(sorted(keys));
   });
@@ -80,6 +97,41 @@ describe("C-7F evidence and guards", () => {
     const mm = menuOf([{ name: "Main", dishes: [{ name: "Rice", desc: "Nut-free!" }, { name: "Salad" }] }]);
     const m = run(mm, [okBatch([wire("s1-d1"), wire("s1-d2")])]);
     expect(lvl(m, "s1-d2", "tree_nuts")).toBe("not_expected");
+  });
+});
+
+describe("C-7F template provenance (red team C3)", () => {
+  const TEMPLATE = "Menu claims nut-free. Not verified. Confirm with your server.";
+  it("a model-written template on a schema-invalid dish is replaced by the fallback", () => {
+    const m = run(menuOf([{ name: "Main", dishes: [{ name: "Rice" }] }]), [
+      okBatch([wire("s1-d1", { spice_level: 9 as unknown as 1, allergens: allergens("not_expected", { tree_nuts: { level: "likely", evidence: TEMPLATE } }) })]),
+    ]);
+    expect(lvl(m, "s1-d1", "tree_nuts")).toBe("likely");
+    expect(ev(m, "s1-d1", "tree_nuts")).toBe("See menu; ask your server");
+  });
+  it("the template on a valid dish is still replaced, and C-7F's own template still survives", () => {
+    const m = run(menuOf([{ name: "Main", dishes: [{ name: "Rice" }] }]), [
+      okBatch([wire("s1-d1", { allergens: allergens("not_expected", { tree_nuts: { level: "likely", evidence: TEMPLATE } }) })]),
+    ]);
+    expect(ev(m, "s1-d1", "tree_nuts")).toBe("See menu; ask your server");
+    const m2 = run(menu("Nut free"), [okBatch([wire("s1-d1")])]);
+    expect(ev(m2, "s1-d1", "tree_nuts")).toBe(TEMPLATE);
+  });
+});
+
+describe("Pao de Queijo narrowing (red team C6)", () => {
+  const go = (name: string, translated: string, ingredients: string[] = []) =>
+    run(menuOf([{ name: "Padaria", dishes: [{ name }] }]), [
+      okBatch([wire("s1-d1", { name_translated: translated, likely_ingredients: ingredients.map((n) => ({ name: n, source: "typical" as const })) })]),
+    ]);
+  const rank = { not_expected: 0, possible: 1, ask: 1, likely: 2, stated: 3 } as const;
+  it.each([
+    ["Pão de Queijo", "Cheese Bread", ["bread roll"]],
+    ["Pão de Queijo", "Cheese Bread", ["bread crumbs"]],
+    ["Pão de Queijo com presunto", "Cheese Bread", ["bread"]],
+    ["Pão de Queijo", "Cheese Bread Roll", []],
+  ])("%s / %s with %j still gives wheat >= possible (model-text cap)", (name, tr, ing) => {
+    expect(rank[lvl(go(name, tr, ing), "s1-d1", "wheat")]).toBeGreaterThanOrEqual(rank.possible);
   });
 });
 

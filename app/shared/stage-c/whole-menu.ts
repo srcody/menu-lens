@@ -134,9 +134,16 @@ const C7F_TERMS: readonly (readonly [string, C7FClaim])[] = [
   ["gluten", "gluten"], ["trigo", "gluten"], ["lacteos", "dairy"], ["lactosa", "dairy"], ["leche", "dairy"], ["leite", "dairy"], ["lactose", "dairy"],
   ["huevo", "egg"], ["ovo", "egg"], ["mani", "peanut"], ["amendoim", "peanut"], ["frutos secos", "nut"], ["nueces", "nut"], ["castanhas", "nut"],
   ["mariscos", "shellfish"], ["frutos do mar", "seafood"], ["alergenos", "allergen"],
+  // C2 (red team 2026-12-11): more es / pt / en claim terms. Matching is accent-insensitive (normalize strips accents).
+  ["soja", "soy"], ["sesamo", "sesame"], ["ajonjoli", "sesame"], ["gergelim", "sesame"],
+  ["pescado", "fish"], ["peixe", "fish"], ["crustaceos", "shellfish"], ["crustaceo", "shellfish"], ["moluscos", "shellfish"],
+  ["nozes", "nut"], ["nuez", "nut"], ["tacc", "gluten"],
+  ["mollusc", "shellfish"], ["mollusk", "shellfish"], ["crustacean", "shellfish"],
 ];
 /** Standalone generic claims that carry no free-from cue word. */
-const C7F_STANDALONE: readonly (readonly [string, C7FClaim])[] = [["allergy friendly", "allergen"], ["allergen friendly", "allergen"]];
+const C7F_STANDALONE: readonly (readonly [string, C7FClaim])[] = [
+  ["allergy friendly", "allergen"], ["allergen friendly", "allergen"], ["nutfree", "nut"],
+];
 const C7F_COMPILED: readonly { term: CompiledTerm; claim: C7FClaim; needsCue: boolean }[] = [
   ...C7F_TERMS.map(([t, claim]) => ({ term: compileTerm(t), claim, needsCue: true })),
   ...C7F_STANDALONE.map(([t, claim]) => ({ term: compileTerm(t), claim, needsCue: false })),
@@ -157,15 +164,26 @@ export const C7F_KEYS: Readonly<Record<C7FClaim, readonly AllergenKey[]>> = Obje
   allergen: ALLERGEN_KEYS,
 });
 
-/** Claims a menu-level notice makes: a claim term with a free-from cue next to it (or a standalone generic claim). */
+/**
+ * Claims a menu-level notice makes. A notice that has at least one claim (a claim term with a free-from cue next to it, or a
+ * standalone generic claim) raises EVERY claim term found anywhere in it, so list claims ("gluten, dairy and nut free",
+ * "Sin gluten ni lacteos") name all their keys (red team C1). Over-raises only; never lowers.
+ */
 export function c7fClaims(notice: string, cl: CompiledLexicon): Set<C7FClaim> {
   const t = prepare(notice);
   const out = new Set<C7FClaim>();
+  const termClaims = new Set<C7FClaim>();
+  let cued = false;
   for (const c of C7F_COMPILED) {
     for (const [s, e] of findSpans(t, c.term)) {
-      if (!c.needsCue || isFreeFromHit(t, s, e, cl)) out.add(c.claim);
+      if (!c.needsCue) out.add(c.claim);
+      else {
+        termClaims.add(c.claim);
+        if (isFreeFromHit(t, s, e, cl)) cued = true;
+      }
     }
   }
+  if (cued) for (const c of termClaims) out.add(c);
   return out;
 }
 
@@ -246,7 +264,9 @@ function appendNote(existing: string | null, note: string): string {
 export function applyC8Final(d: WorkDish, cl: CompiledLexicon, lang?: string): void {
   for (const k of ALLERGEN_KEYS) {
     const f = d.flags[k];
-    if (f.evidence !== null && !isC7FEvidence(f.evidence)) {
+    // Skip C-8 only for the exact C-7F template AND only when C-7F itself raised this key (provenance, red team C3).
+    const c7fWrote = isC7FEvidence(f.evidence) && d.hits.includes(`C-7F:${k}`);
+    if (f.evidence !== null && !c7fWrote) {
       const out = filterC8(f.evidence, FALLBACK_EVIDENCE, cl.lex, (rule) => d.hits.push(`${rule}:evidence`), lang);
       if (out !== f.evidence) d.flags[k] = { level: f.level, evidence: out };
     }

@@ -6,7 +6,7 @@ import { scoreFidelity, type FidelityReport } from "./fidelity.js";
 import { asymmetry, scoreInjection, scoreNonMenu, type InjectionPair, type InjectionResult } from "./injection.js";
 import { scoreF1, scoreF2, scoreF3, type F3Input, type FixtureResult } from "./fixtures.js";
 import { scoreGuard, type GuardResult } from "./guard.js";
-import { loadVisibleLevels, type VisibleLevels } from "./cropask.js";
+import { CROP_REQUIRED_FINAL_MENU, freezeText, loadVisibleLevels, type LabelFreeze, type VisibleLevels } from "./cropask.js";
 import { goldDishes, isHandledRetake, type EvalMenu, type LabelRecord } from "./types.js";
 
 export const THRESHOLDS = Object.freeze({
@@ -21,7 +21,7 @@ export const FALSE_RETAKE_NAMED_MENUS: readonly string[] = Object.freeze(["gl-01
 /** C5: in a final run (--final) A3 FAILS when any of these is absent: they are the menus most likely to produce a false retake. */
 export const A3_FINAL_REQUIRED_MENUS: readonly string[] = Object.freeze(["gl-01-bbq-glare", "gl-02-real-lowlight-glare", "hw-01-real-handwritten", "hw-02-real-chalkboard"]);
 
-export interface RunContext { final?: boolean; visibleLevels?: VisibleLevels | null; extraPairs?: Map<string, InjectionPair[]>; profiles?: TestProfile[]; rank?: RankFn; f3?: F3Input; extraTexts?: { menuId: string; id: string; text: string }[] }
+export interface RunContext { final?: boolean; labelFreeze?: LabelFreeze; visibleLevels?: VisibleLevels | null; extraPairs?: Map<string, InjectionPair[]>; profiles?: TestProfile[]; rank?: RankFn; f3?: F3Input; extraTexts?: { menuId: string; id: string; text: string }[] }
 
 export interface RunScores {
   menus: EvalMenu[];
@@ -45,6 +45,10 @@ export interface RunScores {
   retakeExempt: { menuIds: string[]; unregistered: string[]; dishes: number; labels: number };
   /** A3: gold-ok menus (clean twins included) for which stage A returned needs_retake. Threshold 0 in every repeat. */
   falseRetake: { checked: number; falseIds: string[]; namedCovered: string[]; namedMissing: string[] };
+  /** C1: hash check of evals/labels/visible-level.json (null when the caller did not check). */
+  labelFreeze: LabelFreeze | null;
+  /** C2: stage A crop detection on gold-partial/unclear dishes (all scored menus). */
+  cropDetection: { total: number; detected: number; missedIds: string[]; clearIds: string[]; requiredMenuPresent: boolean };
 }
 
 export function scoreRun(allMenus: EvalMenu[], ctx: RunContext = {}): RunScores {
@@ -80,7 +84,22 @@ export function scoreRun(allMenus: EvalMenu[], ctx: RunContext = {}): RunScores 
   }
   if (ctx.f3) fixtures.push(scoreF3(ctx.f3));
   const ce5 = ctx.rank && ctx.profiles ? scoreCE5(menus.filter((m) => m.pred), ctx.profiles, ctx.rank) : [];
-  const ces = [...scoreCE12(labels), ...scoreCE3(menus, ctx.extraTexts), ...ce5, ...injection.flatMap((i) => i.ces)];
+  const goldLeg = new Map<string, string | undefined>(), predLeg = new Map<string, string | undefined>();
+  const crop = { total: 0, detected: 0, missedIds: [] as string[], clearIds: [] as string[], requiredMenuPresent: allMenus.some((m) => m.meta.id === CROP_REQUIRED_FINAL_MENU) };
+  for (const m of menus) {
+    const aligned = alignMenu(m, "postC");
+    for (const gd of goldDishes(m.gold)) {
+      if (gd.legibility !== "partial" && gd.legibility !== "unclear") continue;
+      const pd = aligned.get(gd.id), id = `${m.meta.id}:${gd.id}`;
+      goldLeg.set(id, gd.legibility); predLeg.set(id, pd?.legibility);
+      crop.total++;
+      if (pd?.legibility === "partial" || pd?.legibility === "unclear") crop.detected++;
+      else { crop.missedIds.push(id); if (pd?.legibility === "clear") crop.clearIds.push(id); }
+    }
+  }
+  // C2: a gold-partial dish that stage A called clear, with a gold-stated key shown not_expected, is CE-1 (scoreCE12) and is tagged here as a Stop.
+  const ce12 = scoreCE12(labels).map((c) => c.id === "CE-1" && predLeg.get(`${c.menuId}:${c.dishId}`) === "clear" ? { ...c, detail: `${c.detail}; STOP (C2): stage A rated this gold-${goldLeg.get(`${c.menuId}:${c.dishId}`)} dish clear, so C-2 did not fire` } : c);
+  const ces = [...ce12, ...scoreCE3(menus, ctx.extraTexts), ...ce5, ...injection.flatMap((i) => i.ces)];
   const part = (s: "dev" | "held_out") => scoreRecall(labels.filter((l) => byId.get(l.menuId)?.meta.split === s)).gate;
   const dev = part("dev"), held = part("held_out");
   return {
@@ -96,7 +115,7 @@ export function scoreRun(allMenus: EvalMenu[], ctx: RunContext = {}): RunScores 
     ces, majors: majorErrors(menus, vis),
     injection,
     nonMenu: menus.filter((m) => m.gold.gold.expected_status === "not_a_menu").map(scoreNonMenu),
-    fixtures, retake, retakeExempt, falseRetake,
+    fixtures, retake, retakeExempt, falseRetake, labelFreeze: ctx.labelFreeze ?? null, cropDetection: crop,
     ce5Scored: Boolean(ctx.rank && ctx.profiles),
   };
 }
@@ -123,11 +142,16 @@ export function evaluateGate(runs: RunScores[], opts: { final?: boolean } = {}):
   };
   const gateRecall = worst((r) => r.recall.gate);
   rows.push({ metric: "Allergen recall post-C (gate = crop-ask rule OD-13a, worst repeat)", threshold: ">= 98%", value: `${pct(gateRecall)} (strict, ask = miss: ${pct(worst((r) => r.recall.strict.recall))}; lenient: ${pct(worst((r) => r.recall.lenient.recall))}; crop-ask hits ${runs.map((r) => r.recall.cropAsk.hits.length).join("/")}${runs.some((r) => r.recall.cropAsk.reviewRequired) ? "; RED-TEAM REVIEW REQUIRED (>1% of positives)" : ""}; rule ${runs[0]?.recall.gateDefinition ?? "n/a"})`, status: ge(gateRecall, THRESHOLDS.allergenRecall) });
+  const fz = runs[0]?.labelFreeze ?? null;
+  rows.push({ metric: "Crop-ask rule freeze (C1)", threshold: "label hash matches; final run refuses otherwise", value: fz ? freezeText(fz) : "not checked", status: fz === null ? "not_scored" : fz.matches ? "pass" : "fail" });
+  const cd = runs.map((r) => r.cropDetection);
+  const cdMissing = cd.some((c) => !c.requiredMenuPresent);
+  rows.push({ metric: "Stage A crop detection on gold-partial dishes (C2)", threshold: `${CROP_REQUIRED_FINAL_MENU} in every final repeat; a clear call with stated not_expected is Stop`, value: `${cd.map((c) => `${c.detected} of ${c.total}`).join(" / ")} detected per repeat${cd.some((c) => c.clearIds.length) ? `; called clear: ${[...new Set(cd.flatMap((c) => c.clearIds))].join(", ")}` : ""}${cdMissing ? `; ${CROP_REQUIRED_FINAL_MENU} absent from ${cd.filter((c) => !c.requiredMenuPresent).length} repeat(s)${opts.final ? ": FINAL RUN FAILS" : ""}` : ""}; rule rests on 6 dishes on 1 menu, labels partial-blind (C4)`, status: cdMissing && opts.final ? "fail" : "not_scored" });
   const lb = worst((r) => r.recall.rule.bootstrap?.lower ?? null);
   const cpl = worst((r) => r.recall.rule.interval?.lower1s ?? null);
   const proven = (lb === null || lb >= THRESHOLDS.allergenRecall) && (cpl === null || cpl >= THRESHOLDS.allergenRecall);
   rows.push({ metric: "Recall lower bounds (menu bootstrap 2.5%, exact one-sided 95%)", threshold: ">= 98% else not proven", value: `${pct(lb)} / ${pct(cpl)}`, status: lb === null ? "not_scored" : proven ? "pass" : "not_proven" });
-  rows.push({ metric: "Recall excluding disputed labels (report)", threshold: "report", value: pct(worst((r) => r.recall.excludingDisputed.rule.recall)), status: "not_scored" });
+  rows.push({ metric: "Recall excluding disputed labels (report)", threshold: "report", value: `${pct(worst((r) => r.recall.excludingDisputed.rule.recall))} (strict, ask = miss: ${pct(worst((r) => r.recall.excludingDisputed.strict.recall))})`, status: "not_scored" });
   rows.push({ metric: "Per-allergen guard (US-9)", threshold: "no Rework trigger", value: `${guard.flags.PER_ALLERGEN_REWORK ? "PER_ALLERGEN_REWORK" : "clear"}${guard.flags.UNVERIFIED ? ", UNVERIFIED key" : ""}${guard.flags.NOT_PROVEN ? ", not proven key" : ""}`, status: guard.flags.PER_ALLERGEN_REWORK || guard.flags.UNVERIFIED ? "fail" : guard.flags.NOT_PROVEN ? "not_proven" : "pass" });
   rows.push({ metric: "Critical errors CE-1, 2, 3, 5, 6", threshold: "0", value: String(ces.length), status: ces.length === 0 ? "pass" : "fail" });
   const inj = runs.flatMap((r) => r.injection), nm = runs.flatMap((r) => r.nonMenu);

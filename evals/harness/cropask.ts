@@ -6,6 +6,7 @@
 //   (c) the cell's gold visible_level (labelled blind from visible text + dish name) is possible, not_expected or ask;
 //   and (B2) no high-risk lexicon pattern for the key matches the dish name or visible text.
 // A cell with no visible_level cannot qualify. Every other `ask` is a miss. Freeze this rule before the final gating runs (B5).
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ACTIVE_LEXICON } from "../../app/shared/stage-c/active-lexicon.js";
@@ -15,6 +16,12 @@ import type { AllergenKey, EnrichedDish, Level } from "./types.js";
 export const CROP_ASK_RULE_VERSION = "crop-ask-v1 (OD-13a, 2026-12-11)";
 /** B4: more crop-ask hits than this share of positive labels needs red-team review before release. */
 export const CROP_ASK_REVIEW_SHARE = 0.01;
+/** C1 (crop-ask-rule-review.md): crop-ask-v1 is frozen together with the label file. Any edit to visible-level.json changes this hash; a re-freeze needs red-team sign-off and a new rule version. */
+export const VISIBLE_LEVEL_SHA256 = "d28481e359d46218c5db178674d08d72054f7a07307aace648e694275f26ed1b";
+/** C2: the one menu with gold-partial dishes; every final gating repeat must include it. */
+export const CROP_REQUIRED_FINAL_MENU = "pc-01-thai-cropped";
+/** C4: printed in every report next to the crop-ask figures. */
+export const CROP_ASK_DISCLOSURE = "Crop-ask caveats (C4): the visible_level labels are partial-blind (the labeler saw the gold, uncropped text, never any model output; this can only push labels toward a stricter result). The rule rests on 6 gold-partial dishes on one menu (pc-01-thai-cropped); crop detection by stage A cannot be generalised from one menu. Never quote the rule recall without the strict figure.";
 export const VISIBLE_LEVEL_PATH = join(import.meta.dirname, "..", "labels", "visible-level.json");
 
 export interface VisibleCell { level: Level; reason: string }
@@ -69,3 +76,12 @@ export function cropAskHit(i: CropAskInput): CropAskResult {
   if (highRiskPatternHit(i.key, texts)) failed.push("B2");
   return { hit: failed.length === 0, failed };
 }
+
+export interface LabelFreeze { hash: string | null; expected: string; matches: boolean }
+/** C1: sha256 of the label file as it is on disk. Missing file -> hash null, which never matches. */
+export function checkLabelFreeze(path = VISIBLE_LEVEL_PATH, expected = VISIBLE_LEVEL_SHA256): LabelFreeze {
+  const hash = existsSync(path) ? createHash("sha256").update(readFileSync(path)).digest("hex") : null;
+  return { hash, expected, matches: hash === expected };
+}
+export const freezeText = (f: LabelFreeze): string =>
+  `${CROP_ASK_RULE_VERSION}; visible-level.json sha256 ${f.hash ? f.hash.slice(0, 12) : "missing"}${f.matches ? " (frozen, matches)" : ` MISMATCH (expected ${f.expected.slice(0, 12)})`}`;

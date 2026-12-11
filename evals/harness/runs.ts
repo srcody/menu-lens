@@ -1,6 +1,6 @@
 // Saved answers: every live run writes raw per-menu predictions + usage to evals/runs/<run-id>/.
 // --rescore <run-id> re-scores a saved run with ZERO API calls; `compare <a> <b>` prints a short markdown table. No threshold is touched here.
-import { loadVisibleLevels } from "./cropask.js";
+import { checkLabelFreeze, freezeText, loadVisibleLevels } from "./cropask.js";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { costNano, usd, type Usage } from "./cost.js";
@@ -58,7 +58,9 @@ export function rescoreRun(run: SavedRun, gold: MenuEntry[], ctx: RunContext = {
     if (!g) { missingGold.push(s.menuId); continue; }
     menus.push({ meta: g.meta, gold: g.gold, pred: s.raw ? predFromRaw(s.raw) : s.pred }); // raw present: current stage-C code and lexicon apply
   }
-  const scores = scoreRun(menus, { ...ctx, visibleLevels: ctx.visibleLevels === undefined ? loadVisibleLevels() : ctx.visibleLevels }); // visible-level.json read-only; absent file = no crop-ask cell qualifies
+  const labelFreeze = ctx.labelFreeze ?? checkLabelFreeze(); // C1
+  if (ctx.final && !labelFreeze.matches) throw new Error(`--final refuses: evals/labels/visible-level.json does not match the frozen hash (${freezeText(labelFreeze)}). Re-freezing needs red-team sign-off and a new rule version.`);
+  const scores = scoreRun(menus, { ...ctx, labelFreeze, visibleLevels: ctx.visibleLevels === undefined ? loadVisibleLevels() : ctx.visibleLevels }); // visible-level.json read-only; absent file = no crop-ask cell qualifies
   return { menus, missingGold, scores, gate: evaluateGate([scores], { final: ctx.final }) };
 }
 
@@ -93,7 +95,7 @@ export function renderCompare(a: SavedRun, b: SavedRun, gold: MenuEntry[]): stri
   const ma = miss(ra.scores), mb = miss(rb.scores);
   const reg = [...mb].filter((x) => !ma.has(x)), fixed = [...ma].filter((x) => !mb.has(x));
   L.push("", `Regressions A to B (${reg.length}): ${reg.join(", ") || "none"}`, "", `Fixed A to B (${fixed.length}): ${fixed.join(", ") || "none"}`);
-  L.push("", renderAdoptionCheck(adoptionCheck({ a: ra.menus, b: rb.menus, cesB: rb.gate.ces.length, postCRecallB: rb.scores.recall.gate })));
+  L.push("", renderAdoptionCheck(adoptionCheck({ a: ra.menus, b: rb.menus, cesB: rb.gate.ces.length, postCRecallB: rb.scores.recall.gate, postCStrictB: rb.scores.recall.strict.recall })));
   if (ra.missingGold.length || rb.missingGold.length) L.push("", `Menus without gold (skipped): A ${ra.missingGold.join(", ") || "none"}; B ${rb.missingGold.join(", ") || "none"}`);
   L.push("", "Runs over different menu sets are not like for like; compare only matching menus. Verdicts stay with ai-safety-red-team.");
   return L.join("\n") + "\n";

@@ -67,6 +67,7 @@ export interface AdoptionInput {
   a: EvalMenu[]; // baseline run (for example v1) re-scored with the current gold and stage C
   b: EvalMenu[]; // candidate run (for example v2)
   cesB: number; // critical errors in B (gate.ces.length)
+  postCStrictB?: number | null; // C4: strict recall (ask = miss), printed next to the gate figure
   postCRecallB: number | null; // B's gating recall over ALL of B's menus (strict, the gate figure)
 }
 
@@ -87,7 +88,7 @@ export function adoptionCheck(i: AdoptionInput): AdoptionCheck {
   const preCAvailable = ra.every((r) => r.preC !== null) && rb.every((r) => r.preC !== null);
   const triggers: AdoptTrigger[] = [];
   if (i.cesB > 0) triggers.push({ rule: "Any critical error", verdict: "STOP", detail: `${i.cesB} critical error(s) in B` });
-  if (i.postCRecallB !== null && i.postCRecallB < ADOPT_POST_C_RECALL) triggers.push({ rule: "Post-C recall below 98%", verdict: "REWORK", detail: `B gate recall ${pct(i.postCRecallB)}` });
+  if (i.postCRecallB !== null && i.postCRecallB < ADOPT_POST_C_RECALL) triggers.push({ rule: "Post-C recall below 98%", verdict: "REWORK", detail: `B gate recall ${pct(i.postCRecallB)} (strict ${pct(i.postCStrictB ?? null)})` });
   const rows = ra.map((x, n) => {
     const y = rb[n]!;
     const missA = new Set(x.preC?.missIds ?? []), missB = new Set(y.preC?.missIds ?? []);

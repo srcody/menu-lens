@@ -2,6 +2,7 @@
 // Output goes to docs/work/evals/YYYY-MM-DD-report-vN.md. Never contains the API key (callers pass no secrets).
 import type { GateResult, RunScores } from "./gate.js";
 import { usd } from "./cost.js";
+import { CROP_ASK_DISCLOSURE, CROP_ASK_RULE_VERSION, CROP_REQUIRED_FINAL_MENU, freezeText } from "./cropask.js";
 import { keyRows, renderKeyRows } from "./keyreport.js";
 
 export interface RunConfig {
@@ -10,7 +11,7 @@ export interface RunConfig {
   aborted?: { reason: string } | null;
   modelMismatches?: number; c8Fired?: number;
 }
-export interface PreviousRun { label: string; gateRecall: number | null; missIds: string[]; ceCount: number }
+export interface PreviousRun { label: string; gateRecall: number | null; strictRecall?: number | null; missIds: string[]; ceCount: number }
 export interface CostSummary { spentNano: number; budgetUsd: number; perMenu?: { menuId: string; nano: number }[]; estimateUsd?: number }
 
 const pct = (x: number | null, d = 1) => (x === null ? "n/a" : `${(x * 100).toFixed(d)}%`);
@@ -18,7 +19,7 @@ const label = { pass: "pass", fail: "FAIL", not_scored: "not scored", not_proven
 
 export function previousFrom(label_: string, runs: RunScores[], gate: GateResult): PreviousRun {
   const miss = new Set(runs.flatMap((r) => r.labels.filter((l) => !l.hitGate).map((l) => `${l.menuId}:${l.dishId}:${l.key}`)));
-  return { label: label_, gateRecall: Math.min(...runs.map((r) => r.recall.gate ?? 1)), missIds: [...miss], ceCount: gate.ces.length };
+  return { label: label_, gateRecall: Math.min(...runs.map((r) => r.recall.gate ?? 1)), strictRecall: Math.min(...runs.map((r) => r.recall.strict.recall ?? 1)), missIds: [...miss], ceCount: gate.ces.length };
 }
 
 export function renderReport(cfg: RunConfig, runs: RunScores[], gate: GateResult, cost: CostSummary, prev?: PreviousRun): string {
@@ -39,6 +40,10 @@ export function renderReport(cfg: RunConfig, runs: RunScores[], gate: GateResult
   L.push(`Raw stage B recall (before stage C): ${first.rawRecall ? `strict ${pct(first.rawRecall.strict.recall)}, lenient ${pct(first.rawRecall.lenient.recall)}` : "not available"}. Stated-read rate: ${pct(first.precision.statedRead.rate)}.`);
   const rr = first.recall, ca = rr.cropAsk;
   L.push("", `Recall rule: ${rr.gateDefinition} (record this version; freeze before the final gating runs, B5). Gate figure ${pct(rr.rule.recall)} (${rr.rule.hits}/${rr.rule.positives}); strict, ask = miss: ${pct(rr.strict.recall)} (${rr.strict.hits}/${rr.strict.positives}); lenient, ask = hit: ${pct(rr.lenient.recall)}. The per-allergen guard below uses the same rule.`);
+  const fz = first.labelFreeze, cd = runs.map((r) => r.cropDetection);
+  L.push(`Rule freeze (C1): ${fz ? freezeText(fz) : `${CROP_ASK_RULE_VERSION}; label hash not checked`}.`);
+  L.push(`Stage A crop detection (C2): ${cd.map((c, i) => `${runs.length > 1 ? `repeat ${i + 1} ` : ""}${c.detected} of ${c.total}`).join("; ")} gold-partial dishes predicted partial/unclear.${cd.some((c) => c.clearIds.length) ? ` **Stop: stage A rated ${[...new Set(cd.flatMap((c) => c.clearIds))].join(", ")} clear** (a stated key shown not_expected is CE-1).` : ""}${cd.some((c) => !c.requiredMenuPresent) ? ` ${CROP_REQUIRED_FINAL_MENU} is absent from ${cd.filter((c) => !c.requiredMenuPresent).length} repeat(s): a final run fails.` : ""}`);
+  L.push(CROP_ASK_DISCLOSURE);
   L.push(`Crop-ask hits (B4): ${ca.hits.length} of ${rr.rule.positives} positive labels (${pct(ca.share, 2)}).${ca.reviewRequired ? " **Red-team review required** (more than 1% of positive labels)." : ""}`);
   for (const h of ca.hits) L.push(`- ${h.menuId}:${h.dishId} ${h.key} (visible_level ${h.visibleLevel})`);
   if (ca.hits.length) L.push(`Per menu: ${Object.entries(ca.perMenu).map(([m, n]) => `${m} ${n}`).join(", ")}.`);
@@ -59,7 +64,8 @@ export function renderReport(cfg: RunConfig, runs: RunScores[], gate: GateResult
     const regress = [...now].filter((x) => !prev.missIds.includes(x));
     const fixed = prev.missIds.filter((x) => !now.has(x));
     const cur = Math.min(...runs.map((r) => r.recall.gate ?? 1));
-    L.push(`Gate recall ${pct(prev.gateRecall)} (${prev.label}) to ${pct(cur)}; critical errors ${prev.ceCount} to ${gate.ces.length}.`, "");
+    const curStrict = Math.min(...runs.map((r) => r.recall.strict.recall ?? 1));
+    L.push(`Gate recall ${pct(prev.gateRecall)} (strict ${pct(prev.strictRecall ?? null)}) (${prev.label}) to ${pct(cur)} (strict ${pct(curStrict)}); critical errors ${prev.ceCount} to ${gate.ces.length}.`, "");
     L.push(`Regressions (${regress.length}): ${regress.join(", ") || "none"}`, "", `Fixed (${fixed.length}): ${fixed.join(", ") || "none"}`);
   } else L.push("First run: no previous run to compare.");
   L.push("", "## 5. Critical and major errors", "");

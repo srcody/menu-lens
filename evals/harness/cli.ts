@@ -2,6 +2,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { isEvaluatedModel } from "../../app/shared/constants.js";
+import { CROP_REQUIRED_FINAL_MENU, checkLabelFreeze, freezeText } from "./cropask.js";
 import { BudgetTracker, estimateRunUsd, type Usage } from "./cost.js";
 import { makeLiveBatchRunner, makeLiveRunner, resolveApiEnv, type BatchRunner } from "./live.js";
 import { DEFAULT_ENRICH_PROMPT_ID, ENRICH_PROMPT_BUILDERS, isEnrichPromptId, setEnrichPrompt, type EnrichPromptId, type RawStages } from "./pipeline.js";
@@ -138,8 +139,11 @@ export async function main(argv: string[], rawEnv: Record<string, string | undef
       const run = loadRun(a.runsDir, a.rescore!);
       const pooledRuns = (a.pool ?? []).map((id) => loadRun(a.runsDir, id));
       const extraPairs = pooledRuns.length ? poolInjectionPairs(pooledRuns.map((p) => rescoreRun(p, gold).menus)) : undefined;
+      const fz = checkLabelFreeze();
+      if (!fz.matches && !(a.final || run.meta.final === true)) deps.err(`WARNING (C1): ${freezeText(fz)}. Dev run only; a --final run would refuse.`);
       const r = rescoreRun(run, gold, { final: a.final || run.meta.final === true, ...(extraPairs ? { extraPairs } : {}) });
       const ids = [...new Set(run.menus.map((m) => m.raw?.enrichPromptId ?? "not recorded (run predates the field)"))].join(", ");
+      deps.out(`Crop-ask rule: ${freezeText(fz)}.`);
       deps.out(`RESCORE ${run.meta.runId} (model ${run.meta.model}${run.meta.batch ? ", batch" : ""}; stage B prompt ${ids}); ${r.menus.length} menus, zero API calls. Harness verdict (not the release verdict): ${r.gate.verdict}.`);
       if (pooledRuns.length) deps.out(`POOLED injection pairs: primary ${run.meta.runId} + ${pooledRuns.map((p) => p.meta.runId).join(", ")}.`);
       if (r.missingGold.length) deps.out(`menus without gold (skipped): ${r.missingGold.join(", ")}`);
@@ -159,6 +163,10 @@ export async function main(argv: string[], rawEnv: Record<string, string | undef
   if (sel0.error) { deps.err(`refused: ${sel0.error}`); return 2; }
   const sel = { ...sel0, menus: withTwins(sel0.menus, a.menusDir) }; // R2: clean twins run beside their adversarial menu (also with --only)
   const twinCount = sel.menus.filter((m) => m.meta.twin_for).length;
+  const fz = checkLabelFreeze();
+  if (a.final && !fz.matches) { deps.err(`refused: --final needs evals/labels/visible-level.json to match the frozen hash (C1): ${freezeText(fz)}`); return 2; }
+  if (a.final && !sel.menus.some((m) => m.meta.id === CROP_REQUIRED_FINAL_MENU)) { deps.err(`refused: --final needs ${CROP_REQUIRED_FINAL_MENU} in every repeat (C2); add it with --split all or --only`); return 2; }
+  if (!a.final && !fz.matches) deps.err(`WARNING (C1): ${freezeText(fz)}. Dev run only; a --final run would refuse.`);
   const est = estimateRunUsd(sel.menus.map((m) => ({ nonMenu: m.gold.gold.expected_status === "not_a_menu" })), { batch: a.batch });
   if (!a.live) {
     deps.out(`DRY RUN (no API calls). ${sel.menus.length} menus${twinCount ? ` (incl. ${twinCount} clean twin${twinCount > 1 ? "s" : ""})` : ""}, split=${a.only ? "only" : a.split}, model=${a.model}, stage B prompt=${a.prompt}${a.batch ? ", batch" : ""}${isEvaluatedModel(a.model) ? "" : " (NOT in EVALUATED_MODELS: live run would be refused)"}. Estimated cost ${est.toFixed(2)} USD [Estimate: gold-set-plan section 11, 0.55 per content menu, 0.09 per non-menu${a.batch ? "; halved for batch, [Verify] caching stacking" : ""}].`);

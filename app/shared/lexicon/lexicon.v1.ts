@@ -672,7 +672,7 @@ export const INGREDIENT_TERMS: Record<AllergenKey, IngredientTerm[]> = {
     { term: "farinha", lang: "pt", floor: "possible", unless: ["farinha de mandioca", "farinha de milho", "farinha de rosca"], note: "in Brazil often cassava (farofa)" },
     { term: "farinha de rosca", lang: "pt", floor: "stated" },
     { term: "pao", lang: "pt", floor: "likely", unless: ["pao de queijo"] },
-    { term: "paes", lang: "pt", floor: "likely" },
+    { term: "paes", lang: "pt", floor: "likely", unless: ["paes de queijo"] },
     { term: "empanado", lang: "pt", floor: "likely", alsoFloors: { egg: "likely" } },
     { term: "macarrao", lang: "pt", floor: "likely" },
     { term: "massa", lang: "pt", floor: "likely", note: "pasta/dough" },
@@ -1401,7 +1401,10 @@ export const VAGUE_NAME_TERMS: VagueNameTerm[] = [
 //    Rule: cue present -> keys = every allergen named in the same notice via INGREDIENT_TERMS
 //    (ignoring free-from cues). If none named and genericAppliesToAll -> all 15 keys.
 //    Each matching key at not_expected on every dish -> NOTICE_FLOOR (possible), evidence = notice quoted.
-//    Free-from notices ("nut-free kitchen") have no cue here: quoted only, never raise, never lower.
+//    Free-from notices ("nut-free kitchen") have no cue here, so C-7 itself ignores them. They are handled by rule C-7F
+//    (whole-menu.ts applyC7F; ruling free-from-floor-and-diet-gold-ruling.md): a menu-level free-from claim raises the
+//    named allergens from not_expected to `possible` on every dish with fixed evidence text. It never lowers a level.
+//    (Supersedes the earlier "never raise" rule for menu-level claims.)
 // ---------------------------------------------------------------------------------------------
 
 export const NOTICE_CUES: NoticeCue[] = [

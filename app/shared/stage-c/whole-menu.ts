@@ -1,20 +1,23 @@
 // Whole-menu stage C rules, run once after ALL batches finished or failed (PD §4.B steps 6-9):
-// C-5 fryer inheritance -> C-5W shared wok/blender/scoop (peanuts, tree nuts, sesame) -> C-5F failed-fryer rule -> C-7 menu-wide notices -> C-6 re-check
+// C-5 fryer inheritance -> C-5W shared wok/blender/scoop (peanuts, tree nuts, sesame) -> C-5F failed-fryer rule -> C-7 menu-wide notices -> C-7F free-from claims -> C-6 re-check
 // (wheat -> gluten_cereals after whole-menu raises) -> diet step (ceilings + C-5F-D) -> C-8 final pass.
 // Every rule only raises allergen levels; diets only move toward `no` (yes -> unclear -> no).
 
 import { ALLERGEN_KEYS, DIET_KEYS, LEVEL_SEVERITY, type AllergenKey, type DietKey, type Level } from "../constants.js";
 import type { Fit } from "../schema.js";
 import { filterC8 } from "./c8-filter.js";
-import { applyC6, type CompiledLexicon } from "./per-dish.js";
+import { applyC6, isFreeFromHit, type CompiledLexicon } from "./per-dish.js";
 import {
   C5_EVIDENCE_PREFIX,
   C5F_DIET_NOTE,
   C5F_EVIDENCE,
+  c7fEvidence,
+  isC7FEvidence,
+  type C7FClaim,
   FALLBACK_DIET_NOTES,
   FALLBACK_EVIDENCE,
 } from "./strings.js";
-import { clip, contains, findSpans, prepare } from "./text-match.js";
+import { clip, compileTerm, contains, findSpans, prepare, type CompiledTerm } from "./text-match.js";
 import { evidenceOf, raise, type WorkDish } from "./work.js";
 import { EVIDENCE_MAX_CHARS, LIMITS } from "../constants.js";
 
@@ -120,6 +123,72 @@ export function applyC7(dishes: readonly WorkDish[], notices: readonly string[],
   }
 }
 
+/** C-7F claim words -> claim label. Raw terms, matched WITHOUT the lexicon `unless` guards (so "nut free" is found). */
+const C7F_TERMS: readonly (readonly [string, C7FClaim])[] = [
+  ["nut", "nut"], ["tree nut", "nut"], ["peanut", "peanut"], ["groundnut", "peanut"],
+  ["gluten", "gluten"], ["wheat", "gluten"], ["dairy", "dairy"], ["milk", "dairy"], ["lactose", "dairy"],
+  ["egg", "egg"], ["soy", "soy"], ["soya", "soy"], ["sesame", "sesame"],
+  ["shellfish", "shellfish"], ["seafood", "seafood"], ["fish", "fish"],
+  ["allergen", "allergen"], ["allergy", "allergen"],
+  // es / pt
+  ["gluten", "gluten"], ["trigo", "gluten"], ["lacteos", "dairy"], ["lactosa", "dairy"], ["leche", "dairy"], ["leite", "dairy"], ["lactose", "dairy"],
+  ["huevo", "egg"], ["ovo", "egg"], ["mani", "peanut"], ["amendoim", "peanut"], ["frutos secos", "nut"], ["nueces", "nut"], ["castanhas", "nut"],
+  ["mariscos", "shellfish"], ["frutos do mar", "seafood"], ["alergenos", "allergen"],
+];
+/** Standalone generic claims that carry no free-from cue word. */
+const C7F_STANDALONE: readonly (readonly [string, C7FClaim])[] = [["allergy friendly", "allergen"], ["allergen friendly", "allergen"]];
+const C7F_COMPILED: readonly { term: CompiledTerm; claim: C7FClaim; needsCue: boolean }[] = [
+  ...C7F_TERMS.map(([t, claim]) => ({ term: compileTerm(t), claim, needsCue: true })),
+  ...C7F_STANDALONE.map(([t, claim]) => ({ term: compileTerm(t), claim, needsCue: false })),
+];
+
+/** Fixed expansions: the keys one claim raises (ruling §2). `allergen` = all 15. */
+export const C7F_KEYS: Readonly<Record<C7FClaim, readonly AllergenKey[]>> = Object.freeze({
+  nut: ["tree_nuts", "peanuts"],
+  peanut: ["peanuts"],
+  gluten: ["wheat", "gluten_cereals"],
+  dairy: ["milk"],
+  egg: ["egg"],
+  soy: ["soy"],
+  sesame: ["sesame"],
+  shellfish: ["crustacean_shellfish", "molluscs"],
+  seafood: ["fish", "crustacean_shellfish", "molluscs"],
+  fish: ["fish"],
+  allergen: ALLERGEN_KEYS,
+});
+
+/** Claims a menu-level notice makes: a claim term with a free-from cue next to it (or a standalone generic claim). */
+export function c7fClaims(notice: string, cl: CompiledLexicon): Set<C7FClaim> {
+  const t = prepare(notice);
+  const out = new Set<C7FClaim>();
+  for (const c of C7F_COMPILED) {
+    for (const [s, e] of findSpans(t, c.term)) {
+      if (!c.needsCue || isFreeFromHit(t, s, e, cl)) out.add(c.claim);
+    }
+  }
+  return out;
+}
+
+/**
+ * C-7F (ruling free-from-floor-and-diet-gold-ruling.md §2): a menu-level free-from claim ("100% NUT-FREE") raises each named
+ * allergen from `not_expected` to the notice floor (`possible`) on EVERY dish, with fixed evidence (the notice is never quoted).
+ * Never lowers: any level above `not_expected` (incl. `ask`) is untouched. Runs with C-7, before the C-6 re-check and diets.
+ */
+export function applyC7F(dishes: readonly WorkDish[], notices: readonly string[], cl: CompiledLexicon): void {
+  const byKey = new Map<AllergenKey, C7FClaim>();
+  for (const notice of notices) {
+    for (const claim of c7fClaims(notice, cl)) {
+      for (const k of C7F_KEYS[claim]) if (!byKey.has(k)) byKey.set(k, claim);
+    }
+  }
+  if (byKey.size === 0) return;
+  for (const d of dishes) {
+    for (const [k, claim] of byKey) {
+      if (d.flags[k].level === "not_expected") raise(d, k, cl.lex.noticeFloor, c7fEvidence(claim), "C-7F");
+    }
+  }
+}
+
 /**
  * Diet ceilings from final levels (PD §4.B step 8, ARR ALG-20). Keys per diet; mapping to be reviewed by
  * nutrition-dietitian. stated/likely => `no`; possible/ask => at most `unclear`.
@@ -177,7 +246,7 @@ function appendNote(existing: string | null, note: string): string {
 export function applyC8Final(d: WorkDish, cl: CompiledLexicon, lang?: string): void {
   for (const k of ALLERGEN_KEYS) {
     const f = d.flags[k];
-    if (f.evidence !== null) {
+    if (f.evidence !== null && !isC7FEvidence(f.evidence)) {
       const out = filterC8(f.evidence, FALLBACK_EVIDENCE, cl.lex, (rule) => d.hits.push(`${rule}:evidence`), lang);
       if (out !== f.evidence) d.flags[k] = { level: f.level, evidence: out };
     }
@@ -194,6 +263,7 @@ export function applyWholeMenu(dishes: readonly WorkDish[], notices: readonly st
   applyC5W(dishes, cl);
   const c5fFired = applyC5F(dishes);
   applyC7(dishes, notices, cl);
+  applyC7F(dishes, notices, cl);
   for (const d of dishes) applyC6(d, cl);
   for (const d of dishes) applyDietStep(d);
   for (const d of dishes) applyC8Final(d, cl, lang);

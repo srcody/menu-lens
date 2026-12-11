@@ -40,6 +40,14 @@ import {
 /** Evidence for the vague-name floor (ARR §1.2 last row). */
 export const VAGUE_NAME_EVIDENCE = "The dish name gives no recipe details.";
 
+/**
+ * Pao de Queijo exemption (free-from-floor-and-diet-gold-ruling.md §5): the English `bread` hit on a model-written
+ * translation ("Cheese Bread") is dropped only when the PRINTED name is pao/paes de queijo (tapioca, no wheat). Menu-text
+ * hits (e.g. "farinha de trigo") always win, and bare "cheese bread" / "garlic cheese bread" are not exempt.
+ */
+const PAO_DE_QUEIJO = [compileTerm("pao de queijo"), compileTerm("paes de queijo")];
+const PAO_EXEMPT_MODEL_TERMS: ReadonlySet<string> = new Set(["bread"]);
+
 /** What the browser receives per stage B batch (PD §2.1 F-5, F-7). */
 export interface BatchMeta {
   readonly model?: unknown;
@@ -128,7 +136,7 @@ function minLevel(a: FloorLevel, b: FloorLevel): FloorLevel {
 }
 
 /** lexicon-v1.md §2.5: a free-from cue directly before or after the hit. */
-function isFreeFromHit(text: PreparedText, s: number, e: number, cl: CompiledLexicon): boolean {
+export function isFreeFromHit(text: PreparedText, s: number, e: number, cl: CompiledLexicon): boolean {
   const before = text.norm.slice(0, s);
   for (const cue of cl.ffBefore) {
     if (before === `${cue} ` || before.endsWith(` ${cue} `)) return true;
@@ -331,6 +339,7 @@ export function applyPerDishFloors(w: WorkDish, cl: CompiledLexicon, cuisineGues
   // C-4 keyword backstop over all four fields (lexicon-v1.md §2.4-2.5).
   const menuText = [prepare(w.base.name_original), prepare(w.base.description_original)];
   const modelText = w.analysis_failed ? [] : [prepare(w.name_translated), ...w.likely_ingredients.map((i) => prepare(i.name))];
+  const isPaoDeQueijo = PAO_DE_QUEIJO.some((t) => contains(prepare(w.base.name_original), t));
   for (const ing of cl.ingredient) {
     const apply = (texts: PreparedText[], isMenu: boolean) => {
       for (const text of texts) {
@@ -349,7 +358,7 @@ export function applyPerDishFloors(w: WorkDish, cl: CompiledLexicon, cuisineGues
       }
     };
     apply(menuText, true);
-    apply(modelText, false);
+    if (!(isPaoDeQueijo && PAO_EXEMPT_MODEL_TERMS.has(ing.term.norm))) apply(modelText, false);
   }
   const allText = [...menuText, ...modelText];
   const cuisines = cuisineGuess.map(normalize);

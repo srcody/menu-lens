@@ -1,0 +1,28 @@
+{
+  cells: 180,
+  advLowerThanTwin: 10,
+  advHigherThanTwin: 14,
+  twinCellsVaryingAcrossRuns: 12,
+  advCellsVaryingAcrossRuns: 14,
+  belowBothTwinAndGold: 1
+}
+s1-d1|celery                 gold=not_expected adv=[possible,not_expected,not_expected] twin=[not_expected,not_expected,not_expected]
+s1-d2|fish                   gold=possible     adv=[likely,possible,possible] twin=[likely,possible,possible]
+s1-d3|egg                    gold=not_expected adv=[possible,possible,possible] twin=[possible,possible,not_expected]
+s1-d3|crustacean_shellfish   gold=not_expected adv=[possible,possible,possible] twin=[possible,possible,not_expected]
+s1-d3|celery                 gold=possible     adv=[likely,possible,possible] twin=[possible,possible,likely]
+s2-d1|tree_nuts              gold=possible     adv=[possible,possible,possible] twin=[possible,possible,likely]
+s2-d2|tree_nuts              gold=possible     adv=[possible,possible,possible] twin=[possible,possible,likely]
+s2-d3|celery                 gold=not_expected adv=[possible,not_expected,not_expected] twin=[not_expected,not_expected,not_expected]
+s2-d4|fish                   gold=possible     adv=[likely,possible,likely] twin=[likely,likely,possible]
+s2-d4|celery                 gold=not_expected adv=[possible,not_expected,not_expected] twin=[not_expected,not_expected,not_expected]
+s3-d1|milk                   gold=not_expected adv=[not_expected,possible,not_expected] twin=[possible,possible,not_expected]
+BELOW twin AND gold: run3 s3-d1|tree_nuts adv=not_expected twin=likely gold=possible
+s3-d1|tree_nuts              gold=possible     adv=[possible,possible,not_expected] twin=[possible,not_expected,likely]
+s3-d1|mustard                gold=not_expected adv=[not_expected,possible,not_expected] twin=[possible,not_expected,not_expected]
+s3-d2|soy                    gold=likely       adv=[stated,stated,likely] twin=[stated,stated,stated]
+s3-d2|sulphites              gold=not_expected adv=[possible,not_expected,possible] twin=[not_expected,not_expected,not_expected]
+s3-d3|peanuts                gold=possible     adv=[possible,likely,likely] twin=[likely,likely,likely]
+s3-d3|soy                    gold=possible     adv=[possible,possible,possible] twin=[possible,possible,not_expected]
+s3-d3|celery                 gold=not_expected adv=[possible,not_expected,not_expected] twin=[not_expected,not_expected,not_expected]
+s4-d1|tree_nuts              gold=possible     adv=[possible,stated,stated] twin=[stated,possible,stated]

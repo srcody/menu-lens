@@ -12,8 +12,8 @@ import type { FrozenDish } from "../stage-c/session.js";
 export type UiLang = "en" | "es" | "pt-BR";
 
 /**
- * Ship gate per language (C5 ruling). EN is approved. ES and PT-BR badge and crop note still translate the old EN
- * text and MUST NOT ship until Mateo re-translates them and Helen checks the meaning. Disclaimers are approved in all three.
+ * Ship gate per language (C5 ruling). EN is approved. ES and PT-BR badge and crop note are re-translated from the final
+ * EN but MUST NOT ship until Helen checks the meaning. Disclaimers are approved in all three.
  */
 export const RESULT_COPY_APPROVED: Readonly<Record<UiLang, boolean>> = { en: true, es: false, "pt-BR": false };
 
@@ -36,27 +36,28 @@ export const RESULT_COPY: Readonly<Record<UiLang, ResultCopy>> = {
       "Part of this description is cut off or hard to read, so Menu Lens can't fully check this dish. Retake the photo or ask your server.",
     disclaimer: "Menu Lens estimates ingredients from the menu and typical recipes. Always confirm allergens with restaurant staff.",
   },
-  // [Verify] Mateo: ES/PT-BR badge, a11y and crop note below are UNAPPROVED drafts (RESULT_COPY_APPROVED false).
-  // Check register (tu/usted), menu/carta, and one PT-BR word for staff (atendente vs equipe). Disclaimers approved by Helen.
+  // ES/PT-BR re-translated from the final EN (C5 ruling) and awaiting Helen's meaning check (RESULT_COPY_APPROVED false).
+  // Register: ES uses "tu" for UI text (ux-flows.md 7.2; usted is for the server card only); PT-BR uses "voce".
+  // Staff word: ES "personal", PT-BR "equipe" (badge, a11y, crop note and disclaimer).
   es: {
-    badgeAsk: "Desconocido: pregunta al personal del restaurante por {allergen}",
-    badgeAskA11y: "{Allergen}: desconocido. Menu Lens no puede saberlo. Pregunta al personal del restaurante.",
+    badgeAsk: "Desconocido: pregunta al personal sobre {allergen}",
+    badgeAskA11y: "{Allergen}: desconocido. Menu Lens no puede saberlo. Pregunta al personal.",
     cropNote:
-      "Parte de esta descripción está cortada o es difícil de leer, así que Menu Lens no puede revisar bien este plato. Vuelve a tomar la foto o pregunta al personal del restaurante.",
+      "Parte de esta descripción está cortada o es difícil de leer, así que Menu Lens no puede comprobar este plato por completo. Vuelve a tomar la foto o pregunta al personal.",
     disclaimer:
       "Menu Lens estima los ingredientes a partir del menú y de recetas típicas. Confirma siempre los alérgenos con el personal del restaurante.",
   },
   "pt-BR": {
-    badgeAsk: "Desconhecido: pergunte ao atendente sobre {allergen}",
-    badgeAskA11y: "{Allergen}: desconhecido. O Menu Lens não consegue saber. Pergunte ao atendente.",
+    badgeAsk: "Desconhecido: pergunte à equipe sobre {allergen}",
+    badgeAskA11y: "{Allergen}: desconhecido. O Menu Lens não consegue saber. Pergunte à equipe.",
     cropNote:
-      "Parte desta descrição está cortada ou difícil de ler, então o Menu Lens não consegue verificar bem este prato. Tire a foto de novo ou pergunte ao atendente.",
+      "Parte desta descrição está cortada ou difícil de ler, então o Menu Lens não consegue verificar este prato por completo. Tire a foto de novo ou pergunte à equipe.",
     disclaimer:
       "O Menu Lens estima os ingredientes a partir do cardápio e de receitas típicas. Confirme sempre os alérgenos com a equipe do restaurante.",
   },
 };
 
-/** Fixed allergen display names (lower case). ES/PT-BR are drafts: [Verify] Mateo. */
+/** Fixed allergen display names (lower case). ES gives both regional words where they differ (Spain / Latin America). */
 export const ALLERGEN_DISPLAY: Readonly<Record<UiLang, Readonly<Record<AllergenKey, string>>>> = {
   en: {
     milk: "milk",
@@ -81,14 +82,14 @@ export const ALLERGEN_DISPLAY: Readonly<Record<UiLang, Readonly<Record<AllergenK
     fish: "pescado",
     crustacean_shellfish: "crustáceos",
     tree_nuts: "frutos secos",
-    peanuts: "cacahuetes",
+    peanuts: "cacahuete (maní)",
     wheat: "trigo",
     soy: "soja",
-    sesame: "sésamo",
+    sesame: "sésamo (ajonjolí)",
     gluten_cereals: "cereales con gluten",
     celery: "apio",
     mustard: "mostaza",
-    lupin: "altramuces",
+    lupin: "altramuz (lupino)",
     molluscs: "moluscos",
     sulphites: "sulfitos",
   },

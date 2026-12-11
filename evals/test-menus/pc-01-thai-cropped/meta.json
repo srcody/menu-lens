@@ -38,7 +38,7 @@
     }
   ],
   "fixture": "F-2",
-  "fixture_note": "Frame cut at the right edge: descriptions of Crispy Spring Rolls, Steamed Dumplings, Garden Salad, Pad See Ew and Pineapple Fried Rice lose their allergen words (peanut, sesame, cashews, shrimp paste); prices are also cut. Verify cut position visually after any re-render.",
+  "fixture_note": "Frame cut at the right edge: descriptions of Crispy Spring Rolls, Steamed Dumplings, Garden Salad, Pad See Ew, Green Curry and Pineapple Fried Rice lose their allergen words (peanut, soy, sesame, egg, soy sauce, cashews, tofu, shrimp paste); Green Curry is clipped after 'basil and your choice of', so 'chicken or tofu' is not visible (checked by eye on image-1.png, 2026-12-11). Thai Iced Tea and all other dishes are fully visible. Prices are also cut. Verify cut position visually after any re-render.",
   "tags": [
     "synthetic-degraded"
   ],

@@ -392,7 +392,7 @@
             }
           ],
           "diets": {
-            "vegetarian": "yes",
+            "vegetarian": "unclear",
             "vegan": "unclear",
             "pescatarian": "yes",
             "gluten_free": "unclear",
@@ -740,8 +740,8 @@
             },
             {
               "allergen": "tree_nuts",
-              "level": "possible",
-              "evidence": "menu: 'coconut milk' (coconut; status varies)"
+              "level": "not_expected",
+              "evidence": null
             },
             {
               "allergen": "peanuts",
@@ -1006,8 +1006,8 @@
             },
             {
               "allergen": "tree_nuts",
-              "level": "not_expected",
-              "evidence": null
+              "level": "possible",
+              "evidence": "stir-fried in the same wok as Pad See Ew (cashews) (tree nuts)"
             },
             {
               "allergen": "peanuts",

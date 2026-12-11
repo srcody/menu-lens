@@ -95,7 +95,7 @@ describe("CLI safety", () => {
   });
   it("live run within budget calls the runner; the key never appears in output", async () => {
     const x = deps();
-    const code = await main(["--live", "--budget", "5", "--menus-dir", menusDir()], { ANTHROPIC_API_KEY: "sk-ant-SENTINEL" }, x.d);
+    const code = await main(["--live", "--budget", "5", "--menus-dir", menusDir(), "--runs-dir", mkdtempSync(join(tmpdir(), "runs-"))], { ANTHROPIC_API_KEY: "sk-ant-SENTINEL" }, x.d);
     expect(code).toBe(0);
     expect(x.makeRunner).toHaveBeenCalledTimes(1);
     expect([...x.out, ...x.err].join("\n")).not.toMatch(/sk-ant-/);

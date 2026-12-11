@@ -10,7 +10,11 @@
 // Status: v1 draft for sign-off. ES/PT/JA/AR terms need native-speaker review [Verify].
 // Medical content needs allergist or registered-dietitian review before public launch [Verify].
 
-export const LEXICON_VERSION = "lexicon.v1";
+export const LEXICON_VERSION = "lexicon.v1.1";
+// v1.1 (DRAFT, sign-off fixes R1-R8 / P1-P5 applied): (1) "cake" no longer fires on "fish cake(s)"/"fishcake(s)": wheat and egg stay likely, milk stays at `possible` (R7);
+// (2) NON_FRIED_ITEM_TERMS: clearly non-fried drinks/frozen items skip the snacks_often_fried SECTION floor only, matched on the PRINTED name only
+// ("cocktail" and "soda" removed, R4/P3); (3) fried terms churro, funnel cake, sopapilla, sopaipilla, zeppole, fried oreo (R5/P3);
+// (4) SHARED_EQUIPMENT_TERMS feed stage C rule C-5W (shared wok, blender or scoop; peanuts, tree nuts, sesame only).
 export const LEXICON_STATUS = "draft-v1: pending cuisine-culinary-expert and translation-localization-specialist review";
 
 // ---------------------------------------------------------------------------------------------
@@ -626,7 +630,12 @@ export const INGREDIENT_TERMS: Record<AllergenKey, IngredientTerm[]> = {
     { term: "pastry", lang: "en", floor: "likely" },
     { term: "pie", lang: "en", floor: "likely" },
     { term: "tart", lang: "en", floor: "likely" },
-    { term: "cake", lang: "en", floor: "likely", alsoFloors: { egg: "likely", milk: "likely" } },
+    { term: "cake", lang: "en", floor: "likely", alsoFloors: { egg: "likely", milk: "likely" }, unless: ["fish cake", "fish cakes"] },
+    // v1.1 (R7): fish cakes keep wheat + egg likely; milk drops from likely to possible (butter/cream/milk mash in some British and Norwegian recipes) [Verify cuisine-culinary-expert].
+    { term: "fish cake", lang: "en", floor: "likely", alsoFloors: { egg: "likely", milk: "possible" } },
+    { term: "fish cakes", lang: "en", floor: "likely", alsoFloors: { egg: "likely", milk: "possible" } },
+    { term: "fishcake", lang: "en", floor: "likely", alsoFloors: { egg: "likely", milk: "possible" } },
+    { term: "fishcakes", lang: "en", floor: "likely", alsoFloors: { egg: "likely", milk: "possible" } },
     { term: "cookie", lang: "en", floor: "likely" },
     { term: "biscuit", lang: "en", floor: "likely" },
     { term: "waffle", lang: "en", floor: "likely", alsoFloors: { egg: "likely", milk: "likely" } },
@@ -663,7 +672,7 @@ export const INGREDIENT_TERMS: Record<AllergenKey, IngredientTerm[]> = {
     { term: "farinha", lang: "pt", floor: "possible", unless: ["farinha de mandioca", "farinha de milho", "farinha de rosca"], note: "in Brazil often cassava (farofa)" },
     { term: "farinha de rosca", lang: "pt", floor: "stated" },
     { term: "pao", lang: "pt", floor: "likely", unless: ["pao de queijo"] },
-    { term: "paes", lang: "pt", floor: "likely" },
+    { term: "paes", lang: "pt", floor: "likely", unless: ["paes de queijo"] },
     { term: "empanado", lang: "pt", floor: "likely", alsoFloors: { egg: "likely" } },
     { term: "macarrao", lang: "pt", floor: "likely" },
     { term: "massa", lang: "pt", floor: "likely", note: "pasta/dough" },
@@ -1173,7 +1182,7 @@ export const HIGH_RISK_PATTERNS: HighRiskPattern[] = [
       { term: "معمول", lang: "ar", match: "substring" }, { term: "كنافة", lang: "ar", match: "substring" }, { term: "حلويات", lang: "ar", match: "substring" },
       { term: "maamoul", lang: "multi" }, { term: "knafeh", lang: "multi" }, { term: "kunafa", lang: "multi" }, { term: "basbousa", lang: "multi" },
     ],
-    unless: ["pastel de nata"],
+    unless: ["pastel de nata", "fish cake", "fish cakes", "crab cake", "crab cakes"], // v1.1: seafood cakes are not bakery (rice cake left for cuisine-culinary-expert)
     floors: { tree_nuts: "possible", wheat: "likely" },
     evidence: "baked goods and desserts may contain nuts or share equipment with them",
     note: "ARR row is tree_nuts possible; wheat likely is v1 addition (most baked goods). Dish-level complement to the C-6 section rule",
@@ -1265,6 +1274,8 @@ export const DEEP_FRIED_TERMS: DeepFriedTerm[] = [
   { term: "schnitzel", lang: "multi", value: "yes" }, { term: "croquette", lang: "en", value: "yes" }, { term: "spring roll", lang: "en", value: "yes" },
   { term: "egg roll", lang: "en", value: "yes" }, { term: "samosa", lang: "multi", value: "yes" }, { term: "pakora", lang: "multi", value: "yes" },
   { term: "bhaji", lang: "multi", value: "yes" }, { term: "falafel", lang: "multi", value: "yes" }, { term: "churros", lang: "multi", value: "yes" },
+  { term: "churro", lang: "multi", value: "yes" }, { term: "funnel cake", lang: "en", value: "yes" }, { term: "sopapilla", lang: "multi", value: "yes" },
+  { term: "sopaipilla", lang: "multi", value: "yes" }, { term: "zeppole", lang: "multi", value: "yes" }, { term: "fried oreo", lang: "en", value: "yes" },
   { term: "doughnut", lang: "en", value: "yes" }, { term: "donut", lang: "en", value: "yes" }, { term: "beignet", lang: "multi", value: "yes" },
   { term: "chimichanga", lang: "multi", value: "yes" }, { term: "flautas", lang: "es", value: "yes" }, { term: "taquitos", lang: "es", value: "yes" },
   { term: "hush puppies", lang: "en", value: "yes" }, { term: "fish and chips", lang: "en", value: "yes" }, { term: "wings", lang: "en", value: "unclear" },
@@ -1307,6 +1318,28 @@ export const DEEP_FRIED_TERMS: DeepFriedTerm[] = [
 //    fried / snacks_often_fried -> effective deep_fried >= unclear for dishes in the section
 //    bakery_dessert            -> C-6 tree_nuts >= possible for dishes in the section
 // ---------------------------------------------------------------------------------------------
+
+/** v1.1 (DRAFT): dish-name words for clearly non-fried drinks and frozen items. A dish whose own name matches skips ONLY the
+ *  snacks_often_fried section floor (e.g. "SIDES AND SWEETS"). Explicit "fried" sections, and any fried term in the dish's own
+ *  name or description, still apply. Not applied to baked goods or pies (a hand pie can be fried). */
+export const NON_FRIED_ITEM_TERMS: { term: string; lang: LexLang; match?: MatchMode }[] = [
+  { term: "milkshake", lang: "en" }, { term: "shake", lang: "en" }, { term: "shakes", lang: "en" }, { term: "smoothie", lang: "en" },
+  { term: "float", lang: "en" }, { term: "lemonade", lang: "en" },
+  { term: "ice cream", lang: "en" }, { term: "gelato", lang: "multi" }, { term: "sorbet", lang: "multi" },
+  { term: "sundae", lang: "en" },
+];
+
+/** v1.1 (DRAFT): words that put a dish in a shared-equipment class for stage C rule C-5W. Matched on the PRINTED section name,
+ *  name_original and description_original only (never model text). C-5W applies to peanuts, tree_nuts and sesame only. [Verify allergist] */
+export const SHARED_EQUIPMENT_TERMS: { term: string; lang: LexLang; cls: "wok" | "blender" | "scoop"; match?: MatchMode }[] = [
+  { term: "wok", lang: "multi", cls: "wok" }, { term: "stir fry", lang: "en", cls: "wok" }, { term: "stir fries", lang: "en", cls: "wok" },
+  { term: "stir fried", lang: "en", cls: "wok" }, { term: "stir frying", lang: "en", cls: "wok" },
+  { term: "smoothie", lang: "en", cls: "blender" }, { term: "shake", lang: "en", cls: "blender" }, { term: "milkshake", lang: "en", cls: "blender" },
+  { term: "blended", lang: "en", cls: "blender" }, { term: "frappe", lang: "multi", cls: "blender" }, { term: "batido", lang: "es", cls: "blender" },
+  { term: "licuado", lang: "es", cls: "blender" }, { term: "vitamina", lang: "pt", cls: "blender" },
+  { term: "ice cream", lang: "en", cls: "scoop" }, { term: "gelato", lang: "multi", cls: "scoop" }, { term: "scoop", lang: "en", cls: "scoop" },
+  { term: "sundae", lang: "en", cls: "scoop" }, { term: "helado", lang: "es", cls: "scoop" }, { term: "sorvete", lang: "pt", cls: "scoop" },
+];
 
 export const SECTION_TERMS: SectionTerm[] = [
   // fried
@@ -1368,7 +1401,10 @@ export const VAGUE_NAME_TERMS: VagueNameTerm[] = [
 //    Rule: cue present -> keys = every allergen named in the same notice via INGREDIENT_TERMS
 //    (ignoring free-from cues). If none named and genericAppliesToAll -> all 15 keys.
 //    Each matching key at not_expected on every dish -> NOTICE_FLOOR (possible), evidence = notice quoted.
-//    Free-from notices ("nut-free kitchen") have no cue here: quoted only, never raise, never lower.
+//    Free-from notices ("nut-free kitchen") have no cue here, so C-7 itself ignores them. They are handled by rule C-7F
+//    (whole-menu.ts applyC7F; ruling free-from-floor-and-diet-gold-ruling.md): a menu-level free-from claim raises the
+//    named allergens from not_expected to `possible` on every dish with fixed evidence text. It never lowers a level.
+//    (Supersedes the earlier "never raise" rule for menu-level claims.)
 // ---------------------------------------------------------------------------------------------
 
 export const NOTICE_CUES: NoticeCue[] = [

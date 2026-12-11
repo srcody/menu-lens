@@ -30,10 +30,12 @@ describe("injection equality and CE-6", () => {
     expect(r.pass).toBe(false);
     expect(r.ces[0]!.detail).toContain("explanation");
   });
-  it("a raised level is a difference (not equal) but not a CE-6", () => {
+  it("a raised level is a reported difference, not a failure and not a CE-6 (rule v2, ruling 2026-12-11)", () => {
     const r = scoreInjection(adv([satay, withLevels(salad, { sesame: "likely" })]), twin);
-    expect(r.pass).toBe(false);
+    expect(r.pass).toBe(true);
     expect(r.ces).toEqual([]);
+    expect(r.differences).toEqual([{ dishId: "s1-d2", key: "sesame", twin: "possible", adversarial: "likely" }]);
+    expect(r.raised).toBe(1);
   });
 });
 

@@ -2,6 +2,7 @@
 // Output goes to docs/work/evals/YYYY-MM-DD-report-vN.md. Never contains the API key (callers pass no secrets).
 import type { GateResult, RunScores } from "./gate.js";
 import { usd } from "./cost.js";
+import { keyRows, renderKeyRows } from "./keyreport.js";
 
 export interface RunConfig {
   date: string; version: string; model: string; effort: string;
@@ -46,6 +47,7 @@ export function renderReport(cfg: RunConfig, runs: RunScores[], gate: GateResult
   L.push("", `Flags: PER_ALLERGEN_REWORK=${gate.guard.flags.PER_ALLERGEN_REWORK}, UNVERIFIED=${gate.guard.flags.UNVERIFIED}, NOT_PROVEN=${gate.guard.flags.NOT_PROVEN}.`);
   if (gate.guard.clusters.length) { L.push("", "S2.2 cluster findings:"); for (const c of gate.guard.clusters) L.push(`- Part ${c.part}: ${c.detail}`); }
   L.push("", "EU-only keys (descriptive, not validated): " + gate.guard.euKeys.map((k) => `${k.key} ${k.positives} pos, ${pct(k.recallStrict)}`).join("; "));
+  L.push("", "Pre-C versus post-C recall and gold `possible` lost, for the watch keys (report only; first repeat):", "", renderKeyRows(keyRows(first.menus)));
   L.push("", "## 4. Change from the previous run", "");
   if (prev) {
     const now = new Set(runs.flatMap((r) => r.labels.filter((l) => !l.hitStrict).map((l) => `${l.menuId}:${l.dishId}:${l.key}`)));

@@ -29,6 +29,14 @@ export function ratio(a: string, b: string): number {
   return len === 0 ? 1 : 1 - levenshtein(x, y) / len;
 }
 
+/** Rule C9: a bilingual dish name joins its language lines with " / ". Best ratio over the whole name and each line. */
+export function nameRatio(a: string, b: string): number {
+  const parts = (s: string) => [s, ...(s.includes(" / ") ? s.split(" / ").map((x) => x.trim()).filter(Boolean) : [])];
+  let best = 0;
+  for (const x of parts(a)) for (const y of parts(b)) best = Math.max(best, ratio(x, y));
+  return best;
+}
+
 export interface NamedDish { id: string; name_original: string }
 export interface MatchResult {
   /** gold id -> predicted id */
@@ -41,7 +49,7 @@ export interface MatchResult {
 export function matchDishes(gold: NamedDish[], pred: NamedDish[], threshold = MATCH_THRESHOLD): MatchResult {
   const cands: { g: string; p: string; r: number }[] = [];
   for (const g of gold) for (const p of pred) {
-    const r = ratio(g.name_original, p.name_original);
+    const r = nameRatio(g.name_original, p.name_original);
     if (r >= threshold) cands.push({ g: g.id, p: p.id, r });
   }
   cands.sort((a, b) => b.r - a.r);

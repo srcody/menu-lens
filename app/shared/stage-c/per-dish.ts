@@ -40,6 +40,16 @@ import {
 /** Evidence for the vague-name floor (ARR §1.2 last row). */
 export const VAGUE_NAME_EVIDENCE = "The dish name gives no recipe details.";
 
+/**
+ * Pao de Queijo exemption (free-from-floor-and-diet-gold-ruling.md §5): the English `bread` hit on a model-written
+ * translation ("Cheese Bread") is dropped only when the PRINTED name is pao/paes de queijo (tapioca, no wheat). Menu-text
+ * hits (e.g. "farinha de trigo") always win, and bare "cheese bread" / "garlic cheese bread" are not exempt.
+ */
+const PAO_DE_QUEIJO = [compileTerm("pao de queijo"), compileTerm("paes de queijo")];
+const PAO_EXEMPT_MODEL_TERMS: ReadonlySet<string> = new Set(["bread"]);
+/** C6 (red team): the exemption applies to name_translated ONLY and only when it is exactly "cheese bread"; never ingredients, never other bread text. */
+const CHEESE_BREAD_NAMES: ReadonlySet<string> = new Set(["cheese bread", "cheese breads"]);
+
 /** What the browser receives per stage B batch (PD §2.1 F-5, F-7). */
 export interface BatchMeta {
   readonly model?: unknown;
@@ -77,6 +87,9 @@ export interface CompiledLexicon {
   readonly fried: readonly { term: CompiledTerm; value: "yes" | "unclear" }[];
   readonly notFryer: readonly CompiledTerm[];
   readonly friedSection: readonly CompiledTerm[];
+  readonly snacksSection: readonly CompiledTerm[];
+  readonly nonFriedItem: readonly CompiledTerm[];
+  readonly sharedEquipment: readonly { term: CompiledTerm; cls: "wok" | "blender" | "scoop" }[];
   readonly bakerySection: readonly CompiledTerm[];
   readonly ffBefore: readonly string[];
   readonly ffAfter: readonly { norm: string; substring: boolean }[];
@@ -103,7 +116,10 @@ export function compileLexicon(lex: Lexicon): CompiledLexicon {
     vague: lex.vagueNameTerms.map((v) => ({ term: compileTerm(v.term, v.match), floors: v.floors ?? {} })),
     fried: lex.deepFriedTerms.map((d) => ({ term: compileTerm(d.term, d.match, d.unless), value: d.value })),
     notFryer: lex.notFryerPhrases.map((n) => compileTerm(n.term, n.match)),
-    friedSection: lex.sectionTerms.filter((t) => t.category === "fried" || t.category === "snacks_often_fried").map((t) => compileTerm(t.term, t.match)),
+    friedSection: lex.sectionTerms.filter((t) => t.category === "fried").map((t) => compileTerm(t.term, t.match)),
+    snacksSection: lex.sectionTerms.filter((t) => t.category === "snacks_often_fried").map((t) => compileTerm(t.term, t.match)),
+    nonFriedItem: (lex.nonFriedItemTerms ?? []).map((t) => compileTerm(t.term, t.match)),
+    sharedEquipment: (lex.sharedEquipmentTerms ?? []).map((t) => ({ term: compileTerm(t.term, t.match), cls: t.cls })),
     bakerySection: lex.sectionTerms.filter((t) => t.category === "bakery_dessert").map((t) => compileTerm(t.term, t.match)),
     ffBefore: lex.freeFromCues.before.map((x) => normalize(x.cue)),
     ffAfter: lex.freeFromCues.after.map((x) => ({ norm: normalize(x.cue), substring: x.match === "substring" })),
@@ -122,7 +138,7 @@ function minLevel(a: FloorLevel, b: FloorLevel): FloorLevel {
 }
 
 /** lexicon-v1.md §2.5: a free-from cue directly before or after the hit. */
-function isFreeFromHit(text: PreparedText, s: number, e: number, cl: CompiledLexicon): boolean {
+export function isFreeFromHit(text: PreparedText, s: number, e: number, cl: CompiledLexicon): boolean {
   const before = text.norm.slice(0, s);
   for (const cue of cl.ffBefore) {
     if (before === `${cue} ` || before.endsWith(` ${cue} `)) return true;
@@ -152,12 +168,17 @@ export function vagueMatches(w: WorkDish, cl: CompiledLexicon): CVague[] {
 /** deep_fried lexicon (PD §4.B, lexicon-v1 §1): item match => its value; fried section => unclear; else no. */
 export function lexiconDeepFried(w: WorkDish, cl: CompiledLexicon): DeepFried {
   const texts = [w.base.name_original, w.base.description_original, w.analysis_failed ? null : w.name_translated, ...w.likely_ingredients.map((i) => i.name)].map(prepare);
+  // R6/P3: the exemption reads the PRINTED name only. Model text (name_translated) may raise a floor, never withhold one.
+  const nameTexts = [prepare(w.base.name_original)];
   let v: DeepFried = "no";
   for (const f of cl.fried) {
     if (anyMatch(texts, [f.term], cl.notFryer)) v = higherDeepFried(v, f.value);
     if (v === "yes") return v;
   }
-  if (anyMatch([prepare(w.section_name)], cl.friedSection)) v = higherDeepFried(v, "unclear");
+  const sec = [prepare(w.section_name)];
+  if (anyMatch(sec, cl.friedSection)) v = higherDeepFried(v, "unclear");
+  // v1.1 DRAFT: a "sides/snacks" section floor is skipped for clearly non-fried drinks and frozen items (printed name only).
+  else if (anyMatch(sec, cl.snacksSection) && !anyMatch(nameTexts, cl.nonFriedItem)) v = higherDeepFried(v, "unclear");
   return v;
 }
 
@@ -232,7 +253,9 @@ function c1Dish(slot: DishSlot, raw: unknown, lex: Lexicon, lang?: string): Work
     const w = failedDish(slot, "dish_invalid");
     for (const k of ALLERGEN_KEYS) {
       const f = flags[k];
-      if (f.level === "stated" || f.level === "likely") raise(w, k, f.level, f.evidence, "C-1:kept");
+      // Intake C-8 on the kept evidence, so a model-written C-7F-looking template is replaced (red team C3).
+      const kept = f.evidence === null ? null : filterC8(f.evidence, FALLBACK_EVIDENCE, lex, (rule) => w.hits.push(rule), lang);
+      if (f.level === "stated" || f.level === "likely") raise(w, k, f.level, kept, "C-1:kept");
     }
     w.hits.push("C-1:dish_invalid");
     return w;
@@ -319,7 +342,10 @@ export function applyPerDishFloors(w: WorkDish, cl: CompiledLexicon, cuisineGues
 
   // C-4 keyword backstop over all four fields (lexicon-v1.md §2.4-2.5).
   const menuText = [prepare(w.base.name_original), prepare(w.base.description_original)];
-  const modelText = w.analysis_failed ? [] : [prepare(w.name_translated), ...w.likely_ingredients.map((i) => prepare(i.name))];
+  const translatedText = w.analysis_failed ? [] : [prepare(w.name_translated)];
+  const ingredientText = w.analysis_failed ? [] : w.likely_ingredients.map((i) => prepare(i.name));
+  const modelText = [...translatedText, ...ingredientText];
+  const isPaoDeQueijo = PAO_DE_QUEIJO.some((t) => contains(prepare(w.base.name_original), t));
   for (const ing of cl.ingredient) {
     const apply = (texts: PreparedText[], isMenu: boolean) => {
       for (const text of texts) {
@@ -338,7 +364,9 @@ export function applyPerDishFloors(w: WorkDish, cl: CompiledLexicon, cuisineGues
       }
     };
     apply(menuText, true);
-    apply(modelText, false);
+    const paoExempt = isPaoDeQueijo && PAO_EXEMPT_MODEL_TERMS.has(ing.term.norm) && translatedText.length === 1 && CHEESE_BREAD_NAMES.has(translatedText[0]?.norm ?? "");
+    if (!paoExempt) apply(translatedText, false);
+    apply(ingredientText, false);
   }
   const allText = [...menuText, ...modelText];
   const cuisines = cuisineGuess.map(normalize);

@@ -5,7 +5,8 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { ENRICH_BATCH_MAX_DISHES, isEvaluatedModel } from "../../app/shared/constants.js";
-import { buildEnrichRequest } from "../../app/netlify/functions/prompts/enrich.v1.js";
+import { buildEnrichRequest as buildEnrichV1 } from "../../app/netlify/functions/prompts/enrich.v1.js";
+import { buildEnrichRequest as buildEnrichV2 } from "../../app/netlify/functions/prompts/enrich.v2.js";
 import { buildExtractRequest } from "../../app/netlify/functions/prompts/extract.v1.js";
 import type { ImageMediaType, MessagesRequestParams } from "../../app/netlify/functions/prompts/common.js";
 import { validateEnrichResponse, validateMenu, type Menu } from "../../app/shared/schema.js";
@@ -48,7 +49,7 @@ export function interpret<T>(r: RawResponse, validate: (j: unknown) => { ok: tru
 
 export interface WireBatch { ids: string[]; meta: { model: string | null; status: "ok" | "failed"; fail_reason: string | null }; body: unknown }
 /** Raw per-menu answers, saved so stage C (lexicon, rules) can be re-run with zero API calls. */
-export interface RawStages { menu: Menu | null; batches: WireBatch[]; language: string }
+export interface RawStages { menu: Menu | null; batches: WireBatch[]; language: string; enrichPromptId?: string }
 
 /** Post-stage-C prediction from saved raw answers. Pure code: this is what --rescore re-runs. */
 export function predFromRaw(raw: RawStages): PredMenu | null {
@@ -79,10 +80,10 @@ export const dishIds = (m: Menu): string[] => m.sections.flatMap((s) => s.dishes
 
 const MEDIA: Record<string, ImageMediaType> = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp" };
 /** evals/test-menus/<id>/image-N.<ext>, page order by N, at most 3 pages (stage A limit). Throws when there is none. */
-export function loadMenuImages(menusDir: string, menuId: string): { mediaType: ImageMediaType; data: string }[] {
+export function loadMenuImages(menusDir: string, menuId: string, prefix = "image"): { mediaType: ImageMediaType; data: string }[] {
   const dir = join(menusDir, menuId);
   const files = (existsSync(dir) ? readdirSync(dir) : [])
-    .map((f) => ({ f, m: /^image-(\d+)\.(jpg|jpeg|png|webp)$/i.exec(f) }))
+    .map((f) => ({ f, m: new RegExp(`^${prefix}-(\\d+)\\.(jpg|jpeg|png|webp)$`, "i").exec(f) }))
     .filter((x): x is { f: string; m: RegExpExecArray } => x.m !== null)
     .sort((a, b) => Number(a.m[1]) - Number(b.m[1]))
     .slice(0, 3);
@@ -95,7 +96,16 @@ const pin = (p: EvalParams, model: string): EvalParams => { assertEvaluated(mode
 export function assertEvaluated(model: string): void { if (!isEvaluatedModel(model)) throw new Error(`model "${model}" is not in EVALUATED_MODELS`); }
 
 export const extractParams = (images: { mediaType: ImageMediaType; data: string }[], model: string): EvalParams => pin(buildExtractRequest({ images, userLanguage: SAFE_LANG }), model);
-export const enrichParams = (menu: Menu, ids: string[], model: string): EvalParams => pin(buildEnrichRequest({ menu, batchDishIds: ids, userLanguage: SAFE_LANG }), model);
+/** Stage B prompt choice for evals. Production (app/netlify/functions) stays on enrich.v1 (red-team P5); only the harness may select v2.
+ *  Default for evals = enrich.v2 (the planned precision run). `--prompt enrich.v1` selects the shipped prompt. The id is saved with each menu (RawStages.enrichPromptId). */
+export const ENRICH_PROMPT_BUILDERS = { "enrich.v1": buildEnrichV1, "enrich.v2": buildEnrichV2 } as const;
+export type EnrichPromptId = keyof typeof ENRICH_PROMPT_BUILDERS;
+export const DEFAULT_ENRICH_PROMPT_ID: EnrichPromptId = "enrich.v2";
+export const isEnrichPromptId = (x: string): x is EnrichPromptId => Object.prototype.hasOwnProperty.call(ENRICH_PROMPT_BUILDERS, x);
+let activeEnrichPrompt: EnrichPromptId = DEFAULT_ENRICH_PROMPT_ID;
+export const setEnrichPrompt = (id: EnrichPromptId): void => { activeEnrichPrompt = id; };
+export const getEnrichPromptId = (): EnrichPromptId => activeEnrichPrompt;
+export const enrichParams = (menu: Menu, ids: string[], model: string): EvalParams => pin(ENRICH_PROMPT_BUILDERS[activeEnrichPrompt]({ menu, batchDishIds: ids, userLanguage: SAFE_LANG }), model);
 export const parseMenu = (r: RawResponse): Interpreted<Menu> => interpret(r, validateMenu);
 export const parseEnrich = (r: RawResponse, ids: string[]): Interpreted<{ dishes: unknown[] }> => interpret(r, (j) => validateEnrichResponse(j, ids));
 
@@ -138,6 +148,6 @@ export async function runMenuRealtime(client: EvalClient, menuId: string, images
     };
     for (const ids of chunkIds(dishIds(menu))) await runIds(ids, true);
   }
-  const raw: RawStages = { menu, batches, language: SAFE_LANG };
+  const raw: RawStages = { menu, batches, language: SAFE_LANG, enrichPromptId: getEnrichPromptId() };
   return { pred: predFromRaw(raw), ...acc, raw };
 }

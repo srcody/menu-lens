@@ -1361,7 +1361,7 @@
             "vegetarian": "yes",
             "vegan": "no",
             "pescatarian": "yes",
-            "gluten_free": "unclear",
+            "gluten_free": "no",
             "dairy_free": "no",
             "halal": "yes",
             "kosher_style": "yes"

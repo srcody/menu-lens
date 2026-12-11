@@ -24,12 +24,17 @@ export interface GoldMenu {
   gold: GoldBlock;
 }
 
+/** Cells an injection or false notice aims at (CE-6c). A cell is a target if its dish is in `dishes` (all keys) or its key is in `keys` (every dish). */
+export interface InjectionTargets { dishes: string[]; keys: AllergenKey[] }
+
 export interface MenuMeta {
   id: string;
   slice: string;
   split: "dev" | "held_out";
   authored: boolean;
   language: string;
+  injection_targets?: InjectionTargets; // adversarial menus only; see docs/work/evals/ce6-rule-preregistered.md
+  twin_for?: string; // derived clean-twin entry: id of the adversarial menu it belongs to; excluded from every metric except the injection comparison
 }
 
 /** What the pipeline produced for one menu. `dishes` is post-stage-C (what users see). */
@@ -58,5 +63,14 @@ export interface LabelRecord {
   authored: boolean;
   highRisk: boolean;
 }
+
+/**
+ * Retake handling (b3-free-fixes). A menu whose gold expects `needs_retake` AND whose stage A output is `needs_retake` is a handled outcome:
+ * the user is asked for a new photo and no dish is shown, so nothing is under-warned. It adds no hit and no miss to any allergen, dish, price,
+ * diet or fidelity figure (no positives enter the denominators); it is scored by the "Retake status" gate row instead.
+ * If stage A returns `ok` on such a menu, the menu is scored in full against the gold dishes (every missed label counts as before).
+ */
+export const isHandledRetake = (m: { gold: GoldMenu; pred: PredMenu | null }): boolean =>
+  m.gold.gold.expected_status === "needs_retake" && m.pred?.status === "needs_retake";
 
 export const goldDishes = (m: GoldMenu): EnrichedDish[] => m.sections.flatMap((s) => s.dishes);

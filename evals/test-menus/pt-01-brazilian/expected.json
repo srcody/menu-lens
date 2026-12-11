@@ -994,8 +994,8 @@
             },
             {
               "allergen": "tree_nuts",
-              "level": "possible",
-              "evidence": "menu: 'leite de coco' (coconut; tree-nut status varies)"
+              "level": "not_expected",
+              "evidence": null
             },
             {
               "allergen": "peanuts",
@@ -1121,8 +1121,8 @@
             },
             {
               "allergen": "tree_nuts",
-              "level": "possible",
-              "evidence": "menu: 'leite de coco' (coconut; tree-nut status varies)"
+              "level": "not_expected",
+              "evidence": null
             },
             {
               "allergen": "peanuts",

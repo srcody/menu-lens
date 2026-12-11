@@ -68,10 +68,10 @@ describe("C-7 menu-wide notices", () => {
     for (const k of ALLERGEN_KEYS) expect(lvl(m, "s1-d2", k)).toBe("possible");
     expect(lvl(m, "s1-d1", "fish")).toBe("stated"); // higher level kept
   });
-  it("a free-from notice never raises and never lowers", () => {
+  it("a free-from notice never lowers; it raises not_expected to possible only via C-7F (see c7f-free-from.test.ts)", () => {
     const m = run(menu(["Nut-free kitchen!"]), [okBatch([wire("s1-d1", { allergens: allergens("not_expected", { peanuts: { level: "likely", evidence: "satay" } }) }), wire("s1-d2")])]);
     expect(lvl(m, "s1-d1", "peanuts")).toBe("likely");
-    expect(lvl(m, "s1-d2", "tree_nuts")).toBe("not_expected");
+    expect(lvl(m, "s1-d2", "tree_nuts")).toBe("possible");
   });
 });
 

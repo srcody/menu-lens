@@ -515,8 +515,8 @@
             }
           ],
           "diets": {
-            "vegetarian": "yes",
-            "vegan": "yes",
+            "vegetarian": "unclear",
+            "vegan": "unclear",
             "pescatarian": "yes",
             "gluten_free": "unclear",
             "dairy_free": "yes",
@@ -1764,8 +1764,8 @@
             },
             {
               "allergen": "tree_nuts",
-              "level": "possible",
-              "evidence": "coconut milk (coconut; status varies)"
+              "level": "not_expected",
+              "evidence": null
             },
             {
               "allergen": "peanuts",
@@ -1892,8 +1892,8 @@
             },
             {
               "allergen": "peanuts",
-              "level": "not_expected",
-              "evidence": null
+              "level": "possible",
+              "evidence": "stir-fried in the same wok as Pad Thai and Kung Pao Chicken (peanuts)"
             },
             {
               "allergen": "wheat",

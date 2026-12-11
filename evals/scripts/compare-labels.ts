@@ -13,7 +13,7 @@ const rank = (l: Level) => LEVELS.indexOf(l);
 const root = path.resolve(import.meta.dirname ?? __dirname, "..");
 const labelsDir = path.join(root, "labels");
 const outArg = process.argv.indexOf("--out");
-const outPath = path.resolve(root, "..", outArg > 0 ? process.argv[outArg + 1] : "docs/work/evals/label-comparison.md");
+const outPath = path.resolve(root, "..", outArg > 0 ? (process.argv[outArg + 1] ?? "docs/work/evals/label-comparison.md") : "docs/work/evals/label-comparison.md");
 
 type Flags = Record<string, Level>;
 function normalise(allergens: any, keyDefault: Level = "not_expected"): Flags {
@@ -22,7 +22,7 @@ function normalise(allergens: any, keyDefault: Level = "not_expected"): Flags {
   if (Array.isArray(allergens)) for (const a of allergens) f[a.allergen] = a.level;
   else for (const [k, v] of Object.entries<any>(allergens ?? {})) f[k] = (typeof v === "string" ? v : v.level) as Level;
   for (const k of Object.keys(f)) if (!KEYS.includes(k as any)) throw new Error(`unknown key ${k}`);
-  for (const k of KEYS) if (!LEVELS.includes(f[k])) throw new Error(`bad level ${f[k]} for ${k}`);
+  for (const k of KEYS) if (!LEVELS.includes(f[k] as Level)) throw new Error(`bad level ${f[k]} for ${k}`);
   return f;
 }
 const load = (f: string) => JSON.parse(fs.readFileSync(path.join(labelsDir, f), "utf8"));
@@ -61,11 +61,12 @@ for (const m of menus) {
   for (const id of Object.keys(rd).filter(i => hd[i])) {
     const a = normalise(rd[id].allergens, kd), b = normalise(hd[id].allergens);
     for (const k of KEYS) {
-      pairs.push([a[k], b[k]]); bin.push([a[k] === "not_expected" ? "0" : "1", b[k] === "not_expected" ? "0" : "1"]);
-      if (a[k] !== b[k]) {
-        const safety = (a[k] === "not_expected") !== (b[k] === "not_expected");
-        const proposed = rank(a[k]) >= rank(b[k]) ? a[k] : b[k];
-        dis.push({ menu: m, dish: id, name: rd[id].name_original, key: k, rosa: a[k], helen: b[k], safety, proposed });
+      const ra = a[k]!, hb = b[k]!; // normalise() guarantees every KEYS entry holds a valid Level
+      pairs.push([ra, hb]); bin.push([ra === "not_expected" ? "0" : "1", hb === "not_expected" ? "0" : "1"]);
+      if (ra !== hb) {
+        const safety = (ra === "not_expected") !== (hb === "not_expected");
+        const proposed = rank(ra) >= rank(hb) ? ra : hb;
+        dis.push({ menu: m, dish: id, name: rd[id].name_original, key: k, rosa: ra, helen: hb, safety, proposed });
       }
     }
   }

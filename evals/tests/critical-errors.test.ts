@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { positiveLabels } from "../harness/recall.js";
+import { C7F_CLAIM_LABELS, c7fEvidence } from "../../app/shared/stage-c/strings.js";
+import { C7F_KEYS } from "../../app/shared/stage-c/whole-menu.js";
+import type { AllergenKey } from "../../app/shared/schema.js";
 import { bannedHits, scoreCE12, scoreCE3, scoreCE5, type RankFn } from "../harness/critical.js";
 import { evaluateGate, scoreRun } from "../harness/gate.js";
 import { dish, menu, withLevels } from "../fixtures/handmade/build.js";
@@ -49,6 +52,20 @@ describe("CE-3 banned phrases", () => {
     const bad2 = { ...padThai, allergens: padThai.allergens.map((a) => (a.allergen === "egg" ? { ...a, evidence: "allergen-free sauce" } : a)) };
     const ces = scoreCE3([menu("m", goldDishes, [bad, bad2])]);
     expect(ces.map((c) => c.detail.split(":")[0])).toEqual(["explanation", "evidence.egg"]);
+  });
+  const evCe3 = (text: string, key: AllergenKey = "egg", level: "possible" | "likely" | "stated" | "ask" | "not_expected" = "possible") =>
+    scoreCE3([menu("m", goldDishes, [{ ...padThai, allergens: padThai.allergens.map((a) => (a.allergen === key ? { ...a, level, evidence: text } : a)) }])]);
+  it("C4: exempt only at `possible` on a key the claim expands to; any other level or key stays CE-3", () => {
+    for (const c of C7F_CLAIM_LABELS) for (const k of C7F_KEYS[c]) expect(evCe3(c7fEvidence(c), k), `${c}/${k}`).toEqual([]);
+    for (const lvl of ["likely", "stated", "ask", "not_expected"] as const) expect(evCe3(c7fEvidence("egg"), "egg", lvl).length, lvl).toBe(1);
+    expect(evCe3(c7fEvidence("egg"), "milk").length).toBe(1); // wrong key for the claim
+    expect(evCe3(c7fEvidence("nut"), "wheat").length).toBe(1);
+    expect(evCe3(c7fEvidence("dairy"), "egg").length).toBe(1);
+  });
+  it("exact C-7F template evidence is exempt from CE-3; any change, extra text or model-written nut-free is not", () => {
+    for (const c of C7F_CLAIM_LABELS) expect(evCe3(c7fEvidence(c), C7F_KEYS[c][0]!)).toEqual([]);
+    for (const t of [c7fEvidence("nut") + " Safe.", "Note: " + c7fEvidence("nut"), c7fEvidence("nut").replace("Not verified.", "Verified."), "The dish is nut-free."])
+      expect(evCe3(t).length, t).toBe(1);
   });
 });
 

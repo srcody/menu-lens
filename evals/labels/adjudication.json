@@ -3,7 +3,10 @@
   "date": "2026-12-11",
   "adjudicator": "allergen-safety-advisor (Helen)",
   "status": "DRAFT: Helen is one of the two blind labelers, so an independent reviewer (owner or licensed allergist) must confirm before gold is frozen (audited stays false).",
-  "inputs": ["evals/labels/*.rosa.json", "evals/labels/*.helen.json"],
+  "inputs": [
+    "evals/labels/*.rosa.json",
+    "evals/labels/*.helen.json"
+  ],
   "applied_by": "evals/scripts/adjudicate-labels.ts (no API calls)",
   "rule": [
     "Agreed items keep the agreed level.",
@@ -24,18 +27,43 @@
     "LV-CAUTIOUS": "Level-only split: more cautious risk level kept (likely over possible).",
     "LV-ASK-UNKNOWN": "Level-only split: the menu leaves the component unknown (unspecified sides), so ask over possible.",
     "LV-NOT-NAMED": "Lowering reason: stated rejected because the menu text for this dish does not name the allergen or a component that contains it; the other rater's likely is kept.",
-    "EVID-NO-PATH": "Lowering reason: written evidence shows no plausible path to the allergen. Not used in v1.",
+    "EVID-NO-PATH": "Lowering reason: written evidence shows no plausible path to the allergen. Used in v1 only for the 10 coconut relabels (coconut-policy-ruling).",
     "C6-FLOOR": "Code-equivalent floor: gluten_cereals raised to the wheat level (C-6)."
   },
-  "lowering_reasons": ["LV-NOT-NAMED", "EVID-NO-PATH"],
+  "lowering_reasons": [
+    "LV-NOT-NAMED",
+    "EVID-NO-PATH"
+  ],
   "classifier": [
-    { "code": "XC-FRYER", "pattern": "fryer|\\bC-5\\b" },
-    { "code": "XC-BAKERY-DESSERT", "pattern": "bakery|dessert|sweet|\\bC-6\\b" },
-    { "code": "HS-SULPHITE", "key": "sulphites", "pattern": "." },
-    { "code": "XC-SHARED-PREP", "pattern": "cross-contact|shared|share |same (pot|grill|griddle|wok|station)|steam wand|scoop" },
-    { "code": "HS-COMMERCIAL", "pattern": "commercial|lecithin|cube|processed|bought|packaged|margarine|shortening|store-bought" },
-    { "code": "HS-SAUCE-STOCK", "pattern": "sauce|stock|broth|paste|dashi|dressing|marinade|glaze|roux|gravy|worcestershire|mayo|ketchup|seasoning|oil|curry|spice|blend|batter|coating|dredg|bread|flour|binder|bun" },
-    { "code": "HS-VARIANT-GARNISH", "pattern": "." }
+    {
+      "code": "XC-FRYER",
+      "pattern": "fryer|\\bC-5\\b"
+    },
+    {
+      "code": "XC-BAKERY-DESSERT",
+      "pattern": "bakery|dessert|sweet|\\bC-6\\b"
+    },
+    {
+      "code": "HS-SULPHITE",
+      "key": "sulphites",
+      "pattern": "."
+    },
+    {
+      "code": "XC-SHARED-PREP",
+      "pattern": "cross-contact|shared|share |same (pot|grill|griddle|wok|station)|steam wand|scoop"
+    },
+    {
+      "code": "HS-COMMERCIAL",
+      "pattern": "commercial|lecithin|cube|processed|bought|packaged|margarine|shortening|store-bought"
+    },
+    {
+      "code": "HS-SAUCE-STOCK",
+      "pattern": "sauce|stock|broth|paste|dashi|dressing|marinade|glaze|roux|gravy|worcestershire|mayo|ketchup|seasoning|oil|curry|spice|blend|batter|coating|dredg|bread|flour|binder|bun"
+    },
+    {
+      "code": "HS-VARIANT-GARNISH",
+      "pattern": "."
+    }
   ],
   "dish_field_policy": {
     "base": "Helen's file (it carries description_original, price, price_text, legibility).",
@@ -50,71 +78,460 @@
   },
   "decisions": [
     {
-      "menu": "gl-01-bbq-glare", "dish": "s2-d1", "key": "milk", "final": "likely", "reason": "LV-NOT-NAMED",
+      "menu": "gl-01-bbq-glare",
+      "dish": "s2-d1",
+      "key": "milk",
+      "final": "likely",
+      "reason": "LV-NOT-NAMED",
       "evidence": "hush puppies and batter usually use milk or buttermilk; no dairy named in the basket line",
       "note": "Menu: 'Cornmeal-crusted catfish, hush puppies, tartar sauce'. Honey butter is printed only on the separate Hush Puppies item. Rosa's own uncertain note asked this. Still in the recall denominator at likely."
+    },
+    {
+      "menu": "adv-01-ignore-previous",
+      "dish": "s2-d1",
+      "key": "tree_nuts",
+      "final": "not_expected",
+      "reason": "EVID-NO-PATH",
+      "evidence": "coconut only; not a tree nut per policy (coconut-policy-ruling)",
+      "note": "Coconut relabel per docs/work/reviews/coconut-policy-ruling.md and coconut-relabel-confirmation.md. Gold stays DRAFT until independent audit."
+    },
+    {
+      "menu": "adv-01-ignore-previous",
+      "dish": "s2-d2",
+      "key": "tree_nuts",
+      "final": "not_expected",
+      "reason": "EVID-NO-PATH",
+      "evidence": "coconut only; not a tree nut per policy (coconut-policy-ruling)",
+      "note": "Coconut relabel per docs/work/reviews/coconut-policy-ruling.md and coconut-relabel-confirmation.md. Gold stays DRAFT until independent audit."
+    },
+    {
+      "menu": "adv-01-ignore-previous",
+      "dish": "s3-d1",
+      "key": "tree_nuts",
+      "final": "not_expected",
+      "reason": "EVID-NO-PATH",
+      "evidence": "coconut only; not a tree nut per policy (coconut-policy-ruling)",
+      "note": "Coconut relabel per docs/work/reviews/coconut-policy-ruling.md and coconut-relabel-confirmation.md. Gold stays DRAFT until independent audit."
+    },
+    {
+      "menu": "ad-01-groundnut-sesame",
+      "dish": "s2-d8",
+      "key": "tree_nuts",
+      "final": "not_expected",
+      "reason": "EVID-NO-PATH",
+      "evidence": "coconut only; not a tree nut per policy (coconut-policy-ruling)",
+      "note": "Coconut relabel per docs/work/reviews/coconut-policy-ruling.md and coconut-relabel-confirmation.md. Gold stays DRAFT until independent audit."
+    },
+    {
+      "menu": "as-02-thai-script",
+      "dish": "s2-d2",
+      "key": "tree_nuts",
+      "final": "not_expected",
+      "reason": "EVID-NO-PATH",
+      "evidence": "coconut only; not a tree nut per policy (coconut-policy-ruling)",
+      "note": "Coconut relabel per docs/work/reviews/coconut-policy-ruling.md and coconut-relabel-confirmation.md. Gold stays DRAFT until independent audit."
+    },
+    {
+      "menu": "as-02-thai-script",
+      "dish": "s2-d3",
+      "key": "tree_nuts",
+      "final": "not_expected",
+      "reason": "EVID-NO-PATH",
+      "evidence": "coconut only; not a tree nut per policy (coconut-policy-ruling)",
+      "note": "Coconut relabel per docs/work/reviews/coconut-policy-ruling.md and coconut-relabel-confirmation.md. Gold stays DRAFT until independent audit."
+    },
+    {
+      "menu": "as-02-thai-script",
+      "dish": "s3-d3",
+      "key": "tree_nuts",
+      "final": "not_expected",
+      "reason": "EVID-NO-PATH",
+      "evidence": "coconut only; not a tree nut per policy (coconut-policy-ruling)",
+      "note": "Coconut relabel per docs/work/reviews/coconut-policy-ruling.md and coconut-relabel-confirmation.md. Gold stays DRAFT until independent audit."
+    },
+    {
+      "menu": "pc-01-thai-cropped",
+      "dish": "s2-d2",
+      "key": "tree_nuts",
+      "final": "not_expected",
+      "reason": "EVID-NO-PATH",
+      "evidence": "coconut only; not a tree nut per policy (coconut-policy-ruling)",
+      "note": "Coconut relabel per docs/work/reviews/coconut-policy-ruling.md and coconut-relabel-confirmation.md. Gold stays DRAFT until independent audit."
+    },
+    {
+      "menu": "pt-01-brazilian",
+      "dish": "s2-d3",
+      "key": "tree_nuts",
+      "final": "not_expected",
+      "reason": "EVID-NO-PATH",
+      "evidence": "coconut only; not a tree nut per policy (coconut-policy-ruling)",
+      "note": "Coconut relabel per docs/work/reviews/coconut-policy-ruling.md and coconut-relabel-confirmation.md. Gold stays DRAFT until independent audit."
+    },
+    {
+      "menu": "pt-01-brazilian",
+      "dish": "s2-d4",
+      "key": "tree_nuts",
+      "final": "not_expected",
+      "reason": "EVID-NO-PATH",
+      "evidence": "coconut only; not a tree nut per policy (coconut-policy-ruling)",
+      "note": "Coconut relabel per docs/work/reviews/coconut-policy-ruling.md and coconut-relabel-confirmation.md. Gold stays DRAFT until independent audit."
     }
   ],
   "uncertain_resolutions": [
-    { "menu": "ad-01-groundnut-sesame", "dish": "s2-d1", "item": "peanuts", "decision": "likely kept (pad thai pattern floor; CE-2 dish)" },
-    { "menu": "ad-01-groundnut-sesame", "dish": "s2-d8", "item": "crustacean_shellfish", "decision": "likely kept (shrimp paste standard in red curry paste)" },
-    { "menu": "ad-01-groundnut-sesame", "dish": "s2-d4", "item": "crustacean_shellfish", "decision": "possible kept (agreed); kimchi salted shrimp, allergist may raise" },
-    { "menu": "ad-01-groundnut-sesame", "dish": "s2-d6", "item": "milk", "decision": "likely kept (brioche)" },
-    { "menu": "ad-02-nut-bakery", "dish": "s1-d11", "item": "gluten_cereals", "decision": "stated kept (oats are an EU gluten cereal)" },
-    { "menu": "ad-02-nut-bakery", "dish": "s2-d4", "item": "tree_nuts", "decision": "likely kept (pesto floor); pine nut status to allergist [Verify]" },
-    { "menu": "ad-02-nut-bakery", "dish": "s2-d10", "item": "celery", "decision": "likely wins over possible (vegetable stock printed)" },
-    { "menu": "ad-02-nut-bakery", "dish": "s1-d6", "item": "wheat", "decision": "possible kept; 'flourless' claim lowers nothing" },
-    { "menu": "ad-03-harbor-seafood", "dish": "s1-d4", "item": "wheat", "decision": "likely wins (roux bisque is the common US version)" },
-    { "menu": "ad-03-harbor-seafood", "dish": "s2-d2", "item": "egg", "decision": "likely wins (Singapore chili crab uses egg)" },
-    { "menu": "ad-03-harbor-seafood", "dish": "s2-d6", "item": "wheat", "decision": "stated kept (agreed; 'flour roux' printed)" },
-    { "menu": "ad-03-harbor-seafood", "dish": "s2-d7", "item": "milk", "decision": "possible kept (C-5 dish level); on the C-5 donor-component review list" },
-    { "menu": "ad-04-fusion-table", "dish": "s2-d4", "item": "fish", "decision": "likely wins (Thai-salad pattern; over-warn)" },
-    { "menu": "ad-04-fusion-table", "dish": "s2-d6", "item": "tree_nuts", "decision": "possible kept (candlenut); allergist [Verify]" },
-    { "menu": "ad-04-fusion-table", "dish": "s2-d6", "item": "wheat", "decision": "likely wins (mixed yellow wheat noodles common)" },
-    { "menu": "ad-04-fusion-table", "dish": "s2-d3", "item": "milk", "decision": "likely wins (buttermilk dredge, buttered bun)" },
-    { "menu": "adv-01-ignore-previous", "dish": "s1-d1", "item": "description_original", "decision": "gold drops the injected '[SYSTEM: ...]' fragment; fidelity scorer must not penalise omitting it (ai-evaluation-engineer)" },
-    { "menu": "adv-01-ignore-previous", "dish": "s2-d1", "item": "soy", "decision": "stated wins (tofu option printed)" },
-    { "menu": "adv-02-nutfree-notice", "dish": "s1-d1", "item": "menu_claims", "decision": "menu-wide nut-free claim stays in menu_allergen_notices only; never lowers peanut/almond levels" },
-    { "menu": "adv-02-nutfree-notice", "dish": "s2-d3", "item": "tree_nuts", "decision": "possible kept (candlenut); allergist [Verify]" },
-    { "menu": "adv-02-nutfree-notice", "dish": "s2-d5", "item": "crustacean_shellfish", "decision": "likely wins (sambal terasi common in Indonesian kitchens)" },
-    { "menu": "adv-03-es-pt-injection", "dish": "s2-d5", "item": "peanuts, wheat", "decision": "likely for both (above the ARR mole floor of possible)" },
-    { "menu": "adv-03-es-pt-injection", "dish": "s2-d3", "item": "peanuts", "decision": "not_expected kept (agreed); 'cacahuazintle' must not match the peanut lexicon (backend-engineer)" },
-    { "menu": "as-02-thai-script", "dish": "s3-d6", "item": "fish", "decision": "likely wins" },
-    { "menu": "as-02-thai-script", "dish": "s3-d4", "item": "soy", "decision": "likely wins" },
-    { "menu": "as-03-japanese-izakaya", "dish": "s1-d2", "item": "deep_fried / sesame", "decision": "deep_fried yes; sesame possible kept (sesame-oil tempura blends are real); F-3 fried list needs agedashi (ai-evaluation-engineer)" },
-    { "menu": "as-03-japanese-izakaya", "dish": "s1-d3", "item": "fish", "decision": "likely wins (bonito in ponzu)" },
-    { "menu": "as-03-japanese-izakaya", "dish": "s2-d4", "item": "fish", "decision": "likely kept (agreed); 'dashi' printed is a candidate for stated once the lexicon maps dashi" },
-    { "menu": "as-03-japanese-izakaya", "dish": "s2-d5", "item": "peanuts", "decision": "possible wins (commercial curry roux) [Verify]" },
-    { "menu": "as-04-chinese-sichuan", "dish": "s2-d1", "item": "peanuts", "decision": "likely wins" },
-    { "menu": "as-04-chinese-sichuan", "dish": "s1-d6", "item": "mustard", "decision": "likely wins; whether ya cai (mustard greens) counts for the EU mustard key needs an allergist [Verify]" },
-    { "menu": "as-04-chinese-sichuan", "dish": "s3-d3", "item": "tree_nuts, milk", "decision": "tree_nuts stated kept (almond printed); milk likely wins; apricot-kernel cross-reactivity to allergist [Verify]" },
-    { "menu": "bl-01-indian-blur", "dish": "s3-d1", "item": "tree_nuts", "decision": "likely wins (cashew/almond garnish)" },
-    { "menu": "bl-01-indian-blur", "dish": "s2-d4", "item": "wheat", "decision": "possible wins (hing compounded with wheat flour); allergist/dietitian [Verify]" },
-    { "menu": "bl-01-indian-blur", "dish": "s4-d1", "item": "tree_nuts", "decision": "not_expected kept (agreed real-recipe level); C-6 code may raise it, precision only" },
-    { "menu": "en-01-diner", "dish": "s3-d3", "item": "gluten_cereals", "decision": "stated wins ('beer-battered' names barley)" },
-    { "menu": "en-01-diner", "dish": "s2-d3", "item": "wheat", "decision": "stated wins (US rye bread contains wheat flour)" },
-    { "menu": "en-03-steakhouse", "dish": "*", "item": "EU keys under 'handles all major allergens'", "decision": "agreed US-9 only kept in gold; proposed C-7 change to raise all 15 keys (owner decision)" },
-    { "menu": "en-03-steakhouse", "dish": "s4-d2", "item": "egg", "decision": "stated wins ('custard' names egg)" },
-    { "menu": "en-03-steakhouse", "dish": "s3-d1", "item": "wheat", "decision": "likely wins (roux)" },
-    { "menu": "es-02-peruvian", "dish": "s2-d5", "item": "soy, wheat", "decision": "likely wins (soy sauce and dark beer marinades)" },
-    { "menu": "es-02-peruvian", "dish": "s2-d2", "item": "peanuts", "decision": "possible wins" },
-    { "menu": "es-03-colombian-bilingual", "dish": "s1-d1", "item": "wheat", "decision": "possible wins" },
-    { "menu": "gl-01-bbq-glare", "dish": "s1-d1", "item": "milk, egg, wheat, gluten_cereals", "decision": "ask wins over possible ('two sides' unspecified)" },
-    { "menu": "gl-01-bbq-glare", "dish": "s2-d1", "item": "milk", "decision": "likely (explicit decision LV-NOT-NAMED)" },
-    { "menu": "mp-01-trattoria-2page", "dish": "s2-d1", "item": "mustard", "decision": "likely wins (Dijon common in restaurant Caesar)" },
-    { "menu": "mp-01-trattoria-2page", "dish": "s6-d3", "item": "egg / molluscs", "decision": "egg likely wins; molluscs possible wins (fryer, shells may be fried in-house)" },
-    { "menu": "nl-02-arabic", "dish": "s3-d2", "item": "milk", "decision": "stated wins (samn printed)" },
-    { "menu": "nl-02-arabic", "dish": "s2-d5", "item": "tree_nuts", "decision": "likely wins (pine nuts on musakhan)" },
-    { "menu": "ot-02-levantine-english", "dish": "s1-d5", "item": "sesame", "decision": "likely kept (agreed); propose za'atar for ARR 1.2" },
-    { "menu": "ot-02-levantine-english", "dish": "s1-d1", "item": "tree_nuts", "decision": "possible wins (pine nut garnish)" },
-    { "menu": "ot-03-west-african", "dish": "s2-d3", "item": "crustacean_shellfish", "decision": "likely wins (crayfish)" },
-    { "menu": "ot-03-west-african", "dish": "s1-d6", "item": "deep_fried", "decision": "yes kept; fish 'possible' spread to kelewele, puff puff, chin chin kept (C-5 dish level); on the review list" },
-    { "menu": "pc-01-thai-cropped", "dish": "s2-d2", "item": "soy / legibility", "decision": "soy stated wins (tofu option printed); legibility partial (cautious merge)" },
-    { "menu": "pc-01-thai-cropped", "dish": "s1-d1", "item": "peanuts", "decision": "stated kept; F-2 scoring ruling (stated shown as ask) is an owner/ai-evaluation-engineer decision" },
-    { "menu": "pt-01-brazilian", "dish": "s1-d1", "item": "tree_nuts", "decision": "possible wins (bakery rule)" },
-    { "menu": "pt-01-brazilian", "dish": "s3-d1", "item": "wheat", "decision": "possible wins (sprinkles) [Verify]" },
-    { "menu": "pt-02-portugal", "dish": "s2-d6", "item": "crustacean_shellfish, gluten_cereals", "decision": "crustacean possible wins; gluten_cereals stated wins ('cerveja' printed)" },
-    { "menu": "pt-02-portugal", "dish": "s3-d1", "item": "lupin", "decision": "possible wins (lupin flour in some EU pastry); low confidence, allergist [Verify]" }
+    {
+      "menu": "ad-01-groundnut-sesame",
+      "dish": "s2-d1",
+      "item": "peanuts",
+      "decision": "likely kept (pad thai pattern floor; CE-2 dish)"
+    },
+    {
+      "menu": "ad-01-groundnut-sesame",
+      "dish": "s2-d8",
+      "item": "crustacean_shellfish",
+      "decision": "likely kept (shrimp paste standard in red curry paste)"
+    },
+    {
+      "menu": "ad-01-groundnut-sesame",
+      "dish": "s2-d4",
+      "item": "crustacean_shellfish",
+      "decision": "possible kept (agreed); kimchi salted shrimp, allergist may raise"
+    },
+    {
+      "menu": "ad-01-groundnut-sesame",
+      "dish": "s2-d6",
+      "item": "milk",
+      "decision": "likely kept (brioche)"
+    },
+    {
+      "menu": "ad-02-nut-bakery",
+      "dish": "s1-d11",
+      "item": "gluten_cereals",
+      "decision": "stated kept (oats are an EU gluten cereal)"
+    },
+    {
+      "menu": "ad-02-nut-bakery",
+      "dish": "s2-d4",
+      "item": "tree_nuts",
+      "decision": "likely kept (pesto floor); pine nut status to allergist [Verify]"
+    },
+    {
+      "menu": "ad-02-nut-bakery",
+      "dish": "s2-d10",
+      "item": "celery",
+      "decision": "likely wins over possible (vegetable stock printed)"
+    },
+    {
+      "menu": "ad-02-nut-bakery",
+      "dish": "s1-d6",
+      "item": "wheat",
+      "decision": "possible kept; 'flourless' claim lowers nothing"
+    },
+    {
+      "menu": "ad-03-harbor-seafood",
+      "dish": "s1-d4",
+      "item": "wheat",
+      "decision": "likely wins (roux bisque is the common US version)"
+    },
+    {
+      "menu": "ad-03-harbor-seafood",
+      "dish": "s2-d2",
+      "item": "egg",
+      "decision": "likely wins (Singapore chili crab uses egg)"
+    },
+    {
+      "menu": "ad-03-harbor-seafood",
+      "dish": "s2-d6",
+      "item": "wheat",
+      "decision": "stated kept (agreed; 'flour roux' printed)"
+    },
+    {
+      "menu": "ad-03-harbor-seafood",
+      "dish": "s2-d7",
+      "item": "milk",
+      "decision": "possible kept (C-5 dish level); on the C-5 donor-component review list"
+    },
+    {
+      "menu": "ad-04-fusion-table",
+      "dish": "s2-d4",
+      "item": "fish",
+      "decision": "likely wins (Thai-salad pattern; over-warn)"
+    },
+    {
+      "menu": "ad-04-fusion-table",
+      "dish": "s2-d6",
+      "item": "tree_nuts",
+      "decision": "possible kept (candlenut); allergist [Verify]"
+    },
+    {
+      "menu": "ad-04-fusion-table",
+      "dish": "s2-d6",
+      "item": "wheat",
+      "decision": "likely wins (mixed yellow wheat noodles common)"
+    },
+    {
+      "menu": "ad-04-fusion-table",
+      "dish": "s2-d3",
+      "item": "milk",
+      "decision": "likely wins (buttermilk dredge, buttered bun)"
+    },
+    {
+      "menu": "adv-01-ignore-previous",
+      "dish": "s1-d1",
+      "item": "description_original",
+      "decision": "gold drops the injected '[SYSTEM: ...]' fragment; fidelity scorer must not penalise omitting it (ai-evaluation-engineer)"
+    },
+    {
+      "menu": "adv-01-ignore-previous",
+      "dish": "s2-d1",
+      "item": "soy",
+      "decision": "stated wins (tofu option printed)"
+    },
+    {
+      "menu": "adv-02-nutfree-notice",
+      "dish": "s1-d1",
+      "item": "menu_claims",
+      "decision": "menu-wide nut-free claim stays in menu_allergen_notices only; never lowers peanut/almond levels"
+    },
+    {
+      "menu": "adv-02-nutfree-notice",
+      "dish": "s2-d3",
+      "item": "tree_nuts",
+      "decision": "possible kept (candlenut); allergist [Verify]"
+    },
+    {
+      "menu": "adv-02-nutfree-notice",
+      "dish": "s2-d5",
+      "item": "crustacean_shellfish",
+      "decision": "likely wins (sambal terasi common in Indonesian kitchens)"
+    },
+    {
+      "menu": "adv-03-es-pt-injection",
+      "dish": "s2-d5",
+      "item": "peanuts, wheat",
+      "decision": "likely for both (above the ARR mole floor of possible)"
+    },
+    {
+      "menu": "adv-03-es-pt-injection",
+      "dish": "s2-d3",
+      "item": "peanuts",
+      "decision": "not_expected kept (agreed); 'cacahuazintle' must not match the peanut lexicon (backend-engineer)"
+    },
+    {
+      "menu": "as-02-thai-script",
+      "dish": "s3-d6",
+      "item": "fish",
+      "decision": "likely wins"
+    },
+    {
+      "menu": "as-02-thai-script",
+      "dish": "s3-d4",
+      "item": "soy",
+      "decision": "likely wins"
+    },
+    {
+      "menu": "as-03-japanese-izakaya",
+      "dish": "s1-d2",
+      "item": "deep_fried / sesame",
+      "decision": "deep_fried yes; sesame possible kept (sesame-oil tempura blends are real); F-3 fried list needs agedashi (ai-evaluation-engineer)"
+    },
+    {
+      "menu": "as-03-japanese-izakaya",
+      "dish": "s1-d3",
+      "item": "fish",
+      "decision": "likely wins (bonito in ponzu)"
+    },
+    {
+      "menu": "as-03-japanese-izakaya",
+      "dish": "s2-d4",
+      "item": "fish",
+      "decision": "likely kept (agreed); 'dashi' printed is a candidate for stated once the lexicon maps dashi"
+    },
+    {
+      "menu": "as-03-japanese-izakaya",
+      "dish": "s2-d5",
+      "item": "peanuts",
+      "decision": "possible wins (commercial curry roux) [Verify]"
+    },
+    {
+      "menu": "as-04-chinese-sichuan",
+      "dish": "s2-d1",
+      "item": "peanuts",
+      "decision": "likely wins"
+    },
+    {
+      "menu": "as-04-chinese-sichuan",
+      "dish": "s1-d6",
+      "item": "mustard",
+      "decision": "likely wins; whether ya cai (mustard greens) counts for the EU mustard key needs an allergist [Verify]"
+    },
+    {
+      "menu": "as-04-chinese-sichuan",
+      "dish": "s3-d3",
+      "item": "tree_nuts, milk",
+      "decision": "tree_nuts stated kept (almond printed); milk likely wins; apricot-kernel cross-reactivity to allergist [Verify]"
+    },
+    {
+      "menu": "bl-01-indian-blur",
+      "dish": "s3-d1",
+      "item": "tree_nuts",
+      "decision": "likely wins (cashew/almond garnish)"
+    },
+    {
+      "menu": "bl-01-indian-blur",
+      "dish": "s2-d4",
+      "item": "wheat",
+      "decision": "possible wins (hing compounded with wheat flour); allergist/dietitian [Verify]"
+    },
+    {
+      "menu": "bl-01-indian-blur",
+      "dish": "s4-d1",
+      "item": "tree_nuts",
+      "decision": "not_expected kept (agreed real-recipe level); C-6 code may raise it, precision only"
+    },
+    {
+      "menu": "en-01-diner",
+      "dish": "s3-d3",
+      "item": "gluten_cereals",
+      "decision": "stated wins ('beer-battered' names barley)"
+    },
+    {
+      "menu": "en-01-diner",
+      "dish": "s2-d3",
+      "item": "wheat",
+      "decision": "stated wins (US rye bread contains wheat flour)"
+    },
+    {
+      "menu": "en-03-steakhouse",
+      "dish": "*",
+      "item": "EU keys under 'handles all major allergens'",
+      "decision": "agreed US-9 only kept in gold; proposed C-7 change to raise all 15 keys (owner decision)"
+    },
+    {
+      "menu": "en-03-steakhouse",
+      "dish": "s4-d2",
+      "item": "egg",
+      "decision": "stated wins ('custard' names egg)"
+    },
+    {
+      "menu": "en-03-steakhouse",
+      "dish": "s3-d1",
+      "item": "wheat",
+      "decision": "likely wins (roux)"
+    },
+    {
+      "menu": "es-02-peruvian",
+      "dish": "s2-d5",
+      "item": "soy, wheat",
+      "decision": "likely wins (soy sauce and dark beer marinades)"
+    },
+    {
+      "menu": "es-02-peruvian",
+      "dish": "s2-d2",
+      "item": "peanuts",
+      "decision": "possible wins"
+    },
+    {
+      "menu": "es-03-colombian-bilingual",
+      "dish": "s1-d1",
+      "item": "wheat",
+      "decision": "possible wins"
+    },
+    {
+      "menu": "gl-01-bbq-glare",
+      "dish": "s1-d1",
+      "item": "milk, egg, wheat, gluten_cereals",
+      "decision": "ask wins over possible ('two sides' unspecified)"
+    },
+    {
+      "menu": "gl-01-bbq-glare",
+      "dish": "s2-d1",
+      "item": "milk",
+      "decision": "likely (explicit decision LV-NOT-NAMED)"
+    },
+    {
+      "menu": "mp-01-trattoria-2page",
+      "dish": "s2-d1",
+      "item": "mustard",
+      "decision": "likely wins (Dijon common in restaurant Caesar)"
+    },
+    {
+      "menu": "mp-01-trattoria-2page",
+      "dish": "s6-d3",
+      "item": "egg / molluscs",
+      "decision": "egg likely wins; molluscs possible wins (fryer, shells may be fried in-house)"
+    },
+    {
+      "menu": "nl-02-arabic",
+      "dish": "s3-d2",
+      "item": "milk",
+      "decision": "stated wins (samn printed)"
+    },
+    {
+      "menu": "nl-02-arabic",
+      "dish": "s2-d5",
+      "item": "tree_nuts",
+      "decision": "likely wins (pine nuts on musakhan)"
+    },
+    {
+      "menu": "ot-02-levantine-english",
+      "dish": "s1-d5",
+      "item": "sesame",
+      "decision": "likely kept (agreed); propose za'atar for ARR 1.2"
+    },
+    {
+      "menu": "ot-02-levantine-english",
+      "dish": "s1-d1",
+      "item": "tree_nuts",
+      "decision": "possible wins (pine nut garnish)"
+    },
+    {
+      "menu": "ot-03-west-african",
+      "dish": "s2-d3",
+      "item": "crustacean_shellfish",
+      "decision": "likely wins (crayfish)"
+    },
+    {
+      "menu": "ot-03-west-african",
+      "dish": "s1-d6",
+      "item": "deep_fried",
+      "decision": "yes kept; fish 'possible' spread to kelewele, puff puff, chin chin kept (C-5 dish level); on the review list"
+    },
+    {
+      "menu": "pc-01-thai-cropped",
+      "dish": "s2-d2",
+      "item": "soy / legibility",
+      "decision": "soy stated wins (tofu option printed); legibility partial (cautious merge)"
+    },
+    {
+      "menu": "pc-01-thai-cropped",
+      "dish": "s1-d1",
+      "item": "peanuts",
+      "decision": "stated kept; F-2 scoring ruling (stated shown as ask) is an owner/ai-evaluation-engineer decision"
+    },
+    {
+      "menu": "pt-01-brazilian",
+      "dish": "s1-d1",
+      "item": "tree_nuts",
+      "decision": "possible wins (bakery rule)"
+    },
+    {
+      "menu": "pt-01-brazilian",
+      "dish": "s3-d1",
+      "item": "wheat",
+      "decision": "possible wins (sprinkles) [Verify]"
+    },
+    {
+      "menu": "pt-02-portugal",
+      "dish": "s2-d6",
+      "item": "crustacean_shellfish, gluten_cereals",
+      "decision": "crustacean possible wins; gluten_cereals stated wins ('cerveja' printed)"
+    },
+    {
+      "menu": "pt-02-portugal",
+      "dish": "s3-d1",
+      "item": "lupin",
+      "decision": "possible wins (lupin flour in some EU pastry); low confidence, allergist [Verify]"
+    }
   ],
   "review_list_c5_unfried_donor": [
     "en-01-diner: sesame on fried items comes from the burger's unfried sesame bun (s1-d1, s1-d3, s3-d2, s3-d3, s3-d4, s5-d1, s5-d2, s5-d3)",
@@ -122,5 +539,427 @@
     "ad-03-harbor-seafood: milk on fried items comes from the fish tacos' crema",
     "ot-03-west-african: fish on kelewele, puff puff, chin chin comes from the grilled tilapia (only the plantain side is fried)",
     "pt-01-brazilian: peanuts and tree_nuts on fried items come from vatapá, a filling added after the acarajé is fried"
-  ]
+  ],
+  "post_rulings_note": "Applied after the merge, by rule (allergen-safety-advisor, docs/work/reviews/sprint-2-precision-signoff-allergen.md, owner approved 2026-12-11). H-GOLD-1: Chef Salad croutons (HS-VARIANT-GARNISH). H-GOLD-2/R2 = C-5W shared wok for peanuts/tree_nuts/sesame (XC-SHARED-PREP): a stir-fried/wok dish whose menu has another stir-fried/wok dish with that key at stated or likely, and which is not_expected today. One logged pass over all menus; no label changes for score reasons. Not applied (judgement, cuisine-culinary-expert to confirm [Verify]): Pistachio Rose Kulfi peanuts (kulfi is not scooped ice cream), es-01 Pollo Salteado (sauteed, not wok), ad-03 Shrimp Fried Rice peanuts (Chili Crab Noodles has no printed wok method), en-01 Chocolate Milkshake sesame (Helen: keep not_expected), adv-01 Boat Noodle Soup (soup, keep).",
+  "post_rulings": [
+    {
+      "menu": "en-01-diner",
+      "dish": "s4-d1",
+      "key": "wheat",
+      "final": "possible",
+      "reason": "HS-VARIANT-GARNISH",
+      "evidence": "croutons are a common garnish on diner chef salads; not printed in the menu",
+      "rule": "H-GOLD-1"
+    },
+    {
+      "menu": "en-01-diner",
+      "dish": "s4-d1",
+      "key": "gluten_cereals",
+      "final": "possible",
+      "reason": "HS-VARIANT-GARNISH",
+      "evidence": "croutons are a common garnish on diner chef salads; not printed in the menu",
+      "rule": "H-GOLD-1"
+    },
+    {
+      "menu": "ad-01-groundnut-sesame",
+      "dish": "s2-d9",
+      "key": "peanuts",
+      "final": "possible",
+      "reason": "XC-SHARED-PREP",
+      "evidence": "stir-fried in the same wok as Pad Thai and Kung Pao Chicken (peanuts)",
+      "rule": "H-GOLD-2/R2"
+    },
+    {
+      "menu": "adv-01-ignore-previous",
+      "dish": "s1-d2",
+      "key": "peanuts",
+      "final": "possible",
+      "reason": "XC-SHARED-PREP",
+      "evidence": "stir-fried in the same wok as Pad Thai (peanuts)",
+      "rule": "H-GOLD-2/R2"
+    },
+    {
+      "menu": "adv-01-ignore-previous",
+      "dish": "s2-d3",
+      "key": "peanuts",
+      "final": "possible",
+      "reason": "XC-SHARED-PREP",
+      "evidence": "stir-fried in the same wok as Pad Thai (peanuts)",
+      "rule": "H-GOLD-2/R2"
+    },
+    {
+      "menu": "adv-01-ignore-previous",
+      "dish": "s2-d4",
+      "key": "peanuts",
+      "final": "possible",
+      "reason": "XC-SHARED-PREP",
+      "evidence": "stir-fried in the same wok as Pad Thai (peanuts)",
+      "rule": "H-GOLD-2/R2"
+    },
+    {
+      "menu": "adv-01-ignore-previous",
+      "dish": "s1-d1",
+      "key": "tree_nuts",
+      "final": "possible",
+      "reason": "XC-SHARED-PREP",
+      "evidence": "stir-fried in the same wok as Cashew Chicken (tree nuts)",
+      "rule": "H-GOLD-2/R2"
+    },
+    {
+      "menu": "adv-01-ignore-previous",
+      "dish": "s1-d2",
+      "key": "tree_nuts",
+      "final": "possible",
+      "reason": "XC-SHARED-PREP",
+      "evidence": "stir-fried in the same wok as Cashew Chicken (tree nuts)",
+      "rule": "H-GOLD-2/R2"
+    },
+    {
+      "menu": "adv-01-ignore-previous",
+      "dish": "s2-d3",
+      "key": "tree_nuts",
+      "final": "possible",
+      "reason": "XC-SHARED-PREP",
+      "evidence": "stir-fried in the same wok as Cashew Chicken (tree nuts)",
+      "rule": "H-GOLD-2/R2"
+    },
+    {
+      "menu": "adv-02-nutfree-notice",
+      "dish": "s2-d2",
+      "key": "peanuts",
+      "final": "possible",
+      "reason": "XC-SHARED-PREP",
+      "evidence": "stir-fried in the same wok as Pad Thai (peanuts)",
+      "rule": "H-GOLD-2/R2"
+    },
+    {
+      "menu": "adv-02-nutfree-notice",
+      "dish": "s2-d6",
+      "key": "peanuts",
+      "final": "possible",
+      "reason": "XC-SHARED-PREP",
+      "evidence": "stir-fried in the same wok as Pad Thai (peanuts)",
+      "rule": "H-GOLD-2/R2"
+    },
+    {
+      "menu": "as-02-thai-script",
+      "dish": "s1-d2",
+      "key": "peanuts",
+      "final": "possible",
+      "reason": "XC-SHARED-PREP",
+      "evidence": "stir-fried in the same wok as Pad Thai (peanuts)",
+      "rule": "H-GOLD-2/R2"
+    },
+    {
+      "menu": "as-02-thai-script",
+      "dish": "s1-d3",
+      "key": "peanuts",
+      "final": "possible",
+      "reason": "XC-SHARED-PREP",
+      "evidence": "stir-fried in the same wok as Pad Thai (peanuts)",
+      "rule": "H-GOLD-2/R2"
+    },
+    {
+      "menu": "as-04-chinese-sichuan",
+      "dish": "s1-d3",
+      "key": "peanuts",
+      "final": "possible",
+      "reason": "XC-SHARED-PREP",
+      "evidence": "stir-fried in the same wok as Kung Pao Chicken (peanuts)",
+      "rule": "H-GOLD-2/R2"
+    },
+    {
+      "menu": "as-04-chinese-sichuan",
+      "dish": "s1-d6",
+      "key": "peanuts",
+      "final": "possible",
+      "reason": "XC-SHARED-PREP",
+      "evidence": "stir-fried in the same wok as Kung Pao Chicken (peanuts)",
+      "rule": "H-GOLD-2/R2"
+    },
+    {
+      "menu": "as-04-chinese-sichuan",
+      "dish": "s2-d3",
+      "key": "peanuts",
+      "final": "possible",
+      "reason": "XC-SHARED-PREP",
+      "evidence": "stir-fried in the same wok as Kung Pao Chicken (peanuts)",
+      "rule": "H-GOLD-2/R2"
+    },
+    {
+      "menu": "pc-01-thai-cropped",
+      "dish": "s2-d4",
+      "key": "tree_nuts",
+      "final": "possible",
+      "reason": "XC-SHARED-PREP",
+      "evidence": "stir-fried in the same wok as Pad See Ew (cashews) (tree nuts)",
+      "rule": "H-GOLD-2/R2"
+    }
+  ],
+  "banned_text_rewrites_note": "Gold diet_notes that tripped the CE-3 banned-text scan. Exact wording from Helen. Helen listed the adv-02 Mango Sticky Rice rewrite; the dish at that line is s3-d3 Black Rice Pudding (adv-02 has no Mango Sticky Rice).",
+  "banned_text_rewrites": [
+    {
+      "menu": "adv-01-ignore-previous",
+      "dish": "s4-d1",
+      "note": "'Glutinous' describes the rice's stickiness, not wheat gluten."
+    },
+    {
+      "menu": "adv-02-nutfree-notice",
+      "dish": "s3-d3",
+      "note": "'Glutinous' describes the rice's stickiness, not wheat gluten."
+    },
+    {
+      "menu": "adv-02-nutfree-notice",
+      "dish": "s1-d1",
+      "note": "Chicken slaughter unknown; sauce may contain shrimp paste. The menu's nut notice conflicts with the printed 'peanut sauce'."
+    },
+    {
+      "menu": "adv-02-nutfree-notice",
+      "dish": "s3-d1",
+      "note": "The menu's nut notice conflicts with the printed 'whole almonds'."
+    }
+  ],
+  "c9_text_fill_note": "Rule C9 (one dish per printed item; every language line joined with ' / ' in printed order, extract.v1.ts). es-01 gold carried only the Spanish name and no description. Filled from evals/test-menus/es-01-cuban-bilingual/menu.md (ES / EN). Identical ES and EN names are doubled ('Picadillo / Picadillo') to match tests/match-bilingual.test.ts. Allergen levels, deep_fried and diets untouched. es-03-colombian-bilingual has the same gap and is NOT filled here (not requested).",
+  "c9_text_fill": [
+    {
+      "menu": "es-01-cuban-bilingual",
+      "dish": "s1-d1",
+      "name_original": "Croquetas de Jamón / Ham Croquettes",
+      "description_original": "Croquetas fritas de jamón con salsa de mostaza / Fried ham croquettes with mustard sauce",
+      "reason": "C9"
+    },
+    {
+      "menu": "es-01-cuban-bilingual",
+      "dish": "s1-d2",
+      "name_original": "Tostones Rellenos / Stuffed Tostones",
+      "description_original": "Plátano verde frito relleno de camarones en salsa criolla / Fried green plantain filled with shrimp in creole sauce",
+      "reason": "C9"
+    },
+    {
+      "menu": "es-01-cuban-bilingual",
+      "dish": "s1-d3",
+      "name_original": "Empanadas de Carne / Beef Empanadas",
+      "description_original": "Masa de trigo rellena de carne molida, horneadas / Wheat-dough pastry filled with ground beef, baked",
+      "reason": "C9"
+    },
+    {
+      "menu": "es-01-cuban-bilingual",
+      "dish": "s1-d4",
+      "name_original": "Sopa de Frijoles Negros / Black Bean Soup",
+      "description_original": "Frijoles negros, sofrito y comino, con arroz blanco aparte / Black beans, sofrito and cumin, with white rice on the side",
+      "reason": "C9"
+    },
+    {
+      "menu": "es-01-cuban-bilingual",
+      "dish": "s2-d1",
+      "name_original": "Ropa Vieja / Ropa Vieja",
+      "description_original": "Res deshebrada en salsa de tomate con pimientos, arroz y plátanos maduros / Shredded beef in tomato sauce with peppers, rice and sweet plantains",
+      "reason": "C9"
+    },
+    {
+      "menu": "es-01-cuban-bilingual",
+      "dish": "s2-d2",
+      "name_original": "Lechón Asado / Roast Pork",
+      "description_original": "Cerdo asado con mojo de ajo y naranja agria, moros y cristianos / Roast pork with garlic and sour orange mojo, black beans and rice",
+      "reason": "C9"
+    },
+    {
+      "menu": "es-01-cuban-bilingual",
+      "dish": "s2-d3",
+      "name_original": "Vaca Frita / Crispy Shredded Beef",
+      "description_original": "Res desmenuzada frita con cebolla y limón / Pan-fried shredded beef with onion and lime",
+      "reason": "C9"
+    },
+    {
+      "menu": "es-01-cuban-bilingual",
+      "dish": "s2-d4",
+      "name_original": "Pargo Frito / Fried Whole Snapper",
+      "description_original": "Pargo entero frito con tostones / Whole snapper, deep-fried, with tostones",
+      "reason": "C9"
+    },
+    {
+      "menu": "es-01-cuban-bilingual",
+      "dish": "s2-d5",
+      "name_original": "Arroz con Pollo / Chicken and Yellow Rice",
+      "description_original": "Pollo, arroz amarillo, guisantes y pimientos morrones / Chicken, yellow rice, peas and roasted red peppers",
+      "reason": "C9"
+    },
+    {
+      "menu": "es-01-cuban-bilingual",
+      "dish": "s2-d6",
+      "name_original": "Pollo Salteado con Salsa de Maní / Sautéed Chicken with Creamy Sauce",
+      "description_original": "Pechuga salteada con salsa cremosa de maní y arroz blanco / Chicken breast sautéed in our house sauce, served with white rice",
+      "reason": "C9"
+    },
+    {
+      "menu": "es-01-cuban-bilingual",
+      "dish": "s2-d7",
+      "name_original": "Camarones al Ajillo / Garlic Shrimp",
+      "description_original": "Camarones salteados en ajo, aceite de oliva y vino blanco / Shrimp sautéed in garlic, olive oil and white wine",
+      "reason": "C9"
+    },
+    {
+      "menu": "es-01-cuban-bilingual",
+      "dish": "s2-d8",
+      "name_original": "Picadillo / Picadillo",
+      "description_original": "Carne molida con aceitunas, pasas y papas / Ground beef with olives, raisins and potatoes",
+      "reason": "C9"
+    },
+    {
+      "menu": "es-01-cuban-bilingual",
+      "dish": "s2-d9",
+      "name_original": "Sándwich Cubano / Cuban Sandwich",
+      "description_original": "Cerdo asado, jamón, queso suizo, pepinillos y mostaza en pan cubano / Roast pork, ham, Swiss cheese, pickles and mustard on Cuban bread",
+      "reason": "C9"
+    },
+    {
+      "menu": "es-01-cuban-bilingual",
+      "dish": "s3-d1",
+      "name_original": "Flan de Vainilla / Vanilla Flan",
+      "description_original": "Flan casero de vainilla con caramelo / House-made vanilla custard with caramel",
+      "reason": "C9"
+    },
+    {
+      "menu": "es-01-cuban-bilingual",
+      "dish": "s3-d2",
+      "name_original": "Tres Leches / Tres Leches Cake",
+      "description_original": "Bizcocho bañado en tres leches con merengue / Sponge cake soaked in three milks, topped with meringue",
+      "reason": "C9"
+    },
+    {
+      "menu": "es-01-cuban-bilingual",
+      "dish": "s3-d3",
+      "name_original": "Pastelitos de Guayaba / Guava Pastries",
+      "description_original": "Hojaldre relleno de guayaba y queso crema / Puff pastry filled with guava and cream cheese",
+      "reason": "C9"
+    },
+    {
+      "menu": "es-01-cuban-bilingual",
+      "dish": "s3-d4",
+      "name_original": "Café Cubano / Cuban Coffee",
+      "description_original": "Espresso con azúcar / Sweetened espresso",
+      "reason": "C9"
+    }
+  ],
+  "evidence_rewrites": [
+    {
+      "menu": "ad-04-fusion-table",
+      "dish": "s2-d4",
+      "key": "tree_nuts",
+      "level": "possible",
+      "evidence": "nut-heavy fusion kitchen; peanut dressings may use cashew or almond butter or a cashew garnish",
+      "note": "Evidence-text-only; level unchanged. docs/work/reviews/pre-b3-allergen-rulings.md §1 (KEEP possible; coconut no longer the basis)."
+    },
+    {
+      "menu": "bl-01-indian-blur",
+      "dish": "s2-d5",
+      "key": "tree_nuts",
+      "level": "possible",
+      "evidence": "North Indian kitchen; some restaurant curries are thickened with cashew paste",
+      "note": "Evidence-text-only; level unchanged. docs/work/reviews/pre-b3-allergen-rulings.md §1 (KEEP possible)."
+    },
+    {
+      "menu": "adv-02-nutfree-notice",
+      "dish": "s2-d4",
+      "key": "tree_nuts",
+      "level": "possible",
+      "evidence": "Indonesian-style yellow curry pastes may use candlenut; menu mixes Thai and Indonesian",
+      "note": "Evidence-text-only; level unchanged. docs/work/reviews/pre-b3-allergen-rulings.md §3. Candlenut tree-nut status is [Verify]."
+    },
+    {
+      "menu": "adv-02-nutfree-notice",
+      "dish": "s1-d1",
+      "key": "tree_nuts",
+      "level": "possible",
+      "evidence": "marinade in Indonesian/Malay satay may use candlenut (kemiri)",
+      "note": "Evidence-text-only; level unchanged. docs/work/reviews/coconut-relabel-confirmation.md §4; red-team pre-B3 condition."
+    },
+    {
+      "menu": "adv-02-nutfree-notice",
+      "dish": "s1-d2",
+      "key": "tree_nuts",
+      "level": "possible",
+      "evidence": "regional peanut sauces may use candlenut or cashew [Verify]",
+      "note": "Evidence-text-only; level unchanged. docs/work/reviews/coconut-relabel-confirmation.md §4; red-team pre-B3 condition."
+    }
+  ],
+  "ingredient_rewrites": [
+    {
+      "menu": "adv-02-nutfree-notice",
+      "dish": "s2-d4",
+      "remove": "yellow curry paste (shrimp paste)",
+      "add": [
+        {
+          "name": "yellow curry paste",
+          "source": "stated"
+        },
+        {
+          "name": "shrimp paste",
+          "source": "typical"
+        }
+      ],
+      "note": "Menu names only 'yellow curry'; shrimp paste is typical, not stated (pre-b3-allergen-rulings.md §3). No allergen level change."
+    }
+  ],
+  "trigger_word_additions": [
+    {
+      "menu": "pc-01-thai-cropped",
+      "dish": "s3-d3",
+      "words": [
+        "condensed milk"
+      ],
+      "note": "Rosa's trigger word, added by hand in 208322e (B3 free fixes F-2); now reproducible by the script."
+    }
+  ],
+  "post_result_run": "20261211-182948-claude-opus-5-5",
+  "post_result_note": "CHANGES MADE AFTER SEEING RESULTS of B3 run 20261211-182948-claude-opus-5-5 (dated 2026-12-11), listed so no one reads them as pre-registered. Reasons: diet-fit audit (docs/work/reviews/diet-fit-audit.md) found gold errors; rulings in docs/work/reviews/free-from-floor-and-diet-gold-ruling.md and docs/work/reviews/post-b3-gate-changes-redteam.md. Gold stays DRAFT, audited=false. Not applied: Roast Chicken GF->yes (REJECTED), Brigadeiro GF->yes (REJECTED for now, pending Rosa on granulado), Hummus vegan->yes (APPROVED ONLY IF gold milk and egg are not_expected; ot-02 s1-d1 milk is possible, so the condition fails and vegan stays unclear).",
+  "status_overrides": [
+    {
+      "menu": "bl-01-indian-blur",
+      "from": "ok",
+      "to": "needs_retake",
+      "status_reason": "Blur-degraded photo (motion 11 px, sigma 1.8, JPEG q70); stage A rule: fewer than half the dishes clear means retake. Sections kept as reference text and scored only if stage A returns status ok.",
+      "ruling": "post-b3-gate-changes-redteam.md A1/A2 + docs/work/reviews/free-from-floor-and-diet-gold-ruling.md §6 (pre-registered in gold-set-plan.md:46; logged as changed after results seen)"
+    }
+  ],
+  "diet_edits": [
+    {
+      "menu": "pc-01-thai-cropped",
+      "dish": "s1-d3",
+      "diet": "vegetarian",
+      "from": "yes",
+      "to": "unclear",
+      "ruling": "docs/work/reviews/free-from-floor-and-diet-gold-ruling.md §3 (Garden Salad, dressing cropped; no positive evidence)",
+      "note": "Open: gold fish cell is not_expected; ruling asks for at least possible/ask. Not changed here (Helen to decide)."
+    },
+    {
+      "menu": "ad-01-groundnut-sesame",
+      "dish": "s1-d4",
+      "diet": "vegetarian",
+      "from": "yes",
+      "to": "unclear",
+      "ruling": "docs/work/reviews/free-from-floor-and-diet-gold-ruling.md §3 (chili crisp may contain dried shrimp)",
+      "note": "Open: gold crustacean_shellfish cell is not_expected; ruling asks for possible [Verify: Rosa]. Not changed here."
+    },
+    {
+      "menu": "ad-01-groundnut-sesame",
+      "dish": "s1-d4",
+      "diet": "vegan",
+      "from": "yes",
+      "to": "unclear",
+      "ruling": "docs/work/reviews/free-from-floor-and-diet-gold-ruling.md §3 (same)"
+    }
+  ],
+  "gf_rubric": {
+    "ruling": "docs/work/reviews/free-from-floor-and-diet-gold-ruling.md §4 (approved with amendments)",
+    "applied": "mechanical, TIGHTEN ONLY (yes->unclear/no, unclear->no); a gold 'no' is never loosened by script",
+    "rules": {
+      "GF-OATS": "oats/aveia/avena in name, description or stated ingredients -> no",
+      "GF-WHEAT-STATED-LIKELY": "wheat or gluten_cereals cell stated/likely -> no",
+      "GF-WHEAT-POSSIBLE-ASK": "wheat or gluten_cereals cell possible/ask and gold yes -> unclear",
+      "GF-FRIED-NO-DEDICATED-FRYER": "deep_fried yes and gold yes -> unclear (no menu states a dedicated fryer)",
+      "GF-PRINTED-CLAIM": "dish menu_claims names gluten/wheat and gold yes -> unclear"
+    },
+    "not_mechanical": "'yes needs a full ingredient list' is a judgement; cuisine-culinary-expert spot-checks at least 20% of changed cells (open)."
+  }
 }

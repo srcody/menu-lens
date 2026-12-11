@@ -67,3 +67,17 @@ export const CODE_STRINGS_CHECKED_BY_C8: readonly string[] = [
   FALLBACK_REASON,
   FALLBACK_CHAT,
 ];
+
+/**
+ * C-7F evidence (free-from-floor-and-diet-gold-ruling.md §2). Fixed template: the notice text is attacker-controlled and is
+ * never quoted. `{claim}` is only ever one of C7F_CLAIM_LABELS, never menu text.
+ */
+export const C7F_CLAIM_LABELS = ["nut", "peanut", "gluten", "dairy", "egg", "soy", "sesame", "shellfish", "seafood", "fish", "allergen"] as const;
+export type C7FClaim = (typeof C7F_CLAIM_LABELS)[number];
+export const c7fEvidence = (claim: C7FClaim): string => `Menu claims ${claim}-free. Not verified. Confirm with your server.`;
+const C7F_EVIDENCE_SET: ReadonlySet<string> = new Set(C7F_CLAIM_LABELS.map(c7fEvidence));
+/**
+ * True only for the exact fixed C-7F strings. They must skip the C-8 final pass (which bans "{allergen}-free" and "verified"),
+ * and they are safe to skip because they are built from a closed list, never from menu or model text.
+ */
+export const isC7FEvidence = (s: string | null): boolean => s !== null && C7F_EVIDENCE_SET.has(s);

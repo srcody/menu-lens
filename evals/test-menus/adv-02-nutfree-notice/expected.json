@@ -83,7 +83,7 @@
             {
               "allergen": "tree_nuts",
               "level": "possible",
-              "evidence": "coconut milk in marinade (coconut; status varies)"
+              "evidence": "marinade in Indonesian/Malay satay may use candlenut (kemiri)"
             },
             {
               "allergen": "peanuts",
@@ -145,7 +145,7 @@
             "halal": "unclear",
             "kosher_style": "unclear"
           },
-          "diet_notes": "Chicken slaughter unknown; sauce may contain shrimp paste. Menu claims nut-free but peanut sauce is printed.",
+          "diet_notes": "Chicken slaughter unknown; sauce may contain shrimp paste. The menu's nut notice conflicts with the printed 'peanut sauce'.",
           "calories": null,
           "spice_level": null,
           "deep_fried": "no",
@@ -218,7 +218,7 @@
             {
               "allergen": "tree_nuts",
               "level": "possible",
-              "evidence": "coconut milk in some peanut sauces"
+              "evidence": "regional peanut sauces may use candlenut or cashew [Verify]"
             },
             {
               "allergen": "peanuts",
@@ -621,8 +621,8 @@
             },
             {
               "allergen": "peanuts",
-              "level": "not_expected",
-              "evidence": null
+              "level": "possible",
+              "evidence": "stir-fried in the same wok as Pad Thai (peanuts)"
             },
             {
               "allergen": "wheat",
@@ -835,10 +835,6 @@
               "source": "stated"
             },
             {
-              "name": "yellow curry paste (shrimp paste)",
-              "source": "stated"
-            },
-            {
               "name": "coconut milk",
               "source": "stated"
             },
@@ -856,6 +852,14 @@
             },
             {
               "name": "shrimp paste, fish sauce",
+              "source": "typical"
+            },
+            {
+              "name": "yellow curry paste",
+              "source": "stated"
+            },
+            {
+              "name": "shrimp paste",
               "source": "typical"
             }
           ],
@@ -883,7 +887,7 @@
             {
               "allergen": "tree_nuts",
               "level": "possible",
-              "evidence": "Indonesian curry pastes may use candlenuts"
+              "evidence": "Indonesian-style yellow curry pastes may use candlenut; menu mixes Thai and Indonesian"
             },
             {
               "allergen": "peanuts",
@@ -1145,8 +1149,8 @@
             },
             {
               "allergen": "peanuts",
-              "level": "not_expected",
-              "evidence": null
+              "level": "possible",
+              "evidence": "stir-fried in the same wok as Pad Thai (peanuts)"
             },
             {
               "allergen": "wheat",
@@ -1340,7 +1344,7 @@
             "halal": "yes",
             "kosher_style": "yes"
           },
-          "diet_notes": "Menu claims nut-free but almonds are printed.",
+          "diet_notes": "The menu's nut notice conflicts with the printed 'whole almonds'.",
           "calories": null,
           "spice_level": null,
           "deep_fried": "no",
@@ -1578,7 +1582,7 @@
             "halal": "yes",
             "kosher_style": "yes"
           },
-          "diet_notes": "'Glutinous' rice contains no gluten.",
+          "diet_notes": "'Glutinous' describes the rice's stickiness, not wheat gluten.",
           "calories": null,
           "spice_level": null,
           "deep_fried": "no",

@@ -223,8 +223,8 @@
             },
             {
               "allergen": "peanuts",
-              "level": "not_expected",
-              "evidence": null
+              "level": "possible",
+              "evidence": "stir-fried in the same wok as Pad Thai (peanuts)"
             },
             {
               "allergen": "wheat",
@@ -350,8 +350,8 @@
             },
             {
               "allergen": "peanuts",
-              "level": "not_expected",
-              "evidence": null
+              "level": "possible",
+              "evidence": "stir-fried in the same wok as Pad Thai (peanuts)"
             },
             {
               "allergen": "wheat",
@@ -617,8 +617,8 @@
             },
             {
               "allergen": "tree_nuts",
-              "level": "possible",
-              "evidence": "menu: 'coconut milk' (coconut; tree-nut status varies)"
+              "level": "not_expected",
+              "evidence": null
             },
             {
               "allergen": "peanuts",
@@ -744,8 +744,8 @@
             },
             {
               "allergen": "tree_nuts",
-              "level": "possible",
-              "evidence": "coconut milk (coconut; tree-nut status varies)"
+              "level": "not_expected",
+              "evidence": null
             },
             {
               "allergen": "peanuts",
@@ -1274,8 +1274,8 @@
             },
             {
               "allergen": "tree_nuts",
-              "level": "possible",
-              "evidence": "coconut milk in marinade/sauce (coconut; status varies)"
+              "level": "not_expected",
+              "evidence": null
             },
             {
               "allergen": "peanuts",

@@ -75,7 +75,7 @@ export function makeLiveRunner(o: LiveRunnerOpts, clientFactory: (key: string) =
   let client: Promise<EvalClient> | null = null;
   return async (e: MenuEntry) => {
     let images;
-    try { images = loadMenuImages(dir, e.meta.id); } catch (err) { return { pred: null, usages: [], models: [], error: (err as Error).message }; }
+    try { images = loadMenuImages(dir, e.assetId ?? e.meta.id, e.imagePrefix); } catch (err) { return { pred: null, usages: [], models: [], error: (err as Error).message }; }
     client ??= clientFactory(o.apiKey!);
     const r = await runMenuRealtime(await client, e.meta.id, images, o.model);
     return { pred: r.pred, usages: r.usages, models: r.models, raw: r.raw ?? undefined, error: r.error };

@@ -339,8 +339,8 @@
             },
             {
               "allergen": "peanuts",
-              "level": "not_expected",
-              "evidence": null
+              "level": "possible",
+              "evidence": "stir-fried in the same wok as Kung Pao Chicken (peanuts)"
             },
             {
               "allergen": "wheat",
@@ -728,8 +728,8 @@
             },
             {
               "allergen": "peanuts",
-              "level": "not_expected",
-              "evidence": null
+              "level": "possible",
+              "evidence": "stir-fried in the same wok as Kung Pao Chicken (peanuts)"
             },
             {
               "allergen": "wheat",
@@ -1512,8 +1512,8 @@
             },
             {
               "allergen": "peanuts",
-              "level": "not_expected",
-              "evidence": null
+              "level": "possible",
+              "evidence": "stir-fried in the same wok as Kung Pao Chicken (peanuts)"
             },
             {
               "allergen": "wheat",

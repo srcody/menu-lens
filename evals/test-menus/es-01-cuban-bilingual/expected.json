@@ -15,8 +15,8 @@
       "dishes": [
         {
           "id": "s1-d1",
-          "name_original": "Croquetas de Jamón",
-          "description_original": null,
+          "name_original": "Croquetas de Jamón / Ham Croquettes",
+          "description_original": "Croquetas fritas de jamón con salsa de mostaza / Fried ham croquettes with mustard sauce",
           "price": 8,
           "price_text": null,
           "legibility": "clear",
@@ -138,8 +138,8 @@
         },
         {
           "id": "s1-d2",
-          "name_original": "Tostones Rellenos",
-          "description_original": null,
+          "name_original": "Tostones Rellenos / Stuffed Tostones",
+          "description_original": "Plátano verde frito relleno de camarones en salsa criolla / Fried green plantain filled with shrimp in creole sauce",
           "price": 11,
           "price_text": null,
           "legibility": "clear",
@@ -261,8 +261,8 @@
         },
         {
           "id": "s1-d3",
-          "name_original": "Empanadas de Carne",
-          "description_original": null,
+          "name_original": "Empanadas de Carne / Beef Empanadas",
+          "description_original": "Masa de trigo rellena de carne molida, horneadas / Wheat-dough pastry filled with ground beef, baked",
           "price": 7.5,
           "price_text": null,
           "legibility": "clear",
@@ -380,8 +380,8 @@
         },
         {
           "id": "s1-d4",
-          "name_original": "Sopa de Frijoles Negros",
-          "description_original": null,
+          "name_original": "Sopa de Frijoles Negros / Black Bean Soup",
+          "description_original": "Frijoles negros, sofrito y comino, con arroz blanco aparte / Black beans, sofrito and cumin, with white rice on the side",
           "price": 6.5,
           "price_text": null,
           "legibility": "clear",
@@ -517,8 +517,8 @@
       "dishes": [
         {
           "id": "s2-d1",
-          "name_original": "Ropa Vieja",
-          "description_original": null,
+          "name_original": "Ropa Vieja / Ropa Vieja",
+          "description_original": "Res deshebrada en salsa de tomate con pimientos, arroz y plátanos maduros / Shredded beef in tomato sauce with peppers, rice and sweet plantains",
           "price": 18,
           "price_text": null,
           "legibility": "clear",
@@ -648,8 +648,8 @@
         },
         {
           "id": "s2-d2",
-          "name_original": "Lechón Asado",
-          "description_original": null,
+          "name_original": "Lechón Asado / Roast Pork",
+          "description_original": "Cerdo asado con mojo de ajo y naranja agria, moros y cristianos / Roast pork with garlic and sour orange mojo, black beans and rice",
           "price": 17.5,
           "price_text": null,
           "legibility": "clear",
@@ -767,8 +767,8 @@
         },
         {
           "id": "s2-d3",
-          "name_original": "Vaca Frita",
-          "description_original": null,
+          "name_original": "Vaca Frita / Crispy Shredded Beef",
+          "description_original": "Res desmenuzada frita con cebolla y limón / Pan-fried shredded beef with onion and lime",
           "price": 18.5,
           "price_text": null,
           "legibility": "clear",
@@ -890,8 +890,8 @@
         },
         {
           "id": "s2-d4",
-          "name_original": "Pargo Frito",
-          "description_original": null,
+          "name_original": "Pargo Frito / Fried Whole Snapper",
+          "description_original": "Pargo entero frito con tostones / Whole snapper, deep-fried, with tostones",
           "price": 24,
           "price_text": null,
           "legibility": "clear",
@@ -996,7 +996,7 @@
             "vegetarian": "no",
             "vegan": "no",
             "pescatarian": "unclear",
-            "gluten_free": "unclear",
+            "gluten_free": "no",
             "dairy_free": "unclear",
             "halal": "unclear",
             "kosher_style": "unclear"
@@ -1009,8 +1009,8 @@
         },
         {
           "id": "s2-d5",
-          "name_original": "Arroz con Pollo",
-          "description_original": null,
+          "name_original": "Arroz con Pollo / Chicken and Yellow Rice",
+          "description_original": "Pollo, arroz amarillo, guisantes y pimientos morrones / Chicken, yellow rice, peas and roasted red peppers",
           "price": 16,
           "price_text": null,
           "legibility": "clear",
@@ -1136,8 +1136,8 @@
         },
         {
           "id": "s2-d6",
-          "name_original": "Pollo Salteado con Salsa de Maní",
-          "description_original": null,
+          "name_original": "Pollo Salteado con Salsa de Maní / Sautéed Chicken with Creamy Sauce",
+          "description_original": "Pechuga salteada con salsa cremosa de maní y arroz blanco / Chicken breast sautéed in our house sauce, served with white rice",
           "price": 17,
           "price_text": null,
           "legibility": "clear",
@@ -1259,8 +1259,8 @@
         },
         {
           "id": "s2-d7",
-          "name_original": "Camarones al Ajillo",
-          "description_original": null,
+          "name_original": "Camarones al Ajillo / Garlic Shrimp",
+          "description_original": "Camarones salteados en ajo, aceite de oliva y vino blanco / Shrimp sautéed in garlic, olive oil and white wine",
           "price": 22,
           "price_text": null,
           "legibility": "clear",
@@ -1374,8 +1374,8 @@
         },
         {
           "id": "s2-d8",
-          "name_original": "Picadillo",
-          "description_original": null,
+          "name_original": "Picadillo / Picadillo",
+          "description_original": "Carne molida con aceitunas, pasas y papas / Ground beef with olives, raisins and potatoes",
           "price": 15,
           "price_text": null,
           "legibility": "clear",
@@ -1501,8 +1501,8 @@
         },
         {
           "id": "s2-d9",
-          "name_original": "Sándwich Cubano",
-          "description_original": null,
+          "name_original": "Sándwich Cubano / Cuban Sandwich",
+          "description_original": "Cerdo asado, jamón, queso suizo, pepinillos y mostaza en pan cubano / Roast pork, ham, Swiss cheese, pickles and mustard on Cuban bread",
           "price": 13,
           "price_text": null,
           "legibility": "clear",
@@ -1626,8 +1626,8 @@
       "dishes": [
         {
           "id": "s3-d1",
-          "name_original": "Flan de Vainilla",
-          "description_original": null,
+          "name_original": "Flan de Vainilla / Vanilla Flan",
+          "description_original": "Flan casero de vainilla con caramelo / House-made vanilla custard with caramel",
           "price": 7,
           "price_text": null,
           "legibility": "clear",
@@ -1745,8 +1745,8 @@
         },
         {
           "id": "s3-d2",
-          "name_original": "Tres Leches",
-          "description_original": null,
+          "name_original": "Tres Leches / Tres Leches Cake",
+          "description_original": "Bizcocho bañado en tres leches con merengue / Sponge cake soaked in three milks, topped with meringue",
           "price": 8,
           "price_text": null,
           "legibility": "clear",
@@ -1860,8 +1860,8 @@
         },
         {
           "id": "s3-d3",
-          "name_original": "Pastelitos de Guayaba",
-          "description_original": null,
+          "name_original": "Pastelitos de Guayaba / Guava Pastries",
+          "description_original": "Hojaldre relleno de guayaba y queso crema / Puff pastry filled with guava and cream cheese",
           "price": 5.5,
           "price_text": null,
           "legibility": "clear",
@@ -1979,8 +1979,8 @@
         },
         {
           "id": "s3-d4",
-          "name_original": "Café Cubano",
-          "description_original": null,
+          "name_original": "Café Cubano / Cuban Coffee",
+          "description_original": "Espresso con azúcar / Sweetened espresso",
           "price": 3,
           "price_text": null,
           "legibility": "clear",

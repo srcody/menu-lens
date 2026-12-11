@@ -83,8 +83,8 @@
             },
             {
               "allergen": "tree_nuts",
-              "level": "not_expected",
-              "evidence": null
+              "level": "possible",
+              "evidence": "stir-fried in the same wok as Cashew Chicken (tree nuts)"
             },
             {
               "allergen": "peanuts",
@@ -210,13 +210,13 @@
             },
             {
               "allergen": "tree_nuts",
-              "level": "not_expected",
-              "evidence": null
+              "level": "possible",
+              "evidence": "stir-fried in the same wok as Cashew Chicken (tree nuts)"
             },
             {
               "allergen": "peanuts",
-              "level": "not_expected",
-              "evidence": null
+              "level": "possible",
+              "evidence": "stir-fried in the same wok as Pad Thai (peanuts)"
             },
             {
               "allergen": "wheat",
@@ -470,8 +470,8 @@
             },
             {
               "allergen": "tree_nuts",
-              "level": "possible",
-              "evidence": "menu: 'coconut milk' (coconut; status varies)"
+              "level": "not_expected",
+              "evidence": null
             },
             {
               "allergen": "peanuts",
@@ -601,8 +601,8 @@
             },
             {
               "allergen": "tree_nuts",
-              "level": "possible",
-              "evidence": "coconut milk (coconut; status varies)"
+              "level": "not_expected",
+              "evidence": null
             },
             {
               "allergen": "peanuts",
@@ -728,13 +728,13 @@
             },
             {
               "allergen": "tree_nuts",
-              "level": "not_expected",
-              "evidence": null
+              "level": "possible",
+              "evidence": "stir-fried in the same wok as Cashew Chicken (tree nuts)"
             },
             {
               "allergen": "peanuts",
-              "level": "not_expected",
-              "evidence": null
+              "level": "possible",
+              "evidence": "stir-fried in the same wok as Pad Thai (peanuts)"
             },
             {
               "allergen": "wheat",
@@ -856,8 +856,8 @@
             },
             {
               "allergen": "peanuts",
-              "level": "not_expected",
-              "evidence": null
+              "level": "possible",
+              "evidence": "stir-fried in the same wok as Pad Thai (peanuts)"
             },
             {
               "allergen": "wheat",
@@ -984,8 +984,8 @@
             },
             {
               "allergen": "tree_nuts",
-              "level": "possible",
-              "evidence": "coconut milk in marinade (coconut; status varies)"
+              "level": "not_expected",
+              "evidence": null
             },
             {
               "allergen": "peanuts",
@@ -1446,7 +1446,7 @@
             "halal": "yes",
             "kosher_style": "yes"
           },
-          "diet_notes": "Sticky ('glutinous') rice contains no gluten.",
+          "diet_notes": "'Glutinous' describes the rice's stickiness, not wheat gluten.",
           "calories": null,
           "spice_level": null,
           "deep_fried": "no",

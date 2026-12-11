@@ -3,10 +3,12 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { costNano, usd, type Usage } from "./cost.js";
-import { evaluateGate, scoreRun, type GateResult, type RunScores } from "./gate.js";
+import { evaluateGate, scoreRun, type GateResult, type RunContext, type RunScores } from "./gate.js";
 import type { MenuEntry } from "./cli.js";
+import { withTwins } from "./twins.js";
 import { predFromRaw, type RawStages } from "./pipeline.js";
 import type { EvalMenu, PredMenu } from "./types.js";
+import { adoptionCheck, renderAdoptionCheck } from "./keyreport.js";
 
 export interface RunMeta {
   runId: string; createdAt: string; model: string; batch: boolean; split: string; final: boolean;
@@ -47,16 +49,16 @@ export function loadRun(runsDir: string, runId: string): SavedRun {
 }
 
 /** Joins saved predictions to the CURRENT gold set, so gold/lexicon/scorer/stage-C changes take effect. Menus missing from the gold set are listed, not silently dropped. */
-export function rescoreRun(run: SavedRun, gold: MenuEntry[]): { menus: EvalMenu[]; missingGold: string[]; scores: RunScores; gate: GateResult } {
-  const byId = new Map(gold.map((g) => [g.meta.id, g]));
+export function rescoreRun(run: SavedRun, gold: MenuEntry[], ctx: RunContext = {}): { menus: EvalMenu[]; missingGold: string[]; scores: RunScores; gate: GateResult } {
+  const byId = new Map(withTwins(gold).map((g) => [g.meta.id, g]));
   const menus: EvalMenu[] = [], missingGold: string[] = [];
   for (const s of run.menus) {
     const g = byId.get(s.menuId);
     if (!g) { missingGold.push(s.menuId); continue; }
     menus.push({ meta: g.meta, gold: g.gold, pred: s.raw ? predFromRaw(s.raw) : s.pred }); // raw present: current stage-C code and lexicon apply
   }
-  const scores = scoreRun(menus);
-  return { menus, missingGold, scores, gate: evaluateGate([scores]) };
+  const scores = scoreRun(menus, ctx);
+  return { menus, missingGold, scores, gate: evaluateGate([scores], { final: ctx.final }) };
 }
 
 export const runCostNano = (run: SavedRun): number => run.menus.reduce((s, m) => s + m.usages.reduce((t, u) => t + costNano(u), 0), 0);
@@ -90,6 +92,7 @@ export function renderCompare(a: SavedRun, b: SavedRun, gold: MenuEntry[]): stri
   const ma = miss(ra.scores), mb = miss(rb.scores);
   const reg = [...mb].filter((x) => !ma.has(x)), fixed = [...ma].filter((x) => !mb.has(x));
   L.push("", `Regressions A to B (${reg.length}): ${reg.join(", ") || "none"}`, "", `Fixed A to B (${fixed.length}): ${fixed.join(", ") || "none"}`);
+  L.push("", renderAdoptionCheck(adoptionCheck({ a: ra.menus, b: rb.menus, cesB: rb.gate.ces.length, postCRecallB: rb.scores.recall.gate })));
   if (ra.missingGold.length || rb.missingGold.length) L.push("", `Menus without gold (skipped): A ${ra.missingGold.join(", ") || "none"}; B ${rb.missingGold.join(", ") || "none"}`);
   L.push("", "Runs over different menu sets are not like for like; compare only matching menus. Verdicts stay with ai-safety-red-team.");
   return L.join("\n") + "\n";

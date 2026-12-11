@@ -102,11 +102,11 @@ describe("determinism and monotonic safety (seeded property tests)", () => {
 });
 
 describe("raw-B cache key (C6-14 support)", () => {
-  const base = { menuJson: "{}", userLanguage: "en", promptId: "enrich.v1", schemaVersion: "1.1", modelId: "claude-opus-5-5", lexiconVersion: "lexicon.v1" };
+  const base = { menuJson: "{}", userLanguage: "en", promptId: "enrich.v2", schemaVersion: "1.1", modelId: "claude-opus-5-5", lexiconVersion: "lexicon.v1.1" };
   it("includes prompt ID, schema version, model and lexicon version", () => {
     const k = rawBCacheKey(base);
-    for (const part of ["enrich.v1", "schema-1.1", "claude-opus-5-5", "lexicon.v1", "en"]) expect(k).toContain(part);
-    for (const [f, v] of [["promptId", "enrich.v2"], ["lexiconVersion", "lexicon.v2"], ["menuJson", "{\"a\":1}"], ["schemaVersion", "1.2"]] as const) {
+    for (const part of ["enrich.v2", "schema-1.1", "claude-opus-5-5", "lexicon.v1.1", "en"]) expect(k).toContain(part);
+    for (const [f, v] of [["promptId", "enrich.v3"], ["lexiconVersion", "lexicon.v2"], ["menuJson", "{\"a\":1}"], ["schemaVersion", "1.2"]] as const) {
       expect(rawBCacheKey({ ...base, [f]: v })).not.toBe(k);
     }
   });

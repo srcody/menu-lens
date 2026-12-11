@@ -81,7 +81,7 @@ describe("realtime runner (fake client)", () => {
     for (const d of failed.filter((x) => x.id !== "s1-d1")) expect(d.allergens.every((f) => f.level === "ask")).toBe(true); // s1-d1 names peanuts: keyword backstop raises it
   });
   it("a response from a model outside EVALUATED_MODELS is never used and is counted as a mismatch", async () => {
-    const { client } = fake(() => ok(menu10(), { model: "claude-sonnet-5-5" }));
+    const { client } = fake(() => ok(menu10(), { model: "claude-haiku-5-5" }));
     const dir = menusDirFor(["m1"]);
     const out = await runLive([entry("m1")], runner(dir, client), 5);
     expect(out.menus[0]!.pred).toBeNull();
@@ -95,8 +95,8 @@ describe("realtime runner (fake client)", () => {
   });
   it("model outside EVALUATED_MODELS cannot build a runner (no client, no key use)", () => {
     const factory = vi.fn();
-    expect(() => makeLiveRunner({ model: "claude-sonnet-5-5", batch: false, apiKey: "k" }, factory)).toThrow(/EVALUATED_MODELS/);
-    expect(() => makeLiveBatchRunner({ model: "claude-sonnet-5-5", batch: true, apiKey: "k", budgetUsd: 1 }, factory)).toThrow(/EVALUATED_MODELS/);
+    expect(() => makeLiveRunner({ model: "claude-haiku-5-5", batch: false, apiKey: "k" }, factory)).toThrow(/EVALUATED_MODELS/);
+    expect(() => makeLiveBatchRunner({ model: "claude-haiku-5-5", batch: true, apiKey: "k", budgetUsd: 1 }, factory)).toThrow(/EVALUATED_MODELS/);
     expect(factory).not.toHaveBeenCalled();
   });
   it("budget abort: stops at the next menu boundary once spend passes the approved figure", async () => {
@@ -196,7 +196,7 @@ describe("batch path (fake Batches API)", () => {
     const x = { makeRunner: vi.fn(), makeBatchRunner: vi.fn() };
     const err: string[] = [];
     const mdir = mkdtempSync(join(tmpdir(), "m-"));
-    expect(await main(["--live", "--batch", "--budget", "5", "--model", "claude-sonnet-5-5", "--menus-dir", mdir], { ANTHROPIC_API_KEY: "k" }, { out: () => {}, err: (s) => err.push(s), ...x })).toBe(2);
+    expect(await main(["--live", "--batch", "--budget", "5", "--model", "claude-haiku-5-5", "--menus-dir", mdir], { ANTHROPIC_API_KEY: "k" }, { out: () => {}, err: (s) => err.push(s), ...x })).toBe(2);
     expect(x.makeRunner).not.toHaveBeenCalled();
     expect(x.makeBatchRunner).not.toHaveBeenCalled();
   });

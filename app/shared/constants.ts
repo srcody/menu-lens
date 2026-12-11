@@ -9,8 +9,10 @@ export type SchemaVersion = typeof SCHEMA_VERSION;
 /**
  * Models whose output may supply allergen levels (PD §2, §2.1 F-2/F-3).
  * Exact string match only. Changes ONLY with an owner-approved eval report naming the model.
+ * 2026-12-11: owner approved claude-sonnet-5-5 for the EVAL-ONLY comparison (OD-15). The app's request
+ * builders still send APP_MODEL claude-opus-5-5; switching the app needs a separate owner approval backed by evals.
  */
-export const EVALUATED_MODELS: readonly string[] = Object.freeze(["claude-opus-5-5"]);
+export const EVALUATED_MODELS: readonly string[] = Object.freeze(["claude-opus-5-5", "claude-sonnet-5-5"]);
 
 /** F-3: exact match; missing, empty or non-string model = mismatch. */
 export function isEvaluatedModel(model: unknown): boolean {

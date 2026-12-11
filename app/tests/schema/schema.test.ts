@@ -18,12 +18,12 @@ describe("constants", () => {
     expect(new Set(ALLERGEN_KEYS).size).toBe(15);
     expect(CONFIDENCE_LEVELS).toEqual(["stated", "likely", "possible", "not_expected", "ask"]);
   });
-  it("EVALUATED_MODELS is exactly claude-opus-5-5 (F-2)", () => {
-    expect(EVALUATED_MODELS).toEqual(["claude-opus-5-5"]);
+  it("EVALUATED_MODELS is exactly opus + eval-only sonnet (F-2, owner-approved 2026-12-11)", () => {
+    expect(EVALUATED_MODELS).toEqual(["claude-opus-5-5", "claude-sonnet-5-5"]);
   });
   it("model check is an exact string match (F-3)", () => {
     expect(isEvaluatedModel("claude-opus-5-5")).toBe(true);
-    for (const bad of [undefined, null, "", "claude-opus-5-5-x", "claude-sonnet-5-5", " claude-opus-5-5", 5]) {
+    for (const bad of [undefined, null, "", "claude-opus-5-5-x", "claude-sonnet-5-5-x", " claude-opus-5-5", 5]) {
       expect(isEvaluatedModel(bad)).toBe(false);
     }
   });

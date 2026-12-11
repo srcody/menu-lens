@@ -16,14 +16,14 @@ const typed = (status: number) => Anthropic.APIError.generate(status, { error: {
 
 describe("F-4: model checked on message_start before any content is forwarded", () => {
   it("A: wrong model -> upstream aborted, zero model content reaches the client, 1 retry only", async () => {
-    const { c, h } = ext([{ model: "claude-sonnet-5-5", text: JSON.stringify({ SECRET_CONTENT: "LEAK" }), chunks: ['{"sections":"LEAK"}'] }]);
+    const { c, h } = ext([{ model: "claude-haiku-5-5", text: JSON.stringify({ SECRET_CONTENT: "LEAK" }), chunks: ['{"sections":"LEAK"}'] }]);
     const r = await read(await h(extractReq()));
     expect(c.callCount).toBe(2);
     expect(c.signals.every((s) => s.aborted)).toBe(true);
     expect(c.yielded.some((e) => e.type === "text")).toBe(false); // text never even consumed
     expect(r.text).not.toContain("LEAK");
     expect(r.lines.map((l) => l.type)).toEqual(["error", "meta"]);
-    expect(metaOf(r)).toMatchObject({ status: "failed", fail_reason: "model_mismatch", model: "claude-sonnet-5-5" });
+    expect(metaOf(r)).toMatchObject({ status: "failed", fail_reason: "model_mismatch", model: "claude-haiku-5-5" });
   });
   it("B: missing or malformed message_start fails closed", async () => {
     for (const s of [{ noStart: true, text: "{}" }, { model: undefined, text: "{}" }, { model: "", text: "{}" }]) {
@@ -45,7 +45,7 @@ describe("F-5: meta envelope on every model response", () => {
   });
   const cases: Record<string, Script> = {
     refusal: { model: OPUS, text: '{"dishes":[{"id":"LEAKED"}]}', stop: "refusal" },
-    model_mismatch: { model: "claude-sonnet-5-5", text: "LEAKED" },
+    model_mismatch: { model: "claude-haiku-5-5", text: "LEAKED" },
     schema_invalid: { model: OPUS, text: '{"dishes":[{"id":"LEAKED"}]}' },
     truncation: { model: OPUS, text: '{"dishes":[{"id":"LEAKED"', stop: "max_tokens" },
     timeout: { hang: true },
@@ -106,7 +106,7 @@ describe("F-6 stage A: retry exactly once, then the friendly error (no later sta
 describe("F-6 stage B: failed batch, one retry, truncation splits", () => {
   for (const [name, s] of Object.entries({
     refusal: { model: OPUS, text: "x", stop: "refusal" } as Script,
-    mismatch: { model: "claude-sonnet-5-5", text: JSON.stringify({ dishes: [] }) } as Script,
+    mismatch: { model: "claude-haiku-5-5", text: JSON.stringify({ dishes: [] }) } as Script,
     schema_invalid: { model: OPUS, text: '{"dishes":[]}' } as Script, // wrong ids -> invalid
   })) {
     it(`${name}: 2 calls then failed`, async () => {
@@ -117,10 +117,10 @@ describe("F-6 stage B: failed batch, one retry, truncation splits", () => {
     });
   }
   it("mismatching model with status ok upstream is never forwarded as ok (F-7 input)", async () => {
-    const { h } = enr([{ model: "claude-sonnet-5-5", text: JSON.stringify({ dishes: [] }) }]);
+    const { h } = enr([{ model: "claude-haiku-5-5", text: JSON.stringify({ dishes: [] }) }]);
     const m = metaOf(await read(await h(enrichReq())));
     expect(m.status).toBe("failed");
-    expect(m.model).toBe("claude-sonnet-5-5");
+    expect(m.model).toBe("claude-haiku-5-5");
   });
   it("truncation: split into two halves, merged when both succeed", async () => {
     const ids = ["s1-d1", "s2-d1"];
@@ -161,7 +161,7 @@ describe("F-8: log shape", () => {
     menuBody.menu.sections[0]!.dishes[0]!.name_original = "MENUSENTINEL-Paella";
     const responses: string[] = [];
     const authErr = Anthropic.APIError.generate(401, { error: { message: `invalid x-api-key ${KEY}` } }, `401 ${KEY}`, new Headers({ "x-api-key": KEY }));
-    const scripts: Script[] = [okMenu(), { model: OPUS, text: "x", stop: "refusal" }, { model: "claude-sonnet-5-5" }, { model: OPUS, text: "bad" }, { model: OPUS, text: "{", stop: "max_tokens" }, { hang: true }, { throws: authErr }];
+    const scripts: Script[] = [okMenu(), { model: OPUS, text: "x", stop: "refusal" }, { model: "claude-haiku-5-5" }, { model: OPUS, text: "bad" }, { model: OPUS, text: "{", stop: "max_tokens" }, { hang: true }, { throws: authErr }];
     for (const s of scripts) {
       const a = ext([s], { deadlineMs: 50, idleMs: 50, logger: createLogger() });
       responses.push((await a.h(extractReq(body))).status.toString(), await (await createExtractHandler(deps(new MockClient([s]), { deadlineMs: 50, logger: createLogger() }))(extractReq(body))).text());

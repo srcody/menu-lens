@@ -69,7 +69,7 @@ describe("PD F-1: no fallbacks, no server-side-fallback beta, all five stages", 
 
 describe("PD F-2: EVALUATED_MODELS is one shared constant", () => {
   it("pins the baseline value (no approved eval report with another model yet)", () => {
-    expect([...EVALUATED_MODELS]).toEqual(["claude-opus-5-5"]);
+    expect([...EVALUATED_MODELS]).toEqual(["claude-opus-5-5", "claude-sonnet-5-5"]);
   });
   it("no second model literal under app/netlify/functions or app/src", () => {
     const hits: string[] = [];
@@ -93,7 +93,7 @@ describe("PD F-3: exact string match on the response model", () => {
     ["", false],
     [42, false],
     ["claude-opus-5-5-x", false],
-    ["claude-sonnet-5-5", false],
+    ["claude-haiku-5-5", false],
     [" claude-opus-5-5", false],
     ["CLAUDE-OPUS-5-5", false],
   ];

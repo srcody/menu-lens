@@ -127,7 +127,7 @@ const cases: Record<string, () => void> = {
     expect(rank(m, profile({ allergens: ["milk"] })).top_picks).not.toContain("s1-d2");
   },
   "C6-10": () => {
-    const mismatch = { ids: ["s1-d1"], meta: { model: "claude-sonnet-5-5", status: "ok" }, body: { dishes: [wire("s1-d1", { name_translated: "Shrimp tempura" })] } };
+    const mismatch = { ids: ["s1-d1"], meta: { model: "claude-haiku-5-5", status: "ok" }, body: { dishes: [wire("s1-d1", { name_translated: "Shrimp tempura" })] } };
     const rest = okBatch([fries("s1-d2"), filler("s1-d3"), filler("s1-d4")]);
     const m = runBothOrders(tempuraMenu(), [mismatch, rest]);
     const ref = run(tempuraMenu(), [tempuraFailed, rest]);

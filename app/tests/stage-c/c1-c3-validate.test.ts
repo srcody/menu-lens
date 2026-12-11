@@ -52,7 +52,7 @@ describe("C-1 validate", () => {
     expect(m3.failed_count).toBe(0);
   });
   it.each([
-    ["foreign model", { model: "claude-sonnet-5-5", status: "ok" }, "model_mismatch"],
+    ["foreign model", { model: "claude-haiku-5-5", status: "ok" }, "model_mismatch"],
     ["missing model", { status: "ok" }, "model_mismatch"],
     ["empty model", { model: "", status: "ok" }, "model_mismatch"],
     ["near-miss model", { model: "claude-opus-5-5-x", status: "ok" }, "model_mismatch"],

@@ -210,6 +210,8 @@ describe("API key handling", () => {
     writeFileSync(f, "ANTHROPIC_API_KEY=sk-ant-file\n");
     expect(resolveApiEnv({ ANTHROPIC_API_KEY: "sk-ant-env" }, [f]).ANTHROPIC_API_KEY).toBe("sk-ant-env");
     expect(resolveApiEnv({}, [f]).ANTHROPIC_API_KEY).toBe("sk-ant-file");
+    expect(resolveApiEnv({ MENU_LENS_ANTHROPIC_API_KEY: "sk-ant-alias" }, [f]).ANTHROPIC_API_KEY).toBe("sk-ant-alias");
+    expect(resolveApiEnv({ ANTHROPIC_API_KEY: "sk-ant-env", MENU_LENS_ANTHROPIC_API_KEY: "sk-ant-alias" }, [f]).ANTHROPIC_API_KEY).toBe("sk-ant-env");
     expect(resolveApiEnv({}, [join(tmpdir(), "nope.env")]).ANTHROPIC_API_KEY).toBeUndefined();
   });
   it(".env files are git-ignored", () => {

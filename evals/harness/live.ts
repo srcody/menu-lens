@@ -20,9 +20,13 @@ export function parseDotenvKey(text: string): string | undefined {
   }
   return undefined;
 }
-/** Order: process.env, then git-ignored evals/.env, then repo .env. (.env and .env.* are in .gitignore.) */
+/**
+ * Order: process.env ANTHROPIC_API_KEY, then MENU_LENS_ANTHROPIC_API_KEY (cloud sessions drop a variable
+ * named ANTHROPIC_API_KEY, so the key is stored there under this name), then git-ignored evals/.env, then repo .env.
+ */
 export function resolveApiEnv(env: Record<string, string | undefined>, files: string[] = [join(REPO, "evals/.env"), join(REPO, ".env")]): Record<string, string | undefined> {
   if (env.ANTHROPIC_API_KEY) return env;
+  if (env.MENU_LENS_ANTHROPIC_API_KEY) return { ...env, ANTHROPIC_API_KEY: env.MENU_LENS_ANTHROPIC_API_KEY };
   for (const f of files) {
     if (!existsSync(f)) continue;
     const k = parseDotenvKey(readFileSync(f, "utf8"));

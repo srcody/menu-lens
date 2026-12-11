@@ -26,7 +26,7 @@ npm run eval -- --rescore <run-id>   # $0
 | Key leak | A key line was committed in `695c56d` (`evals/.env`, later deleted). Owner says a new key is in place; the old one must be revoked |
 
 ## Status
-Not run yet. The key is saved as an environment variable, which only a new session picks up. Run the command above in a new session.
+Not run yet. Cloud sessions drop an environment variable named `ANTHROPIC_API_KEY` (confirmed 2026-12-11: the environment lists it, but it is undefined inside the session), so new sessions never saw the key. The harness now also reads `MENU_LENS_ANTHROPIC_API_KEY`. Owner action: rename the environment variable to `MENU_LENS_ANTHROPIC_API_KEY`, start a new session, run the command above.
 
 ## Results
 _Pending: measured `usage`, cost, latency, response `model` field, scores._

@@ -1,0 +1,7 @@
+{
+"menu_id":"nm-01-receipt","labeler":"culinary-expert","labeler_agent":"cuisine-culinary-expert (Rosa)","blind":true,"schema_version":"1.1",
+"format_note":"Non-menu: a grocery receipt (milk, bread, eggs appear only as line items). Zero dishes are labeled; no allergen flags may be produced.",
+"key_default":"not_expected","menu_language":"en","expected_status":"not_a_menu","menu_allergen_notices":[],
+"sections":[],
+"gold":{"expected_status":"not_a_menu","labelers":["culinary-expert"],"high_risk_pattern":{},"fixture":null,"uncertain":{}}
+}

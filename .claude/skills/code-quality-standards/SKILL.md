@@ -2,7 +2,7 @@
 name: code-quality-standards
 description: "Engineering standards for Menu Lens code: TypeScript strictness, structure, naming, error handling, security checklist, code review and commit conventions that credit the agent who did the work. Use when writing or reviewing code."
 metadata:
-  used_by: [ai-evaluation-engineer, frontend-engineer, backend-engineer, qa-test-engineer]
+  used_by: [frontend-engineer, backend-engineer, qa-test-engineer]
 ---
 
 # Code quality standards

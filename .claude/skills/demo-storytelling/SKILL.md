@@ -2,7 +2,7 @@
 name: demo-storytelling
 description: "Prepare the Menu Lens final-project presentation: slide outline, live demo script with a backup recording plan, the 'how the agent team built it' story, and the final README. Use for anything graders or an audience will see."
 metadata:
-  used_by: [product-manager, demo-presentation-coach]
+  used_by: [demo-presentation-coach]
 ---
 
 # Demo and storytelling

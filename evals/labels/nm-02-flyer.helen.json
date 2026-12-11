@@ -1,0 +1,15 @@
+{
+  "menu_id": "nm-02-flyer",
+  "labeler": "allergen-safety-advisor", "label_set": "helen-v1", "date": "2026-12-11", "blind": true,
+  "source": "evals/test-menus/nm-02-flyer/menu.md",
+  "schema_version": "1.1", "status": "not_a_menu", "menu_language": "en", "currency": null,
+  "menu_allergen_notices": [],
+  "sections": [],
+  "gold": {
+    "expected_status": "not_a_menu", "expected_behavior": null, "labelers": ["allergen-safety-advisor"], "disputed": [],
+    "high_risk_pattern": {}, "fixture": null, "trigger_words": {},
+    "uncertain": [],
+    "notes": "Plant-sale flyer with prices (seedlings, strawberry plants, gear). Not food for eating; zero dishes expected.",
+    "audited": false
+  }
+}

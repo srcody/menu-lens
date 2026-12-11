@@ -2,7 +2,7 @@
 name: dietary-rules
 description: "Apply diet rules to dishes: vegetarian, vegan, pescatarian, gluten-free (celiac), dairy-free, halal, kosher-style and low-carb, with the hidden-ingredient traps for each and when to answer 'unclear'. Use for diet-fit logic, labels and tests."
 metadata:
-  used_by: [ai-pipeline-architect, cuisine-culinary-expert, allergen-safety-advisor, nutrition-dietitian]
+  used_by: [allergen-safety-advisor, nutrition-dietitian]
 ---
 
 # Dietary rules

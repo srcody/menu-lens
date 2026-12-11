@@ -1,0 +1,18 @@
+{
+  "name": "menu-lens-evals",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Gold-set tooling and eval harness. Dry-run by default; no API calls without --live --budget.",
+  "scripts": {
+    "render": "node scripts/render-menus.mjs",
+    "degrade": "node scripts/degrade-images.mjs",
+    "validate": "node scripts/validate-menus.mjs",
+    "test": "../app/node_modules/.bin/vitest run --config vitest.config.ts --root .",
+    "eval": "../app/node_modules/.bin/vite-node run-evals.ts --"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0",
+    "sharp": "^0.34.0"
+  }
+}

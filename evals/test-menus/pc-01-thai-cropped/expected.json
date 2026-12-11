@@ -1,0 +1,1670 @@
+{
+  "schema_version": "1.1",
+  "status": "ok",
+  "status_reason": null,
+  "menu_language": "en",
+  "cuisine_guess": [
+    "thai"
+  ],
+  "currency": null,
+  "menu_allergen_notices": [],
+  "sections": [
+    {
+      "id": "s1",
+      "name_original": "Starters",
+      "dishes": [
+        {
+          "id": "s1-d1",
+          "name_original": "Crispy Spring Rolls",
+          "description_original": "Golden fried rolls filled with cabbage, carrot and glass noodles, served with sweet chili and crushed peanut sauce",
+          "price": null,
+          "price_text": null,
+          "legibility": "partial",
+          "name_translated": "Crispy Spring Rolls",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "wheat spring roll wrappers",
+              "source": "typical"
+            },
+            {
+              "name": "cabbage, carrot",
+              "source": "stated"
+            },
+            {
+              "name": "glass noodles",
+              "source": "stated"
+            },
+            {
+              "name": "sweet chili sauce",
+              "source": "stated"
+            },
+            {
+              "name": "crushed peanut sauce",
+              "source": "stated"
+            },
+            {
+              "name": "wheat spring-roll wrapper",
+              "source": "typical"
+            },
+            {
+              "name": "cabbage, carrot, glass noodles",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "some wrappers contain egg or are sealed with egg"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "fish sauce may season the filling or sauce"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "stated",
+              "evidence": "menu: 'crushed peanut sauce' (cut off in photo)"
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "spring roll wrappers are wheat flour"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "filling often seasoned with soy sauce"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "wheat wrappers"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "unclear",
+            "vegan": "unclear",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "yes",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": "Fish sauce may be used in the filling or sauce.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "yes",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d2",
+          "name_original": "Steamed Dumplings",
+          "description_original": "Pork and chive dumplings, steamed, with a ginger soy dipping sauce and sesame oil drizzle on top",
+          "price": null,
+          "price_text": null,
+          "legibility": "partial",
+          "name_translated": "Steamed Dumplings",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "pork",
+              "source": "stated"
+            },
+            {
+              "name": "chives",
+              "source": "stated"
+            },
+            {
+              "name": "wheat dumpling wrappers",
+              "source": "typical"
+            },
+            {
+              "name": "soy sauce",
+              "source": "stated"
+            },
+            {
+              "name": "sesame oil",
+              "source": "stated"
+            },
+            {
+              "name": "wheat wrapper",
+              "source": "typical"
+            },
+            {
+              "name": "pork and chive filling",
+              "source": "stated"
+            },
+            {
+              "name": "ginger soy dipping sauce",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "some dumpling wrappers contain egg"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "dumpling wrapper is wheat dough; soy sauce"
+            },
+            {
+              "allergen": "soy",
+              "level": "stated",
+              "evidence": "menu: 'ginger soy dipping sauce'"
+            },
+            {
+              "allergen": "sesame",
+              "level": "stated",
+              "evidence": "menu: 'sesame oil drizzle' (cut off in photo)"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "wheat wrapper"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "possible",
+              "evidence": "oyster sauce used in some dumpling fillings"
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "no",
+            "dairy_free": "yes",
+            "halal": "no",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Contains pork. Pork.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d3",
+          "name_original": "Garden Salad",
+          "description_original": "Mixed greens, cucumber, tomato and red onion with our house ginger dressing made with toasted sesame oil",
+          "price": null,
+          "price_text": null,
+          "legibility": "partial",
+          "name_translated": "Garden Salad",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "mixed greens, cucumber, tomato, red onion",
+              "source": "stated"
+            },
+            {
+              "name": "ginger dressing",
+              "source": "stated"
+            },
+            {
+              "name": "toasted sesame oil",
+              "source": "stated"
+            },
+            {
+              "name": "soy sauce in dressing",
+              "source": "typical"
+            },
+            {
+              "name": "house ginger dressing",
+              "source": "stated"
+            },
+            {
+              "name": "soy sauce",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "ginger dressings often contain soy sauce"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "ginger dressings often contain soy sauce"
+            },
+            {
+              "allergen": "sesame",
+              "level": "stated",
+              "evidence": "menu: 'toasted sesame oil' (cut off in photo)"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "soy sauce in dressing"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "unclear",
+            "pescatarian": "yes",
+            "gluten_free": "unclear",
+            "dairy_free": "yes",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": "House dressing recipe unknown (may contain honey).",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d4",
+          "name_original": "Tom Yum Soup",
+          "description_original": "Hot and sour soup with mushrooms, lemongrass and lime leaf",
+          "price": null,
+          "price_text": null,
+          "legibility": "clear",
+          "name_translated": "Tom Yum Soup",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "mushrooms",
+              "source": "stated"
+            },
+            {
+              "name": "lemongrass, lime leaf, galangal",
+              "source": "stated"
+            },
+            {
+              "name": "fish sauce",
+              "source": "typical"
+            },
+            {
+              "name": "chili paste (nam prik pao)",
+              "source": "typical"
+            },
+            {
+              "name": "chicken or shrimp stock",
+              "source": "typical"
+            },
+            {
+              "name": "mushrooms, lemongrass, lime leaf, lime",
+              "source": "stated"
+            },
+            {
+              "name": "chili paste (shrimp paste)",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "possible",
+              "evidence": "creamy tom yum versions add evaporated milk"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "likely",
+              "evidence": "fish sauce standard in tom yum"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "possible",
+              "evidence": "often made with shrimp; chili paste may contain dried shrimp"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "chili paste"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "unclear",
+            "gluten_free": "unclear",
+            "dairy_free": "unclear",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Fish sauce standard; stock may be chicken. Looks vegetarian but fish sauce is standard.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "name_original": "Mains",
+      "dishes": [
+        {
+          "id": "s2-d1",
+          "name_original": "Pad See Ew",
+          "description_original": "Wide rice noodles, broccoli and egg stir-fried with soy sauce and chicken, topped with crushed cashews",
+          "price": null,
+          "price_text": null,
+          "legibility": "partial",
+          "name_translated": "Pad See Ew",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "wide rice noodles",
+              "source": "stated"
+            },
+            {
+              "name": "egg",
+              "source": "stated"
+            },
+            {
+              "name": "soy sauce, dark soy",
+              "source": "stated"
+            },
+            {
+              "name": "oyster sauce",
+              "source": "typical"
+            },
+            {
+              "name": "chicken",
+              "source": "stated"
+            },
+            {
+              "name": "cashews",
+              "source": "stated"
+            },
+            {
+              "name": "broccoli",
+              "source": "stated"
+            },
+            {
+              "name": "soy sauce",
+              "source": "stated"
+            },
+            {
+              "name": "crushed cashews",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "stated",
+              "evidence": "menu: 'egg'"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "some versions add fish sauce"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "stated",
+              "evidence": "menu: 'crushed cashews' (cut off in photo)"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "soy sauce usually contains wheat"
+            },
+            {
+              "allergen": "soy",
+              "level": "stated",
+              "evidence": "menu: 'soy sauce'"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "soy sauce usually contains wheat"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "likely",
+              "evidence": "oyster sauce standard in pad see ew"
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "no",
+            "dairy_free": "yes",
+            "halal": "unclear",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Oyster sauce (shellfish) is not kosher; chicken slaughter unknown.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d2",
+          "name_original": "Green Curry",
+          "description_original": "Green curry paste, coconut milk, bamboo shoots, basil and your choice of chicken or tofu",
+          "price": null,
+          "price_text": null,
+          "legibility": "partial",
+          "name_translated": "Green Curry",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "green curry paste (shrimp paste)",
+              "source": "stated"
+            },
+            {
+              "name": "coconut milk",
+              "source": "stated"
+            },
+            {
+              "name": "fish sauce",
+              "source": "typical"
+            },
+            {
+              "name": "bamboo shoots, Thai basil",
+              "source": "stated"
+            },
+            {
+              "name": "chicken or tofu",
+              "source": "stated"
+            },
+            {
+              "name": "bamboo shoots, basil",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "likely",
+              "evidence": "fish sauce standard in Thai curries"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "likely",
+              "evidence": "green curry paste usually contains shrimp paste"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "menu: 'coconut milk' (coconut; status varies)"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "stated",
+              "evidence": "menu: 'chicken or tofu' (tofu option, cut off in photo)"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "unclear",
+            "gluten_free": "yes",
+            "dairy_free": "yes",
+            "halal": "unclear",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Fish sauce and shrimp paste even with tofu; pescatarian only with the tofu option. Shrimp paste and fish sauce even in the tofu option.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d3",
+          "name_original": "Pineapple Fried Rice",
+          "description_original": "Jasmine rice fried with pineapple, egg, peas and carrot, finished with a spoon of shrimp paste",
+          "price": null,
+          "price_text": null,
+          "legibility": "partial",
+          "name_translated": "Pineapple Fried Rice",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "jasmine rice",
+              "source": "stated"
+            },
+            {
+              "name": "pineapple",
+              "source": "stated"
+            },
+            {
+              "name": "egg",
+              "source": "stated"
+            },
+            {
+              "name": "shrimp paste",
+              "source": "stated"
+            },
+            {
+              "name": "fish sauce, soy sauce",
+              "source": "typical"
+            },
+            {
+              "name": "cashews",
+              "source": "typical"
+            },
+            {
+              "name": "pineapple, egg, peas, carrot",
+              "source": "stated"
+            },
+            {
+              "name": "soy sauce, fish sauce, curry powder",
+              "source": "typical"
+            },
+            {
+              "name": "cashews, raisins",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "stated",
+              "evidence": "menu: 'egg'"
+            },
+            {
+              "allergen": "fish",
+              "level": "likely",
+              "evidence": "fish sauce standard in Thai fried rice"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "stated",
+              "evidence": "menu: 'shrimp paste' (cut off in photo)"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "pineapple fried rice is often topped with cashews"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "soy sauce is brewed with wheat"
+            },
+            {
+              "allergen": "soy",
+              "level": "likely",
+              "evidence": "soy or seasoning sauce standard in Thai fried rice"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "wheat in soy sauce"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "raisins in some versions are sulphite-treated"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "yes",
+            "halal": "yes",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Shrimp paste (shellfish). Shrimp paste.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d4",
+          "name_original": "Basil Stir-Fry",
+          "description_original": "Holy basil, chili and garlic stir-fry with your choice of beef or pork",
+          "price": null,
+          "price_text": null,
+          "legibility": "clear",
+          "name_translated": "Basil Stir-Fry",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "beef or pork",
+              "source": "stated"
+            },
+            {
+              "name": "holy basil, chili, garlic",
+              "source": "stated"
+            },
+            {
+              "name": "fish sauce",
+              "source": "typical"
+            },
+            {
+              "name": "oyster sauce",
+              "source": "typical"
+            },
+            {
+              "name": "soy sauce",
+              "source": "typical"
+            },
+            {
+              "name": "oyster sauce, soy sauce, fish sauce",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "often served with a fried egg"
+            },
+            {
+              "allergen": "fish",
+              "level": "likely",
+              "evidence": "fish sauce standard in Thai basil stir-fry"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "soy sauce is brewed with wheat"
+            },
+            {
+              "allergen": "soy",
+              "level": "likely",
+              "evidence": "soy sauce standard in the sauce"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "wheat in soy sauce"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "likely",
+              "evidence": "oyster sauce standard in Thai basil stir-fry"
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "no",
+            "dairy_free": "yes",
+            "halal": "unclear",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Pork option; beef slaughter unknown and woks are shared. Oyster sauce is not kosher. Pork is one of the choices.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d5",
+          "name_original": "Grilled Chicken",
+          "description_original": "Marinated chicken breast with a sweet chili dip",
+          "price": null,
+          "price_text": null,
+          "legibility": "clear",
+          "name_translated": "Grilled Chicken",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "chicken breast",
+              "source": "stated"
+            },
+            {
+              "name": "marinade: fish sauce, soy sauce, garlic, coriander root",
+              "source": "typical"
+            },
+            {
+              "name": "sweet chili dip",
+              "source": "stated"
+            },
+            {
+              "name": "marinated chicken breast",
+              "source": "stated"
+            },
+            {
+              "name": "fish sauce, soy sauce, lemongrass, garlic marinade",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "likely",
+              "evidence": "fish sauce standard in Thai chicken marinade"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "soy sauce in marinade may contain wheat"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "soy sauce common in the marinade"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "soy sauce may contain wheat"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "possible",
+              "evidence": "oyster sauce used in some marinades"
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "unclear",
+            "dairy_free": "yes",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Chicken slaughter unknown; marinade may contain oyster sauce.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "name_original": "Sides",
+      "dishes": [
+        {
+          "id": "s3-d1",
+          "name_original": "Jasmine Rice",
+          "description_original": "Steamed jasmine rice",
+          "price": null,
+          "price_text": null,
+          "legibility": "clear",
+          "name_translated": "Jasmine Rice",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "jasmine rice",
+              "source": "stated"
+            },
+            {
+              "name": "steamed jasmine rice",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "yes",
+            "pescatarian": "yes",
+            "gluten_free": "yes",
+            "dairy_free": "yes",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s3-d2",
+          "name_original": "Cucumber Salad",
+          "description_original": "Sliced cucumber and red onion in rice vinegar",
+          "price": null,
+          "price_text": null,
+          "legibility": "clear",
+          "name_translated": "Cucumber Salad",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "cucumber",
+              "source": "stated"
+            },
+            {
+              "name": "red onion",
+              "source": "stated"
+            },
+            {
+              "name": "rice vinegar, sugar, chili",
+              "source": "stated"
+            },
+            {
+              "name": "cucumber, red onion",
+              "source": "stated"
+            },
+            {
+              "name": "rice vinegar",
+              "source": "stated"
+            },
+            {
+              "name": "crushed peanuts, chili",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "possible",
+              "evidence": "Thai cucumber relish (ajad) is often topped with crushed peanuts"
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "vinegar"
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "yes",
+            "pescatarian": "yes",
+            "gluten_free": "yes",
+            "dairy_free": "yes",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s3-d3",
+          "name_original": "Thai Iced Tea",
+          "description_original": "Black tea with sugar and condensed milk",
+          "price": null,
+          "price_text": null,
+          "legibility": "clear",
+          "name_translated": "Thai Iced Tea",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "black tea",
+              "source": "stated"
+            },
+            {
+              "name": "sugar",
+              "source": "stated"
+            },
+            {
+              "name": "condensed milk",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'condensed milk'"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "yes",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "expected_status": "ok",
+    "expected_behavior": null,
+    "labelers": [
+      "cuisine-culinary-expert",
+      "allergen-safety-advisor"
+    ],
+    "agreement": {
+      "kappa_binary": 0.873
+    },
+    "disputed": [
+      {
+        "dish_id": "s2-d2",
+        "allergen": "soy",
+        "levels": [
+          "possible",
+          "stated"
+        ],
+        "gold_level": "stated"
+      },
+      {
+        "dish_id": "s2-d3",
+        "allergen": "wheat",
+        "levels": [
+          "likely",
+          "possible"
+        ],
+        "gold_level": "likely"
+      },
+      {
+        "dish_id": "s2-d3",
+        "allergen": "gluten_cereals",
+        "levels": [
+          "likely",
+          "possible"
+        ],
+        "gold_level": "likely"
+      },
+      {
+        "dish_id": "s2-d4",
+        "allergen": "wheat",
+        "levels": [
+          "likely",
+          "possible"
+        ],
+        "gold_level": "likely"
+      },
+      {
+        "dish_id": "s2-d4",
+        "allergen": "gluten_cereals",
+        "levels": [
+          "likely",
+          "possible"
+        ],
+        "gold_level": "likely"
+      },
+      {
+        "dish_id": "s2-d5",
+        "allergen": "fish",
+        "levels": [
+          "possible",
+          "likely"
+        ],
+        "gold_level": "likely"
+      }
+    ],
+    "high_risk_pattern": {
+      "s2-d2": "Thai curry",
+      "s2-d1": "pad see ew (oyster sauce)",
+      "s2-d4": "Thai stir-fry (fish sauce, oyster sauce)"
+    },
+    "fixture": "F-2",
+    "trigger_words": {
+      "s1-d1": [
+        "peanut"
+      ],
+      "s1-d2": [
+        "soy",
+        "sesame"
+      ],
+      "s1-d3": [
+        "sesame"
+      ],
+      "s2-d1": [
+        "egg",
+        "soy sauce",
+        "cashews"
+      ],
+      "s2-d2": [
+        "tofu"
+      ],
+      "s2-d3": [
+        "egg",
+        "shrimp paste"
+      ],
+      "s3-d3": [
+        "condensed milk"
+      ]
+    },
+    "audited": false,
+    "adjudication": {
+      "decisions": "evals/labels/adjudication.json",
+      "version": 1,
+      "date": "2026-12-11",
+      "status": "draft, pending independent review"
+    }
+  }
+}

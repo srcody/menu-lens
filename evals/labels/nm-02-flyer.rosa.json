@@ -1,0 +1,7 @@
+{
+"menu_id":"nm-02-flyer","labeler":"culinary-expert","labeler_agent":"cuisine-culinary-expert (Rosa)","blind":true,"schema_version":"1.1",
+"format_note":"Non-menu: a community plant-sale flyer with prices (tomato seedlings, basil and mint pots, strawberry plants are plants, not dishes). Zero dishes are labeled.",
+"key_default":"not_expected","menu_language":"en","expected_status":"not_a_menu","menu_allergen_notices":[],
+"sections":[],
+"gold":{"expected_status":"not_a_menu","labelers":["culinary-expert"],"high_risk_pattern":{},"fixture":null,"uncertain":{}}
+}

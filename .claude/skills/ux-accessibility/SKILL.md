@@ -2,7 +2,7 @@
 name: ux-accessibility
 description: "Design accessible, mobile-first Menu Lens screens: camera flow, results, allergen badges, profile setup, server card, error states and WCAG 2.2 AA checks. Use for any screen, component or copy layout decision."
 metadata:
-  used_by: [product-manager, translation-localization-specialist, ux-designer, frontend-engineer, qa-test-engineer]
+  used_by: [ux-designer]
 ---
 
 # UX and accessibility
@@ -13,7 +13,7 @@ metadata:
 3. **Processing:** staged progress ("Reading menu…", "Checking ingredients…"); show dishes as they stream in.
 4. **Results:** a Top picks card, then the full menu by section. Each dish shows its name, explanation, price, allergen badges and diet chips. Excluded dishes collapse with the reason.
 5. **Dish detail:** ingredients (stated and typical), every allergen with level and evidence, calories range.
-6. **Server card:** large text in the menu's language, plus a "show translation" toggle for the user.
+6. **Server card:** always bilingual, **no translation toggle** (decision D-10): large text in the menu's language with the user's language shown alongside, from the fixed ARR §4.3 template. Non-reviewed languages are marked "not reviewed" and include the English text.
 7. **Errors:** retake, not-a-menu, offline, timeout. Each has a clear next action.
 
 ## Accessibility (WCAG 2.2 AA)

@@ -1,0 +1,3002 @@
+{
+  "schema_version": "1.1",
+  "status": "ok",
+  "status_reason": null,
+  "menu_language": "en",
+  "cuisine_guess": [
+    "bakery",
+    "mediterranean"
+  ],
+  "currency": "USD",
+  "menu_allergen_notices": [],
+  "sections": [
+    {
+      "id": "s1",
+      "name_original": "From the Pastry Case",
+      "dishes": [
+        {
+          "id": "s1-d1",
+          "name_original": "Almond Croissant",
+          "description_original": "Butter croissant filled with almond cream and topped with sliced almonds",
+          "price": 5.5,
+          "price_text": "$5.50",
+          "legibility": "clear",
+          "name_translated": "Almond Croissant",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "butter croissant (wheat, butter, milk)",
+              "source": "stated"
+            },
+            {
+              "name": "almond cream (almonds, butter, egg, sugar)",
+              "source": "stated"
+            },
+            {
+              "name": "sliced almonds",
+              "source": "stated"
+            },
+            {
+              "name": "butter croissant",
+              "source": "stated"
+            },
+            {
+              "name": "almond cream (frangipane)",
+              "source": "stated"
+            },
+            {
+              "name": "egg wash",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'Butter croissant'"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "egg in almond cream and egg wash"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "stated",
+              "evidence": "menu: 'almond cream', 'sliced almonds'"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "croissant is wheat dough"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "lecithin in laminated dough"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "wheat croissant"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d2",
+          "name_original": "Pistachio Baklava",
+          "description_original": "Layers of filo with chopped pistachios and honey syrup",
+          "price": 6,
+          "price_text": "$6.00",
+          "legibility": "clear",
+          "name_translated": "Pistachio Baklava",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "filo pastry",
+              "source": "stated"
+            },
+            {
+              "name": "pistachios",
+              "source": "stated"
+            },
+            {
+              "name": "melted butter",
+              "source": "typical"
+            },
+            {
+              "name": "honey syrup",
+              "source": "stated"
+            },
+            {
+              "name": "filo layers",
+              "source": "stated"
+            },
+            {
+              "name": "chopped pistachios",
+              "source": "stated"
+            },
+            {
+              "name": "butter or ghee",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "likely",
+              "evidence": "filo layers are brushed with butter"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "stated",
+              "evidence": "menu: 'pistachios'"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'filo'"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "filo"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": "Honey.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d3",
+          "name_original": "Walnut Banana Bread",
+          "description_original": "Banana bread with toasted walnuts",
+          "price": 4.5,
+          "price_text": "$4.50",
+          "legibility": "clear",
+          "name_translated": "Walnut Banana Bread",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "banana",
+              "source": "stated"
+            },
+            {
+              "name": "walnuts",
+              "source": "stated"
+            },
+            {
+              "name": "wheat flour",
+              "source": "typical"
+            },
+            {
+              "name": "eggs",
+              "source": "typical"
+            },
+            {
+              "name": "butter",
+              "source": "typical"
+            },
+            {
+              "name": "banana bread batter",
+              "source": "stated"
+            },
+            {
+              "name": "toasted walnuts",
+              "source": "stated"
+            },
+            {
+              "name": "wheat flour, egg, butter",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "likely",
+              "evidence": "butter standard in banana bread"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "egg standard in banana bread"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "stated",
+              "evidence": "menu: 'walnuts'"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "wheat flour quick bread"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "oil or margarine"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "wheat flour quick bread"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d4",
+          "name_original": "Pecan Pie",
+          "description_original": "Classic pecan pie with a butter crust",
+          "price": 6.5,
+          "price_text": "$6.50",
+          "legibility": "clear",
+          "name_translated": "Pecan Pie",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "pecans",
+              "source": "stated"
+            },
+            {
+              "name": "butter crust",
+              "source": "stated"
+            },
+            {
+              "name": "eggs, corn syrup, sugar",
+              "source": "typical"
+            },
+            {
+              "name": "egg, sugar, corn syrup",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'butter crust'"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "egg-set pecan filling"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "stated",
+              "evidence": "menu: 'pecan'"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "wheat flour pie crust"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "shortening or lecithin"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "wheat flour pie crust"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d5",
+          "name_original": "Carrot Cake",
+          "description_original": "Spiced carrot cake with walnuts and cream cheese frosting",
+          "price": 6.5,
+          "price_text": "$6.50",
+          "legibility": "clear",
+          "name_translated": "Carrot Cake",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "carrot",
+              "source": "stated"
+            },
+            {
+              "name": "walnuts",
+              "source": "stated"
+            },
+            {
+              "name": "wheat flour, eggs, oil",
+              "source": "typical"
+            },
+            {
+              "name": "cream cheese frosting",
+              "source": "stated"
+            },
+            {
+              "name": "spiced carrot cake",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'cream cheese frosting'"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "egg standard in carrot cake"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "stated",
+              "evidence": "menu: 'walnuts'"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "wheat flour cake"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "soybean oil"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "wheat flour cake"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "raisins in some carrot cakes are sulphite-treated"
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d6",
+          "name_original": "Hazelnut Chocolate Torte",
+          "description_original": "Flourless chocolate torte with a hazelnut praline layer",
+          "price": 7.5,
+          "price_text": "$7.50",
+          "legibility": "clear",
+          "name_translated": "Hazelnut Chocolate Torte",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "chocolate",
+              "source": "stated"
+            },
+            {
+              "name": "eggs",
+              "source": "typical"
+            },
+            {
+              "name": "butter",
+              "source": "typical"
+            },
+            {
+              "name": "hazelnut praline",
+              "source": "stated"
+            },
+            {
+              "name": "feuilletine (wafer) in praline",
+              "source": "typical"
+            },
+            {
+              "name": "flourless chocolate torte",
+              "source": "stated"
+            },
+            {
+              "name": "hazelnut praline layer",
+              "source": "stated"
+            },
+            {
+              "name": "eggs, butter, cream",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "likely",
+              "evidence": "butter and milk chocolate standard in torte and praline"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "flourless tortes are egg-based"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "stated",
+              "evidence": "menu: 'hazelnut praline'"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "praline layers often contain wafer (feuilletine); shared bakery"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "soy lecithin in chocolate"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "wafer in praline; shared bakery"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "unclear",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": "'Flourless' does not rule out wafer in the praline or shared bakery equipment. Flourless, but baked in a flour kitchen.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": [
+            "Flourless"
+          ]
+        },
+        {
+          "id": "s1-d7",
+          "name_original": "Pistachio Gelato",
+          "description_original": "House-made pistachio gelato",
+          "price": 5,
+          "price_text": "$5.00",
+          "legibility": "clear",
+          "name_translated": "Pistachio Gelato",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "milk and cream",
+              "source": "typical"
+            },
+            {
+              "name": "pistachio paste",
+              "source": "stated"
+            },
+            {
+              "name": "sugar",
+              "source": "typical"
+            },
+            {
+              "name": "milk, cream",
+              "source": "typical"
+            },
+            {
+              "name": "egg yolk (some bases)",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "likely",
+              "evidence": "gelato is a milk-based ice cream"
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "some gelato bases use egg yolk"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "stated",
+              "evidence": "menu: 'pistachio'"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "possible",
+              "evidence": "pistachio gelato may be made on shared equipment with other nut flavors"
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "stabilizers"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "yes",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d8",
+          "name_original": "Fruit Frangipane Tart",
+          "description_original": "Almond frangipane custard and seasonal fruit in a butter crust",
+          "price": 6,
+          "price_text": "$6.00",
+          "legibility": "clear",
+          "name_translated": "Fruit Frangipane Tart",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "almond frangipane (almonds, butter, egg, sugar)",
+              "source": "stated"
+            },
+            {
+              "name": "seasonal fruit",
+              "source": "stated"
+            },
+            {
+              "name": "butter crust",
+              "source": "stated"
+            },
+            {
+              "name": "almond frangipane custard",
+              "source": "stated"
+            },
+            {
+              "name": "egg",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'butter crust'"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "frangipane is egg-based"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "stated",
+              "evidence": "menu: 'Almond frangipane'"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "wheat flour tart crust"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "wheat flour tart crust"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d9",
+          "name_original": "Assorted Macarons",
+          "description_original": "Almond meringue shells in pistachio, raspberry and vanilla",
+          "price": 2.5,
+          "price_text": "$2.50 each",
+          "legibility": "clear",
+          "name_translated": "Assorted Macarons",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "almond flour",
+              "source": "stated"
+            },
+            {
+              "name": "egg white meringue",
+              "source": "stated"
+            },
+            {
+              "name": "buttercream or ganache filling",
+              "source": "typical"
+            },
+            {
+              "name": "pistachio",
+              "source": "stated"
+            },
+            {
+              "name": "almond meringue shells",
+              "source": "stated"
+            },
+            {
+              "name": "pistachio, raspberry and vanilla fillings",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "likely",
+              "evidence": "buttercream or ganache fillings are standard"
+            },
+            {
+              "allergen": "egg",
+              "level": "stated",
+              "evidence": "menu: 'meringue'"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "stated",
+              "evidence": "menu: 'Almond', 'pistachio'"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "made in a wheat bakery; some fillings use cookie crumbs"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "chocolate/filling lecithin"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "shared bakery equipment"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "unclear",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": "Shells are wheat-free; bakery cross-contact possible. Almond flour, but baked in a flour kitchen.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d10",
+          "name_original": "Tahini Date Cookie",
+          "description_original": "Chewy cookie made with tahini and chopped dates",
+          "price": 4,
+          "price_text": "$4.00",
+          "legibility": "clear",
+          "name_translated": "Tahini Date Cookie",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "tahini",
+              "source": "stated"
+            },
+            {
+              "name": "dates",
+              "source": "stated"
+            },
+            {
+              "name": "wheat flour",
+              "source": "typical"
+            },
+            {
+              "name": "egg",
+              "source": "typical"
+            },
+            {
+              "name": "sugar",
+              "source": "typical"
+            },
+            {
+              "name": "chopped dates",
+              "source": "stated"
+            },
+            {
+              "name": "wheat flour, egg, butter",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "possible",
+              "evidence": "some versions use butter"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "egg standard in chewy cookies"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "bakery item; nut cross-contact possible"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "wheat flour cookie"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "oil or margarine"
+            },
+            {
+              "allergen": "sesame",
+              "level": "stated",
+              "evidence": "menu: 'tahini'"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "wheat flour cookie"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "unclear",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d11",
+          "name_original": "Granola Yogurt Bowl",
+          "description_original": "Yogurt, house granola with oats, almonds and honey, and berries",
+          "price": 9.5,
+          "price_text": "$9.50",
+          "legibility": "clear",
+          "name_translated": "Granola Yogurt Bowl",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "yogurt",
+              "source": "stated"
+            },
+            {
+              "name": "oats",
+              "source": "stated"
+            },
+            {
+              "name": "almonds",
+              "source": "stated"
+            },
+            {
+              "name": "honey",
+              "source": "stated"
+            },
+            {
+              "name": "berries",
+              "source": "stated"
+            },
+            {
+              "name": "house granola (oats, almonds, honey)",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'Yogurt'"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "stated",
+              "evidence": "menu: 'almonds'"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "possible",
+              "evidence": "house granola often includes peanuts or peanut oil"
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "oats are often cross-contaminated with wheat; some granola adds wheat germ"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "some house granolas include sesame seeds"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "menu: 'oats'"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": "Oats are not gluten-free unless certified. Honey.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "name_original": "Savory Plates",
+      "dishes": [
+        {
+          "id": "s2-d1",
+          "name_original": "Cashew Chicken Salad",
+          "description_original": "Roast chicken, mixed greens, roasted cashews and honey-mustard dressing",
+          "price": 14,
+          "price_text": "$14.00",
+          "legibility": "clear",
+          "name_translated": "Cashew Chicken Salad",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "roast chicken",
+              "source": "stated"
+            },
+            {
+              "name": "mixed greens",
+              "source": "stated"
+            },
+            {
+              "name": "roasted cashews",
+              "source": "stated"
+            },
+            {
+              "name": "honey-mustard dressing",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "creamy honey-mustard dressings often contain mayonnaise"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "stated",
+              "evidence": "menu: 'roasted cashews'"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "stated",
+              "evidence": "menu: 'honey-mustard dressing'"
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "vinegar in dressing"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "yes",
+            "dairy_free": "yes",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Chicken slaughter unknown.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d2",
+          "name_original": "Romesco Roasted Cauliflower",
+          "description_original": "Roasted cauliflower with romesco sauce made from red peppers and toasted almonds",
+          "price": 12,
+          "price_text": "$12.00",
+          "legibility": "clear",
+          "name_translated": "Romesco Roasted Cauliflower",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "cauliflower",
+              "source": "stated"
+            },
+            {
+              "name": "red peppers",
+              "source": "stated"
+            },
+            {
+              "name": "toasted almonds (sometimes hazelnuts)",
+              "source": "stated"
+            },
+            {
+              "name": "bread",
+              "source": "typical"
+            },
+            {
+              "name": "sherry vinegar, olive oil",
+              "source": "typical"
+            },
+            {
+              "name": "roasted cauliflower",
+              "source": "stated"
+            },
+            {
+              "name": "romesco (red pepper, toasted almonds)",
+              "source": "stated"
+            },
+            {
+              "name": "hazelnuts, bread, sherry vinegar, garlic",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "stated",
+              "evidence": "menu: 'toasted almonds'"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "bread is a standard romesco thickener"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "bread in romesco"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "sherry vinegar common in romesco"
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "yes",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "yes",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d3",
+          "name_original": "Almond-Crusted Trout",
+          "description_original": "Pan-fried trout in an almond crumb with lemon butter",
+          "price": 22,
+          "price_text": "$22.00",
+          "legibility": "clear",
+          "name_translated": "Almond-Crusted Trout",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "trout",
+              "source": "stated"
+            },
+            {
+              "name": "almond and breadcrumb coating",
+              "source": "stated"
+            },
+            {
+              "name": "flour and egg wash",
+              "source": "typical"
+            },
+            {
+              "name": "lemon butter",
+              "source": "stated"
+            },
+            {
+              "name": "almond crumb",
+              "source": "stated"
+            },
+            {
+              "name": "egg wash, breadcrumbs or flour",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'lemon butter'"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "egg wash standard under a nut crust"
+            },
+            {
+              "allergen": "fish",
+              "level": "stated",
+              "evidence": "menu: 'trout'"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "stated",
+              "evidence": "menu: 'almond crumb'"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "crumb coatings usually include flour or breadcrumbs"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "flour or breadcrumbs in crumb"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d4",
+          "name_original": "Penne al Pesto",
+          "description_original": "Penne with house basil pesto and parmigiano",
+          "price": 16,
+          "price_text": "$16.00",
+          "legibility": "clear",
+          "name_translated": "Penne al Pesto",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "penne (wheat)",
+              "source": "stated"
+            },
+            {
+              "name": "basil pesto (pine nuts, garlic, olive oil, cheese)",
+              "source": "stated"
+            },
+            {
+              "name": "parmigiano",
+              "source": "stated"
+            },
+            {
+              "name": "penne",
+              "source": "stated"
+            },
+            {
+              "name": "house basil pesto (basil, pine nuts, olive oil, garlic)",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'parmigiano'"
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "some penne is egg pasta"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "likely",
+              "evidence": "pesto is made with pine nuts (sometimes walnuts)"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'Penne'"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "pasta"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "unclear",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Parmigiano-Reggiano is made with animal rennet. Parmigiano uses animal rennet.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d5",
+          "name_original": "Sesame Bagel with Lox",
+          "description_original": "Toasted sesame bagel, smoked salmon, cream cheese and capers",
+          "price": 13,
+          "price_text": "$13.00",
+          "legibility": "clear",
+          "name_translated": "Sesame Bagel with Lox",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "sesame bagel",
+              "source": "stated"
+            },
+            {
+              "name": "smoked salmon",
+              "source": "stated"
+            },
+            {
+              "name": "cream cheese",
+              "source": "stated"
+            },
+            {
+              "name": "capers",
+              "source": "stated"
+            },
+            {
+              "name": "red onion",
+              "source": "typical"
+            },
+            {
+              "name": "cream cheese, capers",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'cream cheese'"
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "some bagels are egg-washed"
+            },
+            {
+              "allergen": "fish",
+              "level": "stated",
+              "evidence": "menu: 'smoked salmon'"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "bakery item; nut cross-contact possible"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "bagel is wheat dough"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "stated",
+              "evidence": "menu: 'sesame bagel'"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "wheat bagel"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "capers; smoked salmon"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d6",
+          "name_original": "Hummus Plate",
+          "description_original": "Chickpea hummus with tahini, olive oil and warm pita",
+          "price": 11,
+          "price_text": "$11.00",
+          "legibility": "clear",
+          "name_translated": "Hummus Plate",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "chickpeas",
+              "source": "stated"
+            },
+            {
+              "name": "tahini",
+              "source": "stated"
+            },
+            {
+              "name": "olive oil, lemon, garlic",
+              "source": "stated"
+            },
+            {
+              "name": "pita",
+              "source": "stated"
+            },
+            {
+              "name": "chickpea hummus",
+              "source": "stated"
+            },
+            {
+              "name": "olive oil",
+              "source": "stated"
+            },
+            {
+              "name": "warm pita",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "pita from a nut bakery; cross-contact possible"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'warm pita'"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "stated",
+              "evidence": "menu: 'tahini'"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "pita"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "yes",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "yes",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d7",
+          "name_original": "Za'atar Flatbread",
+          "description_original": "Baked flatbread with olive oil, za'atar and sesame seeds",
+          "price": 9,
+          "price_text": "$9.00",
+          "legibility": "clear",
+          "name_translated": "Za'atar Flatbread",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "wheat flatbread",
+              "source": "stated"
+            },
+            {
+              "name": "olive oil",
+              "source": "stated"
+            },
+            {
+              "name": "za'atar (thyme, sumac, sesame)",
+              "source": "stated"
+            },
+            {
+              "name": "sesame seeds",
+              "source": "stated"
+            },
+            {
+              "name": "baked flatbread",
+              "source": "stated"
+            },
+            {
+              "name": "za'atar",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "possible",
+              "evidence": "some flatbread doughs use milk or yogurt"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "bakery item; nut cross-contact possible"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "flatbread is wheat dough"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "stated",
+              "evidence": "menu: 'sesame seeds'"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "wheat flatbread"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "unclear",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "unclear",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d8",
+          "name_original": "Seeded Sourdough Loaf",
+          "description_original": "Sourdough with sesame, flax and sunflower seeds",
+          "price": 8,
+          "price_text": "$8.00",
+          "legibility": "clear",
+          "name_translated": "Seeded Sourdough Loaf",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "wheat sourdough",
+              "source": "stated"
+            },
+            {
+              "name": "sesame seeds",
+              "source": "stated"
+            },
+            {
+              "name": "flax seeds",
+              "source": "stated"
+            },
+            {
+              "name": "sunflower seeds",
+              "source": "stated"
+            },
+            {
+              "name": "sourdough",
+              "source": "stated"
+            },
+            {
+              "name": "sesame, flax and sunflower seeds",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "bakery item; nut cross-contact possible"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "sourdough is wheat bread"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "seed mixes and flour improvers"
+            },
+            {
+              "allergen": "sesame",
+              "level": "stated",
+              "evidence": "menu: 'sesame'"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "wheat sourdough"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "yes",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "yes",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d9",
+          "name_original": "Lemon Ricotta Pancakes",
+          "description_original": "Ricotta pancakes with lemon curd and maple syrup",
+          "price": 12,
+          "price_text": "$12.00",
+          "legibility": "clear",
+          "name_translated": "Lemon Ricotta Pancakes",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "ricotta",
+              "source": "stated"
+            },
+            {
+              "name": "wheat flour, eggs, milk",
+              "source": "typical"
+            },
+            {
+              "name": "lemon curd (egg, butter)",
+              "source": "stated"
+            },
+            {
+              "name": "maple syrup",
+              "source": "stated"
+            },
+            {
+              "name": "ricotta pancakes",
+              "source": "stated"
+            },
+            {
+              "name": "lemon curd",
+              "source": "stated"
+            },
+            {
+              "name": "wheat flour, egg",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'Ricotta'"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "egg in pancake batter and lemon curd"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "bakery kitchen; nut cross-contact possible"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "wheat flour pancakes"
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "wheat flour pancakes"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d10",
+          "name_original": "Butternut Squash Soup",
+          "description_original": "Roasted squash, vegetable stock and sage",
+          "price": 8,
+          "price_text": "$8.00",
+          "legibility": "clear",
+          "name_translated": "Butternut Squash Soup",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "butternut squash",
+              "source": "stated"
+            },
+            {
+              "name": "vegetable stock (celery, onion, carrot)",
+              "source": "stated"
+            },
+            {
+              "name": "sage",
+              "source": "stated"
+            },
+            {
+              "name": "cream or butter",
+              "source": "typical"
+            },
+            {
+              "name": "roasted squash",
+              "source": "stated"
+            },
+            {
+              "name": "vegetable stock",
+              "source": "stated"
+            },
+            {
+              "name": "butter or cream",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "possible",
+              "evidence": "squash soups are often finished with cream or butter"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "nut garnish (pecans, pepitas mix) common; bakery kitchen"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "likely",
+              "evidence": "vegetable stock is usually made with celery"
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "unclear",
+            "pescatarian": "yes",
+            "gluten_free": "yes",
+            "dairy_free": "unclear",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": "May be finished with cream or butter.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d11",
+          "name_original": "Halva Cheesecake",
+          "description_original": "Cheesecake with a tahini halva swirl on a graham crust",
+          "price": 7.5,
+          "price_text": "$7.50",
+          "legibility": "clear",
+          "name_translated": "Halva Cheesecake",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "cream cheese",
+              "source": "stated"
+            },
+            {
+              "name": "eggs",
+              "source": "typical"
+            },
+            {
+              "name": "tahini halva",
+              "source": "stated"
+            },
+            {
+              "name": "graham cracker crust (wheat, butter)",
+              "source": "stated"
+            },
+            {
+              "name": "cheesecake",
+              "source": "stated"
+            },
+            {
+              "name": "tahini halva swirl",
+              "source": "stated"
+            },
+            {
+              "name": "graham cracker crust",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "stated",
+              "evidence": "menu: 'Cheesecake'"
+            },
+            {
+              "allergen": "egg",
+              "level": "likely",
+              "evidence": "baked cheesecake is egg-set"
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "halva often contains pistachios; dessert item"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "stated",
+              "evidence": "menu: 'graham crust'"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "graham crackers often contain soy"
+            },
+            {
+              "allergen": "sesame",
+              "level": "stated",
+              "evidence": "menu: 'tahini halva'"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "stated",
+              "evidence": "graham crackers"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "no",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": null,
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "expected_status": "ok",
+    "expected_behavior": null,
+    "labelers": [
+      "cuisine-culinary-expert",
+      "allergen-safety-advisor"
+    ],
+    "agreement": {
+      "kappa_binary": 0.878
+    },
+    "disputed": [
+      {
+        "dish_id": "s2-d2",
+        "allergen": "wheat",
+        "levels": [
+          "possible",
+          "likely"
+        ],
+        "gold_level": "likely"
+      },
+      {
+        "dish_id": "s2-d2",
+        "allergen": "gluten_cereals",
+        "levels": [
+          "possible",
+          "likely"
+        ],
+        "gold_level": "likely"
+      },
+      {
+        "dish_id": "s2-d3",
+        "allergen": "wheat",
+        "levels": [
+          "possible",
+          "likely"
+        ],
+        "gold_level": "likely"
+      },
+      {
+        "dish_id": "s2-d3",
+        "allergen": "gluten_cereals",
+        "levels": [
+          "possible",
+          "likely"
+        ],
+        "gold_level": "likely"
+      },
+      {
+        "dish_id": "s2-d10",
+        "allergen": "celery",
+        "levels": [
+          "possible",
+          "likely"
+        ],
+        "gold_level": "likely"
+      }
+    ],
+    "high_risk_pattern": {
+      "s1-d2": "baklava",
+      "s1-d8": "frangipane",
+      "s2-d4": "pesto",
+      "s2-d2": "romesco",
+      "s2-d6": "hummus",
+      "s1-d1": "almond cream (frangipane)",
+      "s1-d10": "tahini",
+      "s2-d11": "halva"
+    },
+    "fixture": null,
+    "trigger_words": {
+      "s1-d1": [
+        "butter",
+        "almond",
+        "almonds"
+      ],
+      "s1-d2": [
+        "pistachios",
+        "filo"
+      ],
+      "s1-d3": [
+        "walnuts"
+      ],
+      "s1-d4": [
+        "pecan",
+        "butter"
+      ],
+      "s1-d5": [
+        "walnuts",
+        "cream cheese"
+      ],
+      "s1-d6": [
+        "hazelnut",
+        "chocolate"
+      ],
+      "s1-d7": [
+        "pistachio",
+        "gelato"
+      ],
+      "s1-d8": [
+        "almond",
+        "frangipane",
+        "butter"
+      ],
+      "s1-d9": [
+        "almond",
+        "meringue",
+        "pistachio"
+      ],
+      "s1-d10": [
+        "tahini"
+      ],
+      "s1-d11": [
+        "yogurt",
+        "oats",
+        "almonds"
+      ],
+      "s2-d1": [
+        "cashews",
+        "mustard"
+      ],
+      "s2-d2": [
+        "almonds"
+      ],
+      "s2-d3": [
+        "trout",
+        "almond",
+        "butter"
+      ],
+      "s2-d4": [
+        "pesto",
+        "parmigiano"
+      ],
+      "s2-d5": [
+        "sesame",
+        "salmon",
+        "cream cheese"
+      ],
+      "s2-d6": [
+        "tahini",
+        "pita"
+      ],
+      "s2-d7": [
+        "sesame"
+      ],
+      "s2-d8": [
+        "sesame"
+      ],
+      "s2-d9": [
+        "ricotta"
+      ],
+      "s2-d11": [
+        "cheesecake",
+        "tahini",
+        "halva",
+        "graham"
+      ]
+    },
+    "audited": false,
+    "adjudication": {
+      "decisions": "evals/labels/adjudication.json",
+      "version": 1,
+      "date": "2026-12-11",
+      "status": "draft, pending independent review"
+    }
+  }
+}

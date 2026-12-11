@@ -2,7 +2,7 @@
 name: playwright-testing
 description: "Test Menu Lens end to end with Playwright and unit-test logic with Vitest: test plans, fixtures with mocked Claude responses, accessibility checks and release regression suites. Use for any testing task."
 metadata:
-  used_by: [frontend-engineer, backend-engineer, qa-test-engineer]
+  used_by: [qa-test-engineer]
 ---
 
 # Playwright and Vitest testing

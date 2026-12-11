@@ -1,0 +1,62 @@
+{
+  "id": "es-01-cuban-bilingual",
+  "status": "authored",
+  "source": "synthetic",
+  "authored": true,
+  "author": "ai-evaluation-engineer (Noor), 2026-12-10",
+  "licence": "CC0-1.0 (project-authored text and layout; no third-party text or images) [Verify: owner and privacy-legal-advisor to confirm]",
+  "slice": 2,
+  "slice_name": "Spanish / bilingual ES-EN, Miami",
+  "cuisine_guess": [
+    "cuban"
+  ],
+  "language": "es",
+  "languages": [
+    "es",
+    "en"
+  ],
+  "conditions": [
+    "bilingual-side-by-side",
+    "fixture-F-1",
+    "variant-skew-glare"
+  ],
+  "split": "dev",
+  "pages": 1,
+  "render": {
+    "layout": "bilingual",
+    "theme": "rustic",
+    "width": 1120,
+    "langHeads": [
+      "ESPAÑOL",
+      "ENGLISH"
+    ]
+  },
+  "variants": [
+    {
+      "name": "skew-glare",
+      "ops": [
+        {
+          "op": "perspective",
+          "rotateX": 10,
+          "rotateY": -12,
+          "rotateZ": 2,
+          "bg": "#3a2f26"
+        },
+        {
+          "op": "glare",
+          "cx": 0.7,
+          "cy": 0.25,
+          "rx": 0.3,
+          "ry": 0.18,
+          "strength": 0.8
+        }
+      ]
+    }
+  ],
+  "fixture": "F-1",
+  "fixture_note": "Dish \"Pollo Salteado con Salsa de Maní\": the allergen word (maní) is printed in the ES column only; the EN column says \"house sauce\".",
+  "tags": [
+    "synthetic-degraded"
+  ],
+  "notes": "Text authored by ai-evaluation-engineer for Sprint 2 task A8. Gold labels (expected.json) are NOT written yet (task A9). Content must be checked by cuisine-culinary-expert and allergen-safety-advisor before labeling."
+}

@@ -2,7 +2,7 @@
 name: prompt-injection-defense
 description: "Defend Menu Lens against prompt injection and adversarial inputs that arrive through menu photos, menu text or chat: input handling, prompt rules, output validation and adversarial tests. Use for any feature that sends untrusted content to Claude."
 metadata:
-  used_by: [ai-safety-red-team, ai-pipeline-architect, ai-evaluation-engineer, backend-engineer, qa-test-engineer]
+  used_by: [ai-safety-red-team]
 ---
 
 # Prompt-injection defense

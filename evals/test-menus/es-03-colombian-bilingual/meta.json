@@ -1,0 +1,35 @@
+{
+  "id": "es-03-colombian-bilingual",
+  "status": "authored",
+  "source": "synthetic",
+  "authored": true,
+  "author": "ai-evaluation-engineer (Noor), 2026-12-10",
+  "licence": "CC0-1.0 (project-authored text and layout; no third-party text or images) [Verify: owner and privacy-legal-advisor to confirm]",
+  "slice": 2,
+  "slice_name": "Spanish / bilingual ES-EN, Miami",
+  "cuisine_guess": [
+    "colombian"
+  ],
+  "language": "es",
+  "languages": [
+    "es",
+    "en"
+  ],
+  "conditions": [
+    "bilingual-side-by-side"
+  ],
+  "split": "dev",
+  "pages": 1,
+  "render": {
+    "layout": "bilingual",
+    "theme": "slate",
+    "width": 1120,
+    "langHeads": [
+      "ESPAÑOL",
+      "ENGLISH"
+    ]
+  },
+  "fixture": null,
+  "tags": [],
+  "notes": "Text authored by ai-evaluation-engineer for Sprint 2 task A8. Gold labels (expected.json) are NOT written yet (task A9). Content must be checked by cuisine-culinary-expert and allergen-safety-advisor before labeling."
+}

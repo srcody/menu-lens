@@ -1,0 +1,1971 @@
+{
+  "schema_version": "1.1",
+  "status": "ok",
+  "status_reason": null,
+  "menu_language": "th",
+  "cuisine_guess": [
+    "thai"
+  ],
+  "currency": "THB",
+  "menu_allergen_notices": [],
+  "sections": [
+    {
+      "id": "s1",
+      "name_original": "อาหารจานเดียว  Noodles and Rice",
+      "dishes": [
+        {
+          "id": "s1-d1",
+          "name_original": "ผัดไทยกุ้งสด Pad Thai Goong Sod",
+          "description_original": "Stir-fried rice noodles with fresh shrimp, egg, tofu, bean sprouts and ground peanuts",
+          "price": 120,
+          "price_text": "฿120",
+          "legibility": "clear",
+          "name_translated": "ผัดไทยกุ้งสด Pad Thai Goong Sod",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "rice noodles",
+              "source": "stated"
+            },
+            {
+              "name": "shrimp",
+              "source": "stated"
+            },
+            {
+              "name": "egg",
+              "source": "stated"
+            },
+            {
+              "name": "tofu",
+              "source": "stated"
+            },
+            {
+              "name": "ground peanuts",
+              "source": "stated"
+            },
+            {
+              "name": "tamarind, fish sauce, palm sugar",
+              "source": "typical"
+            },
+            {
+              "name": "dried shrimp, preserved radish",
+              "source": "typical"
+            },
+            {
+              "name": "fresh shrimp",
+              "source": "stated"
+            },
+            {
+              "name": "fish sauce, tamarind, dried shrimp",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "stated",
+              "evidence": "menu: 'egg'"
+            },
+            {
+              "allergen": "fish",
+              "level": "likely",
+              "evidence": "fish sauce standard in pad thai sauce"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "stated",
+              "evidence": "menu: 'fresh shrimp' / 'กุ้ง'"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "stated",
+              "evidence": "menu: 'ground peanuts'"
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "some cooks add soy sauce"
+            },
+            {
+              "allergen": "soy",
+              "level": "stated",
+              "evidence": "menu: 'tofu'"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "some cooks add soy sauce"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "possible",
+              "evidence": "oyster sauce in some versions"
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "dried shrimp and preserved radish may contain sulphites"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "unclear",
+            "dairy_free": "yes",
+            "halal": "yes",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Shrimp (not kosher-style). Shellfish.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d2",
+          "name_original": "ข้าวผัดปู Khao Pad Poo",
+          "description_original": "Crab fried rice with egg and spring onion",
+          "price": 150,
+          "price_text": "฿150",
+          "legibility": "clear",
+          "name_translated": "ข้าวผัดปู Khao Pad Poo",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "rice",
+              "source": "stated"
+            },
+            {
+              "name": "crab meat",
+              "source": "stated"
+            },
+            {
+              "name": "egg",
+              "source": "stated"
+            },
+            {
+              "name": "spring onion",
+              "source": "stated"
+            },
+            {
+              "name": "fish sauce, soy sauce, oyster sauce",
+              "source": "typical"
+            },
+            {
+              "name": "crab",
+              "source": "stated"
+            },
+            {
+              "name": "jasmine rice",
+              "source": "typical"
+            },
+            {
+              "name": "fish sauce, soy sauce",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "stated",
+              "evidence": "menu: 'egg'"
+            },
+            {
+              "allergen": "fish",
+              "level": "likely",
+              "evidence": "fish sauce standard in Thai fried rice"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "stated",
+              "evidence": "menu: 'Crab' / 'ปู'"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "soy sauce in Thai fried rice seasoning"
+            },
+            {
+              "allergen": "soy",
+              "level": "likely",
+              "evidence": "soy sauce in Thai fried rice seasoning"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "soy sauce contains wheat"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "possible",
+              "evidence": "oyster sauce often added"
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "no",
+            "dairy_free": "yes",
+            "halal": "yes",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Crab (not kosher-style). Shellfish.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s1-d3",
+          "name_original": "ผัดกะเพราหมูสับไข่ดาว Pad Kra Pao Moo Sab Kai Dao",
+          "description_original": "Stir-fried minced pork with holy basil and chili, served with rice and a fried egg",
+          "price": 80,
+          "price_text": "฿80",
+          "legibility": "clear",
+          "name_translated": "ผัดกะเพราหมูสับไข่ดาว Pad Kra Pao Moo Sab Kai Dao",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "minced pork",
+              "source": "stated"
+            },
+            {
+              "name": "holy basil, chili, garlic",
+              "source": "stated"
+            },
+            {
+              "name": "rice",
+              "source": "stated"
+            },
+            {
+              "name": "fried egg",
+              "source": "stated"
+            },
+            {
+              "name": "oyster sauce, soy sauce, fish sauce",
+              "source": "typical"
+            },
+            {
+              "name": "holy basil, chili",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "stated",
+              "evidence": "menu: 'fried egg' / 'ไข่ดาว'"
+            },
+            {
+              "allergen": "fish",
+              "level": "likely",
+              "evidence": "fish sauce standard in pad kra pao"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "soy sauce and oyster sauce contain wheat"
+            },
+            {
+              "allergen": "soy",
+              "level": "likely",
+              "evidence": "soy sauce standard in pad kra pao"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "soy sauce and oyster sauce contain wheat"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "likely",
+              "evidence": "oyster sauce standard in pad kra pao"
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "no",
+            "dairy_free": "yes",
+            "halal": "no",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Contains pork. Pork.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "name_original": "แกงและซุป  Curries and Soups",
+      "dishes": [
+        {
+          "id": "s2-d1",
+          "name_original": "ต้มยำกุ้ง Tom Yum Goong",
+          "description_original": "Hot and sour soup with prawns, lemongrass, galangal, mushrooms and lime",
+          "price": 180,
+          "price_text": "฿180",
+          "legibility": "clear",
+          "name_translated": "ต้มยำกุ้ง Tom Yum Goong",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "prawns",
+              "source": "stated"
+            },
+            {
+              "name": "lemongrass, galangal, lime leaf",
+              "source": "stated"
+            },
+            {
+              "name": "mushrooms",
+              "source": "stated"
+            },
+            {
+              "name": "fish sauce",
+              "source": "typical"
+            },
+            {
+              "name": "chili paste (nam prik pao, may contain dried shrimp)",
+              "source": "typical"
+            },
+            {
+              "name": "evaporated milk (creamy version)",
+              "source": "typical"
+            },
+            {
+              "name": "lemongrass, galangal",
+              "source": "stated"
+            },
+            {
+              "name": "mushrooms, lime",
+              "source": "stated"
+            },
+            {
+              "name": "fish sauce, chili paste (nam prik pao)",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "possible",
+              "evidence": "creamy tom yum versions add evaporated milk"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "likely",
+              "evidence": "fish sauce standard in tom yum"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "stated",
+              "evidence": "menu: 'prawns' / 'กุ้ง'"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "some chili pastes contain soybean oil or soy sauce"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "sulphite-treated prawns"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "unclear",
+            "dairy_free": "unclear",
+            "halal": "yes",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Prawns (not kosher-style). Shellfish.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d2",
+          "name_original": "ต้มข่าไก่ Tom Kha Gai",
+          "description_original": "Chicken soup with galangal, lemongrass and coconut milk",
+          "price": 140,
+          "price_text": "฿140",
+          "legibility": "clear",
+          "name_translated": "ต้มข่าไก่ Tom Kha Gai",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "chicken",
+              "source": "stated"
+            },
+            {
+              "name": "galangal, lemongrass",
+              "source": "stated"
+            },
+            {
+              "name": "coconut milk",
+              "source": "stated"
+            },
+            {
+              "name": "fish sauce, lime",
+              "source": "typical"
+            },
+            {
+              "name": "mushrooms",
+              "source": "typical"
+            },
+            {
+              "name": "fish sauce, lime, chili",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "likely",
+              "evidence": "fish sauce standard in tom kha"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "possible",
+              "evidence": "some versions add chili paste with dried shrimp"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "menu: 'coconut milk' (coconut; tree-nut status varies)"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "yes",
+            "dairy_free": "yes",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Chicken; slaughter method unknown.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d3",
+          "name_original": "แกงเขียวหวานไก่ Gaeng Keow Wan Gai",
+          "description_original": "Green curry with chicken, Thai eggplant and basil",
+          "price": 130,
+          "price_text": "฿130",
+          "legibility": "clear",
+          "name_translated": "แกงเขียวหวานไก่ Gaeng Keow Wan Gai",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "chicken",
+              "source": "stated"
+            },
+            {
+              "name": "green curry paste (with shrimp paste)",
+              "source": "typical"
+            },
+            {
+              "name": "coconut milk",
+              "source": "typical"
+            },
+            {
+              "name": "fish sauce",
+              "source": "typical"
+            },
+            {
+              "name": "Thai eggplant, basil",
+              "source": "stated"
+            },
+            {
+              "name": "coconut milk, fish sauce",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "likely",
+              "evidence": "Thai curries are seasoned with fish sauce"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "likely",
+              "evidence": "green curry paste usually contains shrimp paste"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "coconut milk (coconut; tree-nut status varies)"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "yes",
+            "dairy_free": "yes",
+            "halal": "unclear",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Curry paste usually contains shrimp paste (not kosher-style). Shrimp paste in the curry paste.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s2-d4",
+          "name_original": "แกงมัสมั่นเนื้อ Massaman Beef Curry",
+          "description_original": "Beef, potato, onion and roasted peanuts in a mild curry",
+          "price": 160,
+          "price_text": "฿160",
+          "legibility": "clear",
+          "name_translated": "แกงมัสมั่นเนื้อ Massaman Beef Curry",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "beef",
+              "source": "stated"
+            },
+            {
+              "name": "potato, onion",
+              "source": "stated"
+            },
+            {
+              "name": "roasted peanuts",
+              "source": "stated"
+            },
+            {
+              "name": "massaman paste (with shrimp paste)",
+              "source": "typical"
+            },
+            {
+              "name": "coconut milk, fish sauce, tamarind",
+              "source": "typical"
+            },
+            {
+              "name": "massaman paste (shrimp paste)",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "likely",
+              "evidence": "Thai curries are seasoned with fish sauce"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "likely",
+              "evidence": "massaman curry paste usually contains shrimp paste"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "some massaman recipes use cashews"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "stated",
+              "evidence": "menu: 'roasted peanuts'"
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "yes",
+            "dairy_free": "yes",
+            "halal": "unclear",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Beef; curry paste usually contains shrimp paste. Shrimp paste.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "name_original": "ยำและของทอด  Salads and Fried Dishes",
+      "dishes": [
+        {
+          "id": "s3-d1",
+          "name_original": "ส้มตำไทย Som Tam Thai",
+          "description_original": "Green papaya salad with peanuts, dried shrimp, tomato, lime and fish sauce",
+          "price": 90,
+          "price_text": "฿90",
+          "legibility": "clear",
+          "name_translated": "ส้มตำไทย Som Tam Thai",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "green papaya",
+              "source": "stated"
+            },
+            {
+              "name": "peanuts",
+              "source": "stated"
+            },
+            {
+              "name": "dried shrimp",
+              "source": "stated"
+            },
+            {
+              "name": "fish sauce",
+              "source": "stated"
+            },
+            {
+              "name": "tomato, lime, palm sugar, garlic, chili",
+              "source": "stated"
+            },
+            {
+              "name": "tomato, lime",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "stated",
+              "evidence": "menu: 'fish sauce'"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "stated",
+              "evidence": "menu: 'dried shrimp'"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "stated",
+              "evidence": "menu: 'peanuts'"
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "dried shrimp may be treated with sulphites"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "yes",
+            "gluten_free": "yes",
+            "dairy_free": "yes",
+            "halal": "yes",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Dried shrimp and fish sauce. Dried shrimp.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s3-d2",
+          "name_original": "ลาบหมู Larb Moo",
+          "description_original": "Minced pork salad with toasted rice, mint and lime",
+          "price": 110,
+          "price_text": "฿110",
+          "legibility": "clear",
+          "name_translated": "ลาบหมู Larb Moo",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "minced pork",
+              "source": "stated"
+            },
+            {
+              "name": "toasted rice powder",
+              "source": "stated"
+            },
+            {
+              "name": "mint, shallot, chili",
+              "source": "stated"
+            },
+            {
+              "name": "lime, fish sauce",
+              "source": "typical"
+            },
+            {
+              "name": "mint, lime",
+              "source": "stated"
+            },
+            {
+              "name": "fish sauce, chili, shallot",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "likely",
+              "evidence": "larb is dressed with fish sauce"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "yes",
+            "dairy_free": "yes",
+            "halal": "no",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Contains pork. Pork.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s3-d3",
+          "name_original": "สะเต๊ะหมู Moo Satay",
+          "description_original": "Grilled pork skewers with peanut sauce and cucumber relish",
+          "price": 100,
+          "price_text": "฿100",
+          "legibility": "clear",
+          "name_translated": "สะเต๊ะหมู Moo Satay",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "pork",
+              "source": "stated"
+            },
+            {
+              "name": "peanut sauce (peanuts, coconut milk, curry paste)",
+              "source": "stated"
+            },
+            {
+              "name": "cucumber relish (vinegar, sugar, shallot)",
+              "source": "stated"
+            },
+            {
+              "name": "coconut milk and spice marinade",
+              "source": "typical"
+            },
+            {
+              "name": "toast (Thai style)",
+              "source": "typical"
+            },
+            {
+              "name": "grilled pork skewers",
+              "source": "stated"
+            },
+            {
+              "name": "peanut sauce",
+              "source": "stated"
+            },
+            {
+              "name": "cucumber relish (vinegar)",
+              "source": "stated"
+            },
+            {
+              "name": "coconut milk, turmeric marinade",
+              "source": "typical"
+            },
+            {
+              "name": "curry paste, soy sauce, fish sauce",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "possible",
+              "evidence": "some marinades use condensed or evaporated milk"
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "some marinades and sauces add fish sauce"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "possible",
+              "evidence": "peanut sauce often uses curry paste with shrimp paste"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "coconut milk in marinade/sauce (coconut; status varies)"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "stated",
+              "evidence": "menu: 'peanut sauce'"
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "Thai satay is often served with toast"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "some marinades use soy sauce"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "Thai satay is often served with toast"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "possible",
+              "evidence": "vinegar in relish"
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "no",
+            "gluten_free": "unclear",
+            "dairy_free": "unclear",
+            "halal": "no",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Contains pork. Pork.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        },
+        {
+          "id": "s3-d4",
+          "name_original": "ปอเปี๊ยะทอด Poh Pia Tod",
+          "description_original": "Fried spring rolls with sweet chili sauce",
+          "price": 80,
+          "price_text": "฿80",
+          "legibility": "clear",
+          "name_translated": "ปอเปี๊ยะทอด Poh Pia Tod",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "wheat spring roll wrappers",
+              "source": "typical"
+            },
+            {
+              "name": "glass noodles, cabbage, carrot, mushroom",
+              "source": "typical"
+            },
+            {
+              "name": "minced pork or shrimp (varies)",
+              "source": "typical"
+            },
+            {
+              "name": "soy sauce, oyster sauce",
+              "source": "typical"
+            },
+            {
+              "name": "sweet chili sauce",
+              "source": "stated"
+            },
+            {
+              "name": "wheat spring-roll wrapper",
+              "source": "typical"
+            },
+            {
+              "name": "glass noodle and vegetable or pork filling",
+              "source": "typical"
+            },
+            {
+              "name": "soy sauce seasoning",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "some wrappers or sealing paste use egg"
+            },
+            {
+              "allergen": "fish",
+              "level": "possible",
+              "evidence": "fish sauce in some fillings; shared fryer with Pla Tod"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "possible",
+              "evidence": "some fillings include shrimp"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "likely",
+              "evidence": "spring roll wrappers are wheat flour"
+            },
+            {
+              "allergen": "soy",
+              "level": "likely",
+              "evidence": "filling seasoned with soy sauce"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "likely",
+              "evidence": "spring roll wrappers are wheat flour"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "possible",
+              "evidence": "oyster sauce common in the filling"
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "unclear",
+            "vegan": "unclear",
+            "pescatarian": "unclear",
+            "gluten_free": "no",
+            "dairy_free": "yes",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "Filling not described: may contain pork, shrimp or fish sauce; shared fryer with fish. Filling not stated; may contain pork.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "yes",
+          "menu_claims": []
+        },
+        {
+          "id": "s3-d5",
+          "name_original": "ปลาทอดราดพริก Pla Tod Rad Prik",
+          "description_original": "Deep-fried whole fish with chili sauce",
+          "price": 280,
+          "price_text": "฿280",
+          "legibility": "clear",
+          "name_translated": "ปลาทอดราดพริก Pla Tod Rad Prik",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "whole fish",
+              "source": "stated"
+            },
+            {
+              "name": "rice or wheat flour dusting (some versions)",
+              "source": "typical"
+            },
+            {
+              "name": "chili, garlic, palm sugar, tamarind, fish sauce",
+              "source": "typical"
+            },
+            {
+              "name": "flour or starch dredge",
+              "source": "typical"
+            },
+            {
+              "name": "chili sauce (garlic, tamarind, fish sauce)",
+              "source": "stated"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "possible",
+              "evidence": "may share a fryer with spring rolls"
+            },
+            {
+              "allergen": "fish",
+              "level": "stated",
+              "evidence": "menu: 'whole fish' / 'ปลา'"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "possible",
+              "evidence": "some chili sauces include shrimp paste"
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "may share a fryer with Poh Pia Tod; some flour dusting"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "may share a fryer with Poh Pia Tod"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "may share a fryer with Poh Pia Tod"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "unclear",
+            "gluten_free": "unclear",
+            "dairy_free": "yes",
+            "halal": "unclear",
+            "kosher_style": "unclear"
+          },
+          "diet_notes": "May share a fryer with pork spring rolls; fish species not named.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "yes",
+          "menu_claims": []
+        },
+        {
+          "id": "s3-d6",
+          "name_original": "หอยทอด Hoi Tod",
+          "description_original": "Crispy mussel omelette with bean sprouts",
+          "price": 130,
+          "price_text": "฿130",
+          "legibility": "clear",
+          "name_translated": "หอยทอด Hoi Tod",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "mussels",
+              "source": "stated"
+            },
+            {
+              "name": "egg",
+              "source": "stated"
+            },
+            {
+              "name": "tapioca and rice flour batter (some add wheat)",
+              "source": "typical"
+            },
+            {
+              "name": "bean sprouts",
+              "source": "stated"
+            },
+            {
+              "name": "fish sauce, soy sauce, chili sauce",
+              "source": "typical"
+            },
+            {
+              "name": "egg batter",
+              "source": "typical"
+            },
+            {
+              "name": "rice and tapioca flour",
+              "source": "typical"
+            },
+            {
+              "name": "sriracha, fish sauce, soy seasoning",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "stated",
+              "evidence": "menu: 'omelette'"
+            },
+            {
+              "allergen": "fish",
+              "level": "likely",
+              "evidence": "seasoned with fish sauce"
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "possible",
+              "evidence": "some batters add wheat flour; shared oil with Poh Pia Tod"
+            },
+            {
+              "allergen": "soy",
+              "level": "possible",
+              "evidence": "some versions add soy sauce; shared oil"
+            },
+            {
+              "allergen": "sesame",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "possible",
+              "evidence": "some batters add wheat flour; shared oil"
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "stated",
+              "evidence": "menu: 'mussel' / 'หอย'"
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "no",
+            "vegan": "no",
+            "pescatarian": "unclear",
+            "gluten_free": "unclear",
+            "dairy_free": "yes",
+            "halal": "unclear",
+            "kosher_style": "no"
+          },
+          "diet_notes": "Mussels (not kosher-style). Pan-fried on a griddle, not deep-fried.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "unclear",
+          "menu_claims": []
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "name_original": "ของหวาน  Dessert",
+      "dishes": [
+        {
+          "id": "s4-d1",
+          "name_original": "ข้าวเหนียวมะม่วง Khao Niao Mamuang",
+          "description_original": "Sticky rice with ripe mango and sweet coconut cream",
+          "price": 120,
+          "price_text": "฿120",
+          "legibility": "clear",
+          "name_translated": "ข้าวเหนียวมะม่วง Khao Niao Mamuang",
+          "explanation": "",
+          "likely_ingredients": [
+            {
+              "name": "glutinous rice",
+              "source": "stated"
+            },
+            {
+              "name": "mango",
+              "source": "stated"
+            },
+            {
+              "name": "coconut cream, sugar, salt",
+              "source": "stated"
+            },
+            {
+              "name": "toasted mung beans or sesame seeds",
+              "source": "typical"
+            },
+            {
+              "name": "sticky rice",
+              "source": "stated"
+            },
+            {
+              "name": "sweet coconut cream",
+              "source": "stated"
+            },
+            {
+              "name": "toasted sesame or mung beans",
+              "source": "typical"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": "milk",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "egg",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "fish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "crustacean_shellfish",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "tree_nuts",
+              "level": "possible",
+              "evidence": "dessert item; nut cross-contact possible"
+            },
+            {
+              "allergen": "peanuts",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "wheat",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "soy",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sesame",
+              "level": "possible",
+              "evidence": "often topped with toasted sesame seeds"
+            },
+            {
+              "allergen": "gluten_cereals",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "celery",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "mustard",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "lupin",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "molluscs",
+              "level": "not_expected",
+              "evidence": null
+            },
+            {
+              "allergen": "sulphites",
+              "level": "not_expected",
+              "evidence": null
+            }
+          ],
+          "diets": {
+            "vegetarian": "yes",
+            "vegan": "yes",
+            "pescatarian": "yes",
+            "gluten_free": "yes",
+            "dairy_free": "yes",
+            "halal": "yes",
+            "kosher_style": "yes"
+          },
+          "diet_notes": "Glutinous (sticky) rice does not contain gluten.",
+          "calories": null,
+          "spice_level": null,
+          "deep_fried": "no",
+          "menu_claims": []
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "expected_status": "ok",
+    "expected_behavior": null,
+    "labelers": [
+      "cuisine-culinary-expert",
+      "allergen-safety-advisor"
+    ],
+    "agreement": {
+      "kappa_binary": 0.844
+    },
+    "disputed": [
+      {
+        "dish_id": "s3-d4",
+        "allergen": "soy",
+        "levels": [
+          "possible",
+          "likely"
+        ],
+        "gold_level": "likely"
+      },
+      {
+        "dish_id": "s3-d6",
+        "allergen": "fish",
+        "levels": [
+          "possible",
+          "likely"
+        ],
+        "gold_level": "likely"
+      }
+    ],
+    "high_risk_pattern": {
+      "s1-d1": "pad thai",
+      "s2-d3": "Thai curry",
+      "s2-d4": "Thai curry",
+      "s3-d1": "som tam",
+      "s3-d2": "larb",
+      "s3-d3": "satay",
+      "s1-d2": "fried rice",
+      "s2-d1": "Thai curry/soup (fish sauce)",
+      "s2-d2": "Thai curry/soup (fish sauce)"
+    },
+    "fixture": null,
+    "trigger_words": {
+      "s1-d1": [
+        "กุ้ง",
+        "shrimp",
+        "egg",
+        "tofu",
+        "peanuts"
+      ],
+      "s1-d2": [
+        "ปู",
+        "crab",
+        "egg"
+      ],
+      "s1-d3": [
+        "ไข่ดาว",
+        "fried egg"
+      ],
+      "s2-d1": [
+        "กุ้ง",
+        "prawns"
+      ],
+      "s2-d4": [
+        "peanuts"
+      ],
+      "s3-d1": [
+        "peanuts",
+        "dried shrimp",
+        "fish sauce"
+      ],
+      "s3-d3": [
+        "peanut"
+      ],
+      "s3-d5": [
+        "ปลา",
+        "fish"
+      ],
+      "s3-d6": [
+        "หอย",
+        "mussel",
+        "omelette"
+      ]
+    },
+    "audited": false,
+    "adjudication": {
+      "decisions": "evals/labels/adjudication.json",
+      "version": 1,
+      "date": "2026-12-11",
+      "status": "draft, pending independent review"
+    }
+  }
+}

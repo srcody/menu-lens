@@ -2,7 +2,7 @@
 name: web-research-citations
 description: "Research current facts on the web (laws, model and API details, competitor features, allergen science), judge source reliability, and label every claim [Sourced], [Estimate] or [Verify]. Use for any fact that may have changed since docs/ was written."
 metadata:
-  used_by: [lens-orchestrator, product-manager, ai-safety-red-team, ai-pipeline-architect, translation-localization-specialist, cuisine-culinary-expert, allergen-safety-advisor, nutrition-dietitian, privacy-legal-advisor]
+  used_by: []
 ---
 
 # Web research and citations

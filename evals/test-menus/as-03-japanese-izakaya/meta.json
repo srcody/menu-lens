@@ -1,0 +1,33 @@
+{
+  "id": "as-03-japanese-izakaya",
+  "status": "authored",
+  "source": "synthetic",
+  "authored": true,
+  "author": "ai-evaluation-engineer (Noor), 2026-12-10",
+  "licence": "CC0-1.0 (project-authored text and layout; no third-party text or images) [Verify: owner and privacy-legal-advisor to confirm]",
+  "slice": 4,
+  "slice_name": "Asian with hidden allergens",
+  "cuisine_guess": [
+    "japanese"
+  ],
+  "language": "en",
+  "languages": [
+    "en",
+    "ja-romanized"
+  ],
+  "conditions": [
+    "fixture-F-3-base",
+    "shared-fryer-notice",
+    "fried-dishes"
+  ],
+  "split": "dev",
+  "pages": 1,
+  "render": {
+    "layout": "single",
+    "theme": "slate"
+  },
+  "fixture": "F-3",
+  "fixture_note": "Base for the failed-fryer stage-C fault-injection test (no image needed). Fried: Shrimp Tempura, Vegetable Tempura, Karaage, French Fries, Takoyaki, Katsu Curry.",
+  "tags": [],
+  "notes": "Text authored by ai-evaluation-engineer for Sprint 2 task A8. Gold labels (expected.json) are NOT written yet (task A9). Content must be checked by cuisine-culinary-expert and allergen-safety-advisor before labeling."
+}

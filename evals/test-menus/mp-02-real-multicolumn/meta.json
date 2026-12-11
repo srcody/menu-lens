@@ -1,0 +1,30 @@
+{
+  "id": "mp-02-real-multicolumn",
+  "status": "PENDING_OWNER_PHOTO",
+  "source": "owner-photo",
+  "authored": false,
+  "licence": null,
+  "permission_note": null,
+  "slice": 7,
+  "slice_name": "Multi-column or multi-page",
+  "cuisine_guess": [
+    "any"
+  ],
+  "language": "en",
+  "conditions": [
+    "real-photo",
+    "multi-page"
+  ],
+  "split": "dev",
+  "pages": null,
+  "slot_brief": "A multi-column or 2-3 page real menu, one image per page in order.",
+  "requirements": [
+    "Real menu photographed in person (OD-17) with the restaurant's permission noted in permission_note",
+    "No people, faces, receipts, card digits or location in frame",
+    "Strip EXIF before the image enters the repo",
+    "1-3 pages, named image-1.jpg, image-2.jpg, image-3.jpg (JPEG) in this folder",
+    "Then fill in licence, permission_note, split (leave dev unless Noor re-stratifies) and set status to \"photo-received\""
+  ],
+  "fixture": null,
+  "notes": "Placeholder only. No image, no labels, no menu text exist for this slot. Do not count toward the real-photo total (OD-17, at least 12) until status is photo-received."
+}

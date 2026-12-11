@@ -2,7 +2,7 @@
 name: menu-vision-extraction
 description: "Turn menu photos into structured Menu JSON with Claude vision: image preparation, the extraction prompt, handling of multi-column, bilingual, handwritten or poor-quality menus, and retake logic. Use for stage A of the pipeline."
 metadata:
-  used_by: [ai-pipeline-architect, ai-evaluation-engineer, backend-engineer]
+  used_by: [ai-pipeline-architect]
 ---
 
 # Menu vision extraction (stage A)

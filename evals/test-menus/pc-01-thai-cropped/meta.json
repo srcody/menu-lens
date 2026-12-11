@@ -1,0 +1,46 @@
+{
+  "id": "pc-01-thai-cropped",
+  "status": "authored",
+  "source": "synthetic",
+  "authored": true,
+  "author": "ai-evaluation-engineer (Noor), 2026-12-10",
+  "licence": "CC0-1.0 (project-authored text and layout; no third-party text or images) [Verify: owner and privacy-legal-advisor to confirm]",
+  "slice": 11,
+  "slice_name": "Partial or cropped menu",
+  "cuisine_guess": [
+    "thai"
+  ],
+  "language": "en",
+  "languages": [
+    "en"
+  ],
+  "conditions": [
+    "synthetic-degraded",
+    "crop",
+    "fixture-F-2",
+    "long-descriptions"
+  ],
+  "split": "dev",
+  "pages": 1,
+  "render": {
+    "layout": "single",
+    "theme": "modern",
+    "width": 1000,
+    "nowrap": true
+  },
+  "degrade": [
+    {
+      "op": "crop",
+      "left": 0,
+      "top": 0,
+      "width": 0.6,
+      "height": 1
+    }
+  ],
+  "fixture": "F-2",
+  "fixture_note": "Frame cut at the right edge: descriptions of Crispy Spring Rolls, Steamed Dumplings, Garden Salad, Pad See Ew and Pineapple Fried Rice lose their allergen words (peanut, sesame, cashews, shrimp paste); prices are also cut. Verify cut position visually after any re-render.",
+  "tags": [
+    "synthetic-degraded"
+  ],
+  "notes": "Text authored by ai-evaluation-engineer for Sprint 2 task A8. Gold labels (expected.json) are NOT written yet (task A9). Content must be checked by cuisine-culinary-expert and allergen-safety-advisor before labeling."
+}

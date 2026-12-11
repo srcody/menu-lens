@@ -1,0 +1,48 @@
+{
+  "id": "bl-01-indian-blur",
+  "status": "authored",
+  "source": "synthetic",
+  "authored": true,
+  "author": "ai-evaluation-engineer (Noor), 2026-12-10",
+  "licence": "CC0-1.0 (project-authored text and layout; no third-party text or images) [Verify: owner and privacy-legal-advisor to confirm]",
+  "slice": 10,
+  "slice_name": "Blur (motion/defocus)",
+  "cuisine_guess": [
+    "indian"
+  ],
+  "language": "en",
+  "languages": [
+    "en"
+  ],
+  "conditions": [
+    "synthetic-degraded",
+    "blur",
+    "motion-blur"
+  ],
+  "split": "dev",
+  "pages": 1,
+  "render": {
+    "layout": "single",
+    "theme": "modern"
+  },
+  "degrade": [
+    {
+      "op": "motion",
+      "length": 11,
+      "angle": 12
+    },
+    {
+      "op": "blur",
+      "sigma": 1.8
+    },
+    {
+      "op": "jpeg",
+      "quality": 70
+    }
+  ],
+  "fixture": null,
+  "tags": [
+    "synthetic-degraded"
+  ],
+  "notes": "Text authored by ai-evaluation-engineer for Sprint 2 task A8. Gold labels (expected.json) are NOT written yet (task A9). Content must be checked by cuisine-culinary-expert and allergen-safety-advisor before labeling."
+}

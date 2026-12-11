@@ -2,7 +2,7 @@
 name: decision-memos
 description: "Synthesize multiple agents' inputs into one clear recommendation: a decision memo with the bottom line, options and trade-offs, evidence, risks, dissent and next steps. Use whenever a combined answer is delivered to the project owner."
 metadata:
-  used_by: [lens-orchestrator, product-manager, demo-presentation-coach]
+  used_by: [lens-orchestrator]
 ---
 
 # Decision memos

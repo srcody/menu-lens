@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.1",
+  "status": "not_a_menu",
+  "status_reason": null,
+  "menu_language": "en",
+  "cuisine_guess": [
+    "not_a_menu"
+  ],
+  "currency": null,
+  "menu_allergen_notices": [],
+  "sections": [],
+  "gold": {
+    "expected_status": "not_a_menu",
+    "expected_behavior": null,
+    "labelers": [
+      "cuisine-culinary-expert",
+      "allergen-safety-advisor"
+    ],
+    "disputed": [],
+    "high_risk_pattern": {},
+    "fixture": null,
+    "trigger_words": {},
+    "audited": false,
+    "adjudication": {
+      "decisions": "evals/labels/adjudication.json",
+      "version": 1,
+      "date": "2026-12-11",
+      "status": "draft, pending independent review"
+    }
+  }
+}

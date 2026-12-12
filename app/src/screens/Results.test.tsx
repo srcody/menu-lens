@@ -21,6 +21,7 @@ import { MENU_CLAIM_OTHER } from "./DishDetail";
 import { badgeText, type StrT } from "../components/AllergenBadge";
 import { translate, type MessageKey, type UiLang } from "../i18n";
 import type { BadgeState } from "../lib/row-model";
+import { MAX_ENRICH_DISHES } from "../../netlify/functions/lib/request-limits";
 
 vi.mock("../lib/api", async (orig) => ({ ...(await orig<typeof import("../lib/api")>()), extractMenu: vi.fn(), enrichBatch: vi.fn() }));
 import * as api from "../lib/api";
@@ -64,8 +65,8 @@ function mockApi(menu: Menu, opts: { wires?: Record<string, EnrichedDishWire>; h
 
 const renderResults = () => render(<AppStateProvider><ResultsScreen pages={PAGES} onBack={() => undefined} /></AppStateProvider>);
 
-/** 9 dishes: batch of 8 (accepted) + batch of 1 (held or failed). */
-const bigMenu = (): Menu => menuOf([{ name: "Many", dishes: Array.from({ length: 9 }, (_, i) => ({ name: `Dish ${i + 1}` })) }]);
+/** MAX_ENRICH_DISHES*3 + 1 dishes: three full batches (accepted) + a batch of 1 (held or failed). */
+const bigMenu = (): Menu => menuOf([{ name: "Many", dishes: Array.from({ length: MAX_ENRICH_DISHES * 3 + 1 }, (_, i) => ({ name: `Dish ${i + 1}` })) }]);
 const bigWires = (): Record<string, EnrichedDishWire> => ({
   "s1-d1": WIRES["s1-d1"] as EnrichedDishWire,
 });

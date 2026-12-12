@@ -12,6 +12,10 @@ import { predFromRaw, type BatchItemResult, type EvalClient, type EvalParams, ty
 import { loadRun, rescoreRun } from "../harness/runs.js";
 import { dish, gold, meta } from "../fixtures/handmade/build.js";
 
+// These tests pin the runner logic to chunks of 8 (call counts below depend on it). The real harness uses
+// the app value ENRICH_BATCH_MAX_DISHES (3 since 2026-12-12, Netlify 30 s limit).
+vi.mock("../../app/shared/constants.js", async (orig) => ({ ...(await orig<typeof import("../../app/shared/constants.js")>()), ENRICH_BATCH_MAX_DISHES: 8 }));
+
 const MODEL = "claude-opus-5-5";
 const U: Usage = { input_tokens: 2000, output_tokens: 1000, cache_read_input_tokens: 5000, cache_creation_input_tokens: 300 };
 const ok = (text: unknown, o: Partial<RawResponse> = {}): RawResponse => ({ model: MODEL, stop_reason: "end_turn", text: typeof text === "string" ? text : JSON.stringify(text), usage: U, ...o });

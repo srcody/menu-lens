@@ -6,12 +6,13 @@ export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 export const MAX_EXTRACT_BODY_BYTES = 5_900_000;
 export const MAX_ENRICH_BODY_BYTES = 256 * 1024;
 export const NETLIFY_SYNC_PAYLOAD_BYTES = 6_000_000; // [Verify] docs.netlify.com blocked, see netlify-limits.md
-export const NETLIFY_SYNC_TIMEOUT_MS = 60_000; // [Verify]
+/** Observed on the first deploy (2026-12-11 logs): functions are killed at exactly 30,000 ms. [Sourced: our logs] */
+export const NETLIFY_SYNC_TIMEOUT_MS = 30_000;
 /** Total deadline for a stage including retries; below the platform limit. */
-export const STAGE_DEADLINE_MS = 50_000;
-/** Abort if the upstream stream sends NO event (text, thinking, ping) this long. Was 20 s, which killed
- *  enrich during adaptive thinking on the first Netlify deploy (2026-12-11 logs: 21-25 s durations). */
-export const STREAM_IDLE_MS = 40_000;
+export const STAGE_DEADLINE_MS = 26_000;
+/** Abort if the upstream stream sends NO event (text, thinking, ping) this long. Thinking and ping events
+ *  count as activity (before 2026-12-12 they did not, and enrich died at ~21 s during adaptive thinking). */
+export const STREAM_IDLE_MS = 20_000;
 export const HEARTBEAT_MS = 5_000;
 /** Guard against runaway model output held in memory. */
 export const MAX_MODEL_OUTPUT_CHARS = 2_000_000;

@@ -17,6 +17,7 @@ export interface Script {
   stop?: string | null;
   hang?: boolean; // never yields anything
   stallAfterStart?: boolean; // message_start, then silence
+  activity?: { count: number; everyMs: number }; // message_start, then thinking-like events, then text
   throws?: unknown;
 }
 export const okMenu = (): Script => ({ model: OPUS, text: JSON.stringify(sampleMenu()), stop: "end_turn" });
@@ -44,6 +45,10 @@ export class MockClient implements ClaudeClient {
         yield ev;
       }
       if (s.stallAfterStart) await new Promise<never>(() => undefined);
+      for (let i = 0; i < (s.activity?.count ?? 0); i++) {
+        await new Promise((r) => setTimeout(r, s.activity!.everyMs));
+        yield { type: "activity" } as ClaudeEvent;
+      }
       for (const t of s.chunks ?? (s.text !== undefined ? [s.text] : [])) {
         const ev: ClaudeEvent = { type: "text", text: t };
         self.yielded.push(ev);

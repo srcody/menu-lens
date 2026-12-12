@@ -192,6 +192,7 @@ describe("timeout and abort", () => {
     const r = await read(res);
     expect(res.status).toBe(504);
     expect(r.lines.find((l) => l.type === "meta")?.meta.fail_reason).toBe("timeout");
+    expect(r.lines.find((l) => l.type === "error")?.code).toBe("upstream_unavailable"); // not "retake the photo"
     expect(c.signals[0]!.aborted).toBe(true);
   });
   it("mid-stream stall -> idle abort", async () => {
@@ -199,6 +200,12 @@ describe("timeout and abort", () => {
     const r = await read(await h(extractReq()));
     expect(r.lines.find((l) => l.type === "meta")?.meta.fail_reason).toBe("timeout");
     expect(c.signals[0]!.aborted).toBe(true);
+  });
+  it("thinking-only activity longer than idleMs keeps the stream alive (2026-12-11 deploy bug)", async () => {
+    const { h } = ext([{ ...okMenu(), activity: { count: 5, everyMs: 25 } }], { deadlineMs: 5000, idleMs: 60 });
+    const r = await read(await h(extractReq()));
+    expect(r.lines.find((l) => l.type === "meta")?.meta.status).toBe("ok");
+    expect(r.lines.some((l) => l.type === "menu")).toBe(true);
   });
   it("client disconnect aborts upstream", async () => {
     const c = new MockClient([{ model: OPUS, stallAfterStart: true }]);

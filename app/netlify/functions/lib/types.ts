@@ -40,6 +40,8 @@ export type ClaudeRequest = MessagesRequestParams & { stream: true };
 export type ClaudeEvent =
   | { type: "message_start"; model: unknown }
   | { type: "text"; text: string }
+  /** Any other upstream event (thinking deltas, pings, block start/stop): proof the stream is alive, no content. */
+  | { type: "activity" }
   | { type: "end"; stop_reason: string | null; usage: Usage };
 
 export interface ClaudeClient {

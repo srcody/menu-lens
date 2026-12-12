@@ -9,8 +9,9 @@ export const NETLIFY_SYNC_PAYLOAD_BYTES = 6_000_000; // [Verify] docs.netlify.co
 export const NETLIFY_SYNC_TIMEOUT_MS = 60_000; // [Verify]
 /** Total deadline for a stage including retries; below the platform limit. */
 export const STAGE_DEADLINE_MS = 50_000;
-/** Abort if the upstream stream is silent this long. */
-export const STREAM_IDLE_MS = 20_000;
+/** Abort if the upstream stream sends NO event (text, thinking, ping) this long. Was 20 s, which killed
+ *  enrich during adaptive thinking on the first Netlify deploy (2026-12-11 logs: 21-25 s durations). */
+export const STREAM_IDLE_MS = 40_000;
 export const HEARTBEAT_MS = 5_000;
 /** Guard against runaway model output held in memory. */
 export const MAX_MODEL_OUTPUT_CHARS = 2_000_000;

@@ -13,6 +13,7 @@ import { parseExtractBody } from "./lib/validate-request.js";
 const limiter = new TokenBucketLimiter(RATE_LIMITS.extract);
 
 const FRIENDLY = "Menu Lens couldn't read this menu. Try a clearer, closer photo of one page.";
+const UPSTREAM = "Menu Lens couldn't reach its reader. Please try again.";
 const TOO_LONG = "This menu is too long to read at once. Scan fewer pages.";
 
 export function createExtractHandler(overrides: Partial<HandlerDeps> = {}): (req: Request) => Promise<Response> {
@@ -53,7 +54,12 @@ export function createExtractHandler(overrides: Partial<HandlerDeps> = {}): (req
             r.ok
               ? [{ type: "menu", menu: r.value }, { type: "meta", meta: r.meta }]
               : [
-                  { type: "error", code: r.meta.fail_reason === "truncation" ? "menu_too_long" : "unreadable", message: r.meta.fail_reason === "truncation" ? TOO_LONG : FRIENDLY },
+                  r.meta.fail_reason === "truncation"
+                    ? { type: "error", code: "menu_too_long", message: TOO_LONG }
+                    : r.upstream || r.meta.fail_reason === "timeout"
+                      ? // Our side (key, quota, overload, timeout): never tell the user to retake the photo.
+                        { type: "error", code: "upstream_unavailable", message: UPSTREAM }
+                      : { type: "error", code: "unreadable", message: FRIENDLY },
                   { type: "meta", meta: r.meta },
                 ],
         },

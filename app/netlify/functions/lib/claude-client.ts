@@ -23,6 +23,10 @@ export function createAnthropicClient(apiKey: string): ClaudeClient {
         } else if (ev.type === "message_delta") {
           stop = ev.delta.stop_reason ?? stop;
           usage.output_tokens = ev.usage.output_tokens ?? usage.output_tokens;
+        } else {
+          // Adaptive thinking can run 20 s+ before the first text_delta; these events keep the idle timer
+          // from killing a healthy stream. Their content is never read.
+          yield { type: "activity" } satisfies ClaudeEvent;
         }
       }
       yield { type: "end", stop_reason: stop, usage } satisfies ClaudeEvent;

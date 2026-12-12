@@ -1,7 +1,11 @@
 // PD §2.1 F-4, F-5, F-6 (stages A and B), F-8 with a scripted mock client. No network, no paid calls.
 // F-6 for C'/D/E and F-7 (browser) are not testable here: see report ("not covered").
 import Anthropic from "@anthropic-ai/sdk";
-import { afterEach, describe, expect, it } from "vitest";
+import { vi, afterEach, describe, expect, it } from "vitest";
+
+// The app sends 1 dish per enrich call (shared/constants.ts). The request limit and prompt builders still support
+// multi-dish batches (and the truncation split), so these tests pin the batch size at 3 to keep covering them.
+vi.mock("../../shared/constants.js", async (orig) => ({ ...(await orig<typeof import("../../shared/constants.js")>()), ENRICH_BATCH_MAX_DISHES: 3 }));
 import { createEnrichHandler } from "../../netlify/functions/enrich.js";
 import { createExtractHandler } from "../../netlify/functions/extract.js";
 import { ALLOWED_LOG_KEYS, createLogger } from "../../netlify/functions/lib/logger.js";

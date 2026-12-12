@@ -35,7 +35,7 @@ const RETRYABLE: ReadonlySet<FailReason> = new Set(["refusal", "model_mismatch",
 
 type Attempt<T> =
   | { ok: true; value: T; model: string }
-  | { ok: false; reason: FailReason; model: string | null; upstream?: UpstreamFailure };
+  | { ok: false; reason: FailReason; model: string | null; upstream?: UpstreamFailure; schemaIssue?: string };
 
 export async function runStage<T>(o: RunOptions<T>): Promise<RunResult<T>> {
   const deadline = Date.now() + o.deadlineMs;
@@ -127,7 +127,7 @@ async function attemptOnce<T>(o: RunOptions<T>, attempt: number, budgetMs: numbe
         text += ev.text;
         if (text.length > MAX_MODEL_OUTPUT_CHARS) {
           ac.abort();
-          result = { ok: false, reason: "schema_invalid", model };
+          result = { ok: false, reason: "schema_invalid", model, schemaIssue: "output_too_long" };
           break;
         }
       } else if (ev.type === "end") {
@@ -168,6 +168,7 @@ async function attemptOnce<T>(o: RunOptions<T>, attempt: number, budgetMs: numbe
     attempt: attempt + 1,
     error_name: upstream?.error_name,
     http_status: upstream?.http,
+    schema_issue: result.ok ? undefined : result.schemaIssue,
   });
   return result;
 }
@@ -177,8 +178,26 @@ function parseAndValidate<T>(o: RunOptions<T>, text: string, model: string): Att
   try {
     json = JSON.parse(text);
   } catch {
-    return { ok: false, reason: "schema_invalid", model };
+    return { ok: false, reason: "schema_invalid", model, schemaIssue: "json_parse" };
   }
   const v = o.validate(json);
-  return v.ok ? { ok: true, value: v.value, model } : { ok: false, reason: "schema_invalid", model };
+  return v.ok
+    ? { ok: true, value: v.value, model }
+    : { ok: false, reason: "schema_invalid", model, schemaIssue: schemaIssueOf(v.errors) };
+}
+
+/**
+ * Which check failed, for the log: the FIELD PATH of the first validation error only (e.g.
+ * "dishes.0.allergens.milk.evidence"), never the error message or any value, since those can echo
+ * model output. Dish-ID checks become fixed codes because their messages name a dish ID.
+ * The logger still redacts anything that is not a short [A-Za-z0-9_.:-] string.
+ */
+export function schemaIssueOf(errors: readonly string[]): string {
+  const first = errors[0];
+  if (first === undefined) return "unknown";
+  if (first.startsWith("dishes: missing dish")) return "dishes:missing_id";
+  if (first.startsWith("dishes: unexpected dish")) return "dishes:unexpected_id";
+  if (first.startsWith("dishes: duplicate dish")) return "dishes:duplicate_id";
+  const path = (first.split(": ")[0] ?? "").replace("(root)", "root");
+  return path.slice(0, 64) || "unknown";
 }

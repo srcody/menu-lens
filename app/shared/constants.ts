@@ -100,9 +100,9 @@ export const INGREDIENT_SOURCES = ["stated", "typical"] as const;
 export const CALORIE_BASES = ["stated", "estimate"] as const;
 export const SPICE_LEVELS = [0, 1, 2, 3] as const;
 
-/** Stage B batching (PD §4.B). Was 8; 3 since 2026-12-12 because an 8-dish batch with adaptive thinking ran
- *  past Netlify's 30 s function limit on the first deploy. The eval harness uses this same value. */
-export const ENRICH_BATCH_MAX_DISHES = 3;
+/** Stage B batching (PD §4.B). Was 8, then 3; 1 since 2026-12-12 because even a 3-dish batch with adaptive
+ *  thinking ran past the 26 s stage deadline (Netlify kills functions at 30 s). The eval harness uses this same value. */
+export const ENRICH_BATCH_MAX_DISHES = 1;
 
 /**
  * Abuse caps and string caps applied by the zod validators after decode (PD §4.A validation).

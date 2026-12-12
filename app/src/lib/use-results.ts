@@ -17,7 +17,8 @@ export type ResultsState =
   | { phase: "enriching"; menu: Menu; preview: readonly PreviewDish[]; texts: ReadonlyMap<string, PreviewText>; done: number; total: number; slow: boolean }
   | { phase: "frozen"; menu: Menu; frozen: FrozenMenu };
 
-const CONCURRENCY = 2;
+// 5 at a time: with one dish per call (Netlify's 30 s function limit, 2026-12-12 logs) a 15-dish menu takes 3 rounds.
+const CONCURRENCY = 5;
 
 export const chunk = <T,>(xs: readonly T[], n: number): T[][] => {
   const out: T[][] = [];

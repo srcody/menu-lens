@@ -1,5 +1,9 @@
 // Snapshot and unit tests for the v1 stage prompts (sprint-2 A5; PD §2, §2.1 F-1, §5, §8). No API calls.
-import { describe, it, expect } from "vitest";
+import { vi, describe, it, expect } from "vitest";
+
+// The app sends 1 dish per enrich call (shared/constants.ts). The request limit and prompt builders still support
+// multi-dish batches (and the truncation split), so these tests pin the batch size at 3 to keep covering them.
+vi.mock("../../shared/constants.js", async (orig) => ({ ...(await orig<typeof import("../../shared/constants.js")>()), ENRICH_BATCH_MAX_DISHES: 3 }));
 import { EVALUATED_MODELS, SCHEMA_VERSION, isEvaluatedModel } from "../../shared/constants.js";
 import { buildEnrichJsonSchema, buildMenuJsonSchema, checkApiCompatibility } from "../../shared/json-schema.js";
 import type { Menu } from "../../shared/schema.js";

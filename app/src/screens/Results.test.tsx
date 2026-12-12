@@ -52,12 +52,13 @@ const WIRES: Record<string, EnrichedDishWire> = {
 };
 
 /** `hold`: batch sizes that never finish (keeps the screen pre-freeze). `fail`: batch sizes whose stream errors. */
-function mockApi(menu: Menu, opts: { wires?: Record<string, EnrichedDishWire>; hold?: number; fail?: number } = {}) {
+/** hold / fail: the batch containing this dish ID never answers / fails. */
+function mockApi(menu: Menu, opts: { wires?: Record<string, EnrichedDishWire>; hold?: string; fail?: string } = {}) {
   const wires = opts.wires ?? WIRES;
   vi.mocked(api.extractMenu).mockResolvedValue(menu);
   vi.mocked(api.enrichBatch).mockImplementation(async (_m, ids, _l, onDish) => {
-    if (ids.length === opts.hold) return new Promise(() => undefined);
-    if (ids.length === opts.fail) throw new ApiError("server", "enrich_failed");
+    if (opts.hold !== undefined && ids.includes(opts.hold)) return new Promise(() => undefined);
+    if (opts.fail !== undefined && ids.includes(opts.fail)) throw new ApiError("server", "enrich_failed");
     for (const id of ids) onDish(wires[id] ?? wire(id));
     return META;
   });
@@ -66,7 +67,10 @@ function mockApi(menu: Menu, opts: { wires?: Record<string, EnrichedDishWire>; h
 const renderResults = () => render(<AppStateProvider><ResultsScreen pages={PAGES} onBack={() => undefined} /></AppStateProvider>);
 
 /** MAX_ENRICH_DISHES*3 + 1 dishes: three full batches (accepted) + a batch of 1 (held or failed). */
-const bigMenu = (): Menu => menuOf([{ name: "Many", dishes: Array.from({ length: MAX_ENRICH_DISHES * 3 + 1 }, (_, i) => ({ name: `Dish ${i + 1}` })) }]);
+// Three full batches plus one more dish, whose batch (it holds only that dish) is held or failed.
+const BIG_N = MAX_ENRICH_DISHES * 3 + 1;
+const LAST_ID = `s1-d${BIG_N}`;
+const bigMenu = (): Menu => menuOf([{ name: "Many", dishes: Array.from({ length: BIG_N }, (_, i) => ({ name: `Dish ${i + 1}` })) }]);
 const bigWires = (): Record<string, EnrichedDishWire> => ({
   "s1-d1": WIRES["s1-d1"] as EnrichedDishWire,
 });
@@ -77,7 +81,7 @@ afterEach(cleanup);
 describe("S6 results, pre-freeze", () => {
   it("shows 'Checking allergens…' for not_expected, early raised levels, no groups, no picks, card disabled", async () => {
     setProfile(["peanuts", "sesame"]);
-    mockApi(bigMenu(), { wires: bigWires(), hold: 1 });
+    mockApi(bigMenu(), { wires: bigWires(), hold: LAST_ID });
     renderResults();
     expect((await screen.findAllByText("Checking allergens…")).length).toBeGreaterThan(0);
     expect(screen.getByText("Contains peanuts (on menu)")).toBeTruthy(); // may show early: whole-menu rules only raise
@@ -139,7 +143,7 @@ describe("S7 results, post-freeze", () => {
 
   it("failed batch: row text, banner and the dish goes to 'Ask your server first'", async () => {
     setProfile(["peanuts"]);
-    mockApi(bigMenu(), { wires: bigWires(), fail: 1 });
+    mockApi(bigMenu(), { wires: bigWires(), fail: LAST_ID });
     renderResults();
     await screen.findByText(BANNER_FAILED_ONE);
     expect(screen.getAllByText(CHECK_FAILED).length).toBeGreaterThan(0);
@@ -148,7 +152,7 @@ describe("S7 results, post-freeze", () => {
 
   it("es profile with a failed batch shows the Spanish banner and row text", async () => {
     setProfile(["peanuts"], { language: "es" });
-    mockApi(bigMenu(), { wires: bigWires(), fail: 1 });
+    mockApi(bigMenu(), { wires: bigWires(), fail: LAST_ID });
     renderResults();
     await screen.findByText(BANNER_FAILED_ONE_COPY.es);
     expect(screen.getAllByText(CHECK_FAILED_COPY.es).length).toBeGreaterThan(0);
@@ -238,7 +242,7 @@ describe("no screen says 'safe'", () => {
     for (const lang of ["en", "es", "pt-BR"] as const) {
       localStorage.clear();
       setProfile(["peanuts", "sesame"], { language: lang, diets: ["vegan"] });
-      mockApi(bigMenu(), { wires: bigWires(), hold: 1 });
+      mockApi(bigMenu(), { wires: bigWires(), hold: LAST_ID });
       const s6 = renderResults();
       await screen.findAllByText(J[lang]["badge.checking"]);
       expect(document.body.textContent).not.toMatch(bad);

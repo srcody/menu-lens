@@ -14,6 +14,7 @@ export const ALLOWED_LOG_KEYS = [
   "http_status",
   "error_name",
   "status",
+  "schema_issue",
 ] as const;
 type AllowedKey = (typeof ALLOWED_LOG_KEYS)[number];
 export type LogFields = Partial<Record<AllowedKey, string | number | null | Record<string, number>>>;
